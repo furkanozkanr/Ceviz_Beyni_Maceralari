@@ -155,6 +155,11 @@ Ateş topları yaklaşırken oyuncu **Dönüş** tuşuna (**Boşluk** / gamepad 
 
 > Süre, bekleme ve hız çarpanı Inspector'dan ayarlanabilir.
 
+### 📈 Zorluk ve Skor
+
+- **Zorluk eğrisi:** `DifficultyController` koşu süresine göre 0..1 arası bir seviye üretir (`AnimationCurve`, varsayılan 90 sn). Oyuncunun ileri hızı ve ateş topu hızı/sıklığı bu seviyeye göre artar; ayarlar Inspector'dan yapılır.
+- **Skor:** Katedilen mesafe (metre) skordur. En yüksek skor `PlayerPrefs` ile saklanır; Game Over panelinde skor ve "Yeni Rekor" rozeti gösterilir.
+
 ### 🔁 Oyun Durumları
 
 ```mermaid
@@ -193,13 +198,17 @@ Proje, sorumlulukları ayıran ve birbirine gevşek bağlı bir yapıyla tasarla
 Assets/
 └── _Project/
     ├── Scripts/
-    │   ├── Core/          # GameManager, GameState, GameStateExtensions
+    │   ├── Core/          # GameManager, GameState, GameStateExtensions,
+    │   │                  # IDifficultyProvider, DifficultyController,
+    │   │                  # ScoreTracker, CameraFollow
     │   ├── Player/        # PlayerController, TransformationController,
     │   │                  # PlayerDamageReceiver, ILaneInput, MobileLaneInput,
+    │   │                  # ITransformInput, TransformInput,
     │   │                  # IDamageable, PlayerForm
     │   ├── Obstacles/     # Fireball, FireballSpawner
     │   ├── Pooling/       # ObjectPooler<T>
-    │   └── UI/            # SplashScreenController
+    │   └── UI/            # SplashScreenController, TransformHudController,
+    │                      # ScoreHudController, GameOverPanelController
     ├── Prefabs/
     ├── Scenes/
     ├── Art/               # Icons (uygulama ikonu), Branding (logo, splash)
@@ -258,6 +267,8 @@ cd ceviz-beyni-maceralari
 | Sağa şerit değiştir | `→` / `D` | D-Pad sağ / Sol analog sağa |
 | Dönüş (araba formu) | `Boşluk` | `A` (Güney) tuşu |
 
+> Girdi bağlamaları kodda tanımlıdır (`MobileLaneInput`, `TransformInput`); ekrandaki butonlar için `RequestLeft()`, `RequestRight()` ve `Request()` UI `OnClick`'e bağlanabilir.
+
 ---
 
 ## 🗺️ Yol Haritası
@@ -266,9 +277,9 @@ cd ceviz-beyni-maceralari
 - [x] 3 şeritli koşu ve Lerp ile şerit değiştirme
 - [x] Object Pooling ile ateş topu sistemi
 - [x] Araba dönüşümü (2x hız, hasar almama, partikül efekti)
-- [ ] Klavye/gamepad girdisi, Dönüş tuşu UI'ı, bekleme göstergesi ve süre barı
-- [ ] Zorluk eğrisi (zamanla artan hız ve sıklık)
-- [ ] Skor / mesafe sistemi
+- [x] Klavye/gamepad girdisi, Dönüş tuşu UI'ı, bekleme göstergesi ve süre barı
+- [x] Zorluk eğrisi (zamanla artan hız ve sıklık)
+- [x] Skor / mesafe sistemi (en yüksek skor PlayerPrefs'te saklanır, Game Over paneli)
 - [ ] Sonsuz yol parçaları (pooling ile)
 - [ ] Helikopter, Uçak, Otobüs, Tren ve Tekne dönüşümleri
 - [ ] Ses efektleri ve müzik
