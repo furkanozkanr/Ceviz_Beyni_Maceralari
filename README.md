@@ -10,10 +10,10 @@
 
 **Küçük boy, kocaman zeka!**
 
-Sihirli altın şapkalı, kaslı bir beyin kahramanıyla oynanan, mobil için geliştirilmiş hızlı tempolu sonsuz koşu macerası.
+Sihirli altın şapkalı, kaslı bir beyin kahramanıyla oynanan, bilgisayar için geliştirilmiş hızlı tempolu sonsuz koşu macerası.
 
 ![Unity](https://img.shields.io/badge/Unity-URP-black?logo=unity)
-![Platform](https://img.shields.io/badge/Platform-Android%20(APK)-3DDC84?logo=android&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-PC%20(Windows)-0078D6?logo=windows&logoColor=white)
 ![Language](https://img.shields.io/badge/C%23-Clean%20Code-239120?logo=csharp&logoColor=white)
 ![Input](https://img.shields.io/badge/Input-New%20Input%20System-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
@@ -33,9 +33,9 @@ Sihirli altın şapkalı, kaslı bir beyin kahramanıyla oynanan, mobil için ge
 
 ## 🎮 Oyun Hakkında
 
-**Ceviz Beyni Maceraları**, Unity **URP (Universal Render Pipeline)** ile mobil cihazlar için geliştirilen 3D bir koşu oyunudur. Oyuncu, 3 şeritli bir yolda sürekli ileri koşan **Ceviz Beyni**'ni yönetir; karşıdan gelen ateş toplarından şerit değiştirerek kaçar ya da **sihirli altın şapkasının** gücüyle bir spor arabaya dönüşerek tehlikenin içinden geçip gider.
+**Ceviz Beyni Maceraları**, Unity **URP (Universal Render Pipeline)** ile bilgisayar (PC) için geliştirilen 3D bir video oyunudur. Oyuncu, 3 şeritli bir yolda sürekli ileri koşan **Ceviz Beyni**'ni yönetir; karşıdan gelen ateş toplarından şerit değiştirerek kaçar ya da **sihirli altın şapkasının** gücüyle bir spor arabaya dönüşerek tehlikenin içinden geçip gider.
 
-Proje; temiz kod (Clean Code), SOLID prensipleri ve mobil performans odaklı mimari kararların bir vitrini olarak geliştirilmektedir.
+Proje; temiz kod (Clean Code), SOLID prensipleri ve performans odaklı mimari kararların bir vitrini olarak geliştirilmektedir.
 
 ### 📸 Ekran Görüntüleri
 
@@ -135,9 +135,9 @@ Ceviz Beyni'nin altın şapkası ulaşım araçlarına dönüşebilir. Hangi ara
 
 ### 🏃 Şerit Sistemi
 - Karakter **3 şeritli** yolda sürekli ileri koşar.
-- Ekrandaki **Sağ/Sol** butonlarıyla şerit değiştirilir.
+- Klavye (**← →** veya **A / D**) ya da gamepad ile şerit değiştirilir.
 - Geçiş, kare hızından bağımsız **Lerp** ile pürüzsüz yapılır (30 ve 60 FPS'te aynı hissi verir).
-- Yeni Unity **Input System** desteği: UI butonları + klavye/gamepad (editörde test için).
+- Yeni Unity **Input System** desteği: klavye ve gamepad.
 
 ### 🔥 Ateş Topları (Bölüm 1)
 - Karşıdan, oyuncunun ilerisinde **rastgele şeritlerde** ateş topları gelir.
@@ -145,7 +145,7 @@ Ceviz Beyni'nin altın şapkası ulaşım araçlarına dönüşebilir. Hangi ara
 - Havuz dolduğunda spawn atlanır; FPS korunur.
 
 ### 🎩 Dönüşüm Mekaniği
-Ateş topları yaklaşırken oyuncu ekrandaki **"Dönüş"** butonuna basar:
+Ateş topları yaklaşırken oyuncu **Dönüş** tuşuna (**Boşluk** / gamepad **A**) basar:
 
 1. Altın şapkanın gücü devreye girer ve **partikül efekti** tetiklenir.
 2. Ceviz Beyni anında **yüksek çözünürlüklü bir spor arabaya** dönüşür.
@@ -161,7 +161,7 @@ Ateş topları yaklaşırken oyuncu ekrandaki **"Dönüş"** butonuna basar:
 stateDiagram-v2
     [*] --> Menu
     Menu --> Playing: StartGame
-    Playing --> Transformation: Dönüş butonu
+    Playing --> Transformation: Dönüş tuşu
     Transformation --> Playing: Süre doldu
     Playing --> GameOver: Ateş topu çarptı
     Transformation --> GameOver
@@ -208,7 +208,7 @@ docs/
 └── images/                # README görselleri
 ```
 
-### ⚡ Mobil Performans
+### ⚡ Performans
 - **Object Pooling** ile sıfır çalışma anı bellek ayırma (allocation).
 - Ateş toplarını **tek döngüde** güncelleme (nesne başına `Update` yok).
 - Önbelleğe alınmış `Transform` referansları, `Update` içinde `GetComponent` yok.
@@ -226,7 +226,7 @@ docs/
 | Unity Editor | `X.X.X` (projenin kullandığı sürümü yazın) |
 | Render Pipeline | Universal RP |
 | Paketler | Input System, Universal RP |
-| Android Build Support | JDK ve Android SDK/NDK (Unity Hub ile) |
+| Windows Build Support | Windows (Mono veya IL2CPP) modülü (Unity Hub ile) |
 
 ### Adımlar
 
@@ -240,25 +240,23 @@ cd ceviz-beyni-maceralari
 2. Belirtilen Unity sürümüyle projeyi aç. İlk açılışta paketler otomatik yüklenir.
 3. **Project Settings > Player > Other Settings > Active Input Handling** değerini **Input System Package (New)** yap.
 4. `Assets/_Project/Scenes/` altındaki ana sahneyi aç ve **Play**'e bas.
-5. Editörde test için **← →** ok tuşlarını kullanabilirsin.
+5. Oyunu **← →** / **A D** tuşlarıyla oynayabilirsin.
 
-### 📱 APK Oluşturma
+### 🖥️ PC Sürümü Oluşturma
 
-1. **File > Build Settings** menüsünden platformu **Android**'e çevir (*Switch Platform*).
-2. **Player Settings** altında paket adını ve imza (keystore) ayarlarını yap.
-3. **Build** ile `.apk` oluştur veya cihazı bağlayıp **Build And Run** kullan.
-
-> ⚠️ `*.keystore` ve `*.jks` dosyalarını **asla** repoya ekleme. `.gitignore` bunları dışarıda tutar.
+1. **File > Build Settings** menüsünden platformu **Windows, Mac, Linux**'a çevir (*Switch Platform*), hedefi **Windows** seç.
+2. **Player Settings** altında şirket/ürün adını ve **Default Icon**'u ayarla.
+3. **Build** ile `.exe` oluştur veya **Build And Run** kullan.
 
 ---
 
 ## 🎛️ Kontroller
 
-| Eylem | Mobil | Editör (test) |
+| Eylem | Klavye | Gamepad |
 |---|---|---|
-| Sola şerit değiştir | Ekrandaki **Sol** butonu | `←` |
-| Sağa şerit değiştir | Ekrandaki **Sağ** butonu | `→` |
-| Dönüş (araba formu) | Ekrandaki **Dönüş** butonu | Inspector'dan `RequestTransform()` |
+| Sola şerit değiştir | `←` / `A` | D-Pad sol / Sol analog sola |
+| Sağa şerit değiştir | `→` / `D` | D-Pad sağ / Sol analog sağa |
+| Dönüş (araba formu) | `Boşluk` | `A` (Güney) tuşu |
 
 ---
 
@@ -268,14 +266,14 @@ cd ceviz-beyni-maceralari
 - [x] 3 şeritli koşu ve Lerp ile şerit değiştirme
 - [x] Object Pooling ile ateş topu sistemi
 - [x] Araba dönüşümü (2x hız, hasar almama, partikül efekti)
-- [ ] Dönüş butonu UI'ı, bekleme göstergesi ve süre barı
+- [ ] Klavye/gamepad girdisi, Dönüş tuşu UI'ı, bekleme göstergesi ve süre barı
 - [ ] Zorluk eğrisi (zamanla artan hız ve sıklık)
 - [ ] Skor / mesafe sistemi
 - [ ] Sonsuz yol parçaları (pooling ile)
 - [ ] Helikopter, Uçak, Otobüs, Tren ve Tekne dönüşümleri
 - [ ] Ses efektleri ve müzik
 - [ ] Ek bölümler ve düşman çeşitleri
-- [ ] Google Play yayını
+- [ ] PC yayını (Steam / itch.io)
 
 ---
 
