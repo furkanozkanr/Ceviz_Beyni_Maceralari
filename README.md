@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="ceviz-beyni-logo.png" alt="Ceviz Beyni Maceraları Logo" width="420"/>
+<img src="docs/images/ceviz-beyni-logo.png" alt="Ceviz Beyni Maceraları Logo" width="420"/>
 
-<img src="ceviz-beyni-on-arka.jpg" alt="Ceviz Beyni - ön ve arka görünüm" width="75%"/>
+<img src="docs/images/ceviz-beyni-on-arka.jpg" alt="Ceviz Beyni - ön ve arka görünüm" width="75%"/>
 
 # 🧠🎩 Ceviz Beyni Maceraları
 
@@ -60,7 +60,7 @@ Proje; temiz kod (Clean Code), SOLID prensipleri ve mobil performans odaklı mim
 <tr>
 <td width="280" align="center">
 
-<img src="ceviz-beyni-on.jpg" alt="Ceviz Beyni" width="260"/>
+<img src="docs/images/ceviz-beyni-on.jpg" alt="Ceviz Beyni" width="260"/>
 
 *Karakter tasarımı*
 
@@ -84,18 +84,18 @@ Proje; temiz kod (Clean Code), SOLID prensipleri ve mobil performans odaklı mim
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="ceviz-beyni-on.jpg" alt="Ceviz Beyni - ön görünüm" width="100%"/>
+<img src="docs/images/ceviz-beyni-on.jpg" alt="Ceviz Beyni - ön görünüm" width="100%"/>
 <br/><sub><b>Ön görünüm</b></sub>
 </td>
 <td align="center" width="50%">
-<img src="ceviz-beyni-arka.jpg" alt="Ceviz Beyni - arka görünüm" width="100%"/>
+<img src="docs/images/ceviz-beyni-arka.jpg" alt="Ceviz Beyni - arka görünüm" width="100%"/>
 <br/><sub><b>Arka görünüm</b></sub>
 </td>
 </tr>
 </table>
 
 <p align="center">
-  <img src="ceviz-beyni-on-arka.jpg" alt="Ceviz Beyni - ön/arka tasarım sayfası" width="80%"/>
+  <img src="docs/images/ceviz-beyni-on-arka.jpg" alt="Ceviz Beyni - ön/arka tasarım sayfası" width="80%"/>
   <br/><sub><b>Karakter tasarım sayfası (ön / arka)</b></sub>
 </p>
 
