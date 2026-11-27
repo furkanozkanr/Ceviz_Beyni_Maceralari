@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/ceviz-beyni-logo.png" alt="Ceviz Beyni Maceraları Logo" width="420"/>
+<img src="docs/images/ceviz-beyni-logo-v2.png" alt="Ceviz Beyni Maceraları Logo" width="420"/>
 
 <img src="docs/images/ceviz-beyni-on-arka.jpg" alt="Ceviz Beyni - ön ve arka görünüm" width="75%"/>
 
