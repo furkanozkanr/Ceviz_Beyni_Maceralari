@@ -27,7 +27,14 @@ namespace CevizBeyni.Player
         [Tooltip("Hız çarpanının hedefe ulaşma hızı (saniyede). Yüksek = daha ani.")]
         [SerializeField, Min(0.1f)] private float _speedBlendRate = 8f;
 
+        [Header("Zorluk (opsiyonel)")]
+        [Tooltip("IDifficultyProvider uygulayan bileşen (örn. DifficultyController).")]
+        [SerializeField] private MonoBehaviour _difficultySource;
+        [Tooltip("En yüksek zorlukta ileri hızın çarpanı.")]
+        [SerializeField, Min(1f)] private float _maxDifficultySpeedBonus = 1.5f;
+
         private ILaneInput _laneInput;
+        private IDifficultyProvider _difficulty;
         private GameManager _gameManager;
         private Transform _transform;
         private int _currentLane = CenterLane;
@@ -39,6 +46,7 @@ namespace CevizBeyni.Player
         {
             _transform = transform;
             _laneInput = _laneInputSource as ILaneInput;
+            _difficulty = _difficultySource as IDifficultyProvider;
 
             if (_laneInput == null)
             {
@@ -97,7 +105,11 @@ namespace CevizBeyni.Player
             Vector3 position = _transform.position;
 
             _speedMultiplier = Mathf.MoveTowards(_speedMultiplier, _targetSpeedMultiplier, _speedBlendRate * deltaTime);
-            position.z += _forwardSpeed * _speedMultiplier * deltaTime;
+            float difficultyBonus = _difficulty != null
+                ? Mathf.Lerp(1f, _maxDifficultySpeedBonus, _difficulty.Level)
+                : 1f;
+
+            position.z += _forwardSpeed * _speedMultiplier * difficultyBonus * deltaTime;
             position.x = SmoothLaneX(position.x, GetLaneX(_currentLane), deltaTime);
 
             _transform.position = position;

@@ -19,6 +19,8 @@ namespace CevizBeyni.Player
         [Header("Bağımlılıklar")]
         [SerializeField] private PlayerController _playerController;
         [SerializeField] private PlayerDamageReceiver _damageReceiver;
+        [Tooltip("ITransformInput uygulayan bileşen (örn. TransformInput). Boş bırakılabilir.")]
+        [SerializeField] private MonoBehaviour _transformInputSource;
 
         [Header("Modeller (ikisi de prefabda hazır, biri kapalı)")]
         [SerializeField] private GameObject _walnutModel;
@@ -35,6 +37,7 @@ namespace CevizBeyni.Player
         [SerializeField, Min(0f)] private float _graceAfterRevert = 1f;
 
         private GameManager _gameManager;
+        private ITransformInput _transformInput;
 
         public PlayerForm CurrentForm { get; private set; } = PlayerForm.Walnut;
         public float CarTimeRemaining { get; private set; }
@@ -42,6 +45,9 @@ namespace CevizBeyni.Player
 
         /// <summary>UI için 0..1 (kalan araba süresi).</summary>
         public float CarTimeNormalized => _carDuration > 0f ? CarTimeRemaining / _carDuration : 0f;
+
+        /// <summary>UI için 0..1 (kalan bekleme süresi; 1 = yeni başladı, 0 = hazır).</summary>
+        public float CooldownNormalized => _cooldown > 0f ? CooldownRemaining / _cooldown : 0f;
 
         public bool CanTransform =>
             _gameManager != null
@@ -55,6 +61,30 @@ namespace CevizBeyni.Player
             {
                 Debug.LogError("[TransformationController] Referanslar eksik.", this);
                 enabled = false;
+                return;
+            }
+
+            _transformInput = _transformInputSource as ITransformInput;
+
+            if (_transformInputSource != null && _transformInput == null)
+            {
+                Debug.LogWarning("[TransformationController] Atanan bileşen ITransformInput uygulamıyor.", this);
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (_transformInput != null)
+            {
+                _transformInput.TransformRequested += RequestTransform;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_transformInput != null)
+            {
+                _transformInput.TransformRequested -= RequestTransform;
             }
         }
 

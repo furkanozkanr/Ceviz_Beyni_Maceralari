@@ -38,8 +38,17 @@ namespace CevizBeyni.Obstacles
         [SerializeField, Min(0f)] private float _fireballSpeed = 12f;
         [SerializeField, Min(1f)] private float _despawnBehindDistance = 10f;
 
+        [Header("Zorluk (opsiyonel)")]
+        [Tooltip("IDifficultyProvider uygulayan bileşen (örn. DifficultyController).")]
+        [SerializeField] private MonoBehaviour _difficultySource;
+        [Tooltip("En yüksek zorlukta doğma aralığının çarpanı (küçük = daha sık).")]
+        [SerializeField, Range(0.1f, 1f)] private float _intervalScaleAtMaxDifficulty = 0.45f;
+        [Tooltip("En yüksek zorlukta ateş topu hızının çarpanı.")]
+        [SerializeField, Min(1f)] private float _speedScaleAtMaxDifficulty = 1.6f;
+
         private ObjectPooler<Fireball> _pool;
         private GameManager _gameManager;
+        private IDifficultyProvider _difficulty;
         private float _spawnTimer;
         private bool _isRunning;
 
@@ -58,6 +67,7 @@ namespace CevizBeyni.Obstacles
                 return;
             }
 
+            _difficulty = _difficultySource as IDifficultyProvider;
             _pool = new ObjectPooler<Fireball>(_fireballPrefab, transform, _initialPoolSize, _maxPoolSize);
         }
 
@@ -144,14 +154,14 @@ namespace CevizBeyni.Obstacles
                 return;
             }
 
-            fireball.Initialize(_fireballSpeed);
+            fireball.Initialize(_fireballSpeed * Mathf.Lerp(1f, _speedScaleAtMaxDifficulty, DifficultyLevel));
         }
 
         private void OnGameStateChanged(GameState previous, GameState current)
         {
             _isRunning = current.IsRunActive();
 
-            bool newRunStarted = current == GameState.Playing && previous != GameState.Transformation;
+            bool newRunStarted = current.IsNewRunStart(previous);
 
             // Menüye dönüş veya yeni koşu: ekranı temizle. Game Over'da toplar donuk kalır.
             if (current == GameState.Menu || newRunStarted)
@@ -163,7 +173,10 @@ namespace CevizBeyni.Obstacles
 
         private void ResetSpawnTimer()
         {
-            _spawnTimer = Random.Range(_minSpawnInterval, _maxSpawnInterval);
+            float intervalScale = Mathf.Lerp(1f, _intervalScaleAtMaxDifficulty, DifficultyLevel);
+            _spawnTimer = Random.Range(_minSpawnInterval, _maxSpawnInterval) * intervalScale;
         }
+
+        private float DifficultyLevel => _difficulty != null ? _difficulty.Level : 0f;
     }
 }

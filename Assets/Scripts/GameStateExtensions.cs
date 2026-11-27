@@ -10,5 +10,13 @@ namespace CevizBeyni.Core
         {
             return state == GameState.Playing || state == GameState.Transformation;
         }
+
+        /// <summary>
+        /// Bu geçiş yeni bir koşu mu başlatıyor? (Dönüşümden dönüş yeni koşu değildir.)
+        /// </summary>
+        public static bool IsNewRunStart(this GameState current, GameState previous)
+        {
+            return current == GameState.Playing && previous != GameState.Transformation;
+        }
     }
 }
