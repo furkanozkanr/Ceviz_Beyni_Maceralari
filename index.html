@@ -35,9 +35,37 @@ h1{margin:0;font-size:38px;line-height:1.05;color:#ffd84a;font-weight:900;text-s
 .panel h2{margin:0 0 10px;color:#ffd84a;font-size:28px}.panel p{margin:8px 0;font-size:17px}.big{font-size:60px}
 #toast{position:fixed;left:50%;top:38%;transform:translate(-50%,0);background:rgba(20,30,70,.85);color:#fff;border:2px solid #ffd84a;border-radius:16px;padding:10px 18px;font-weight:800;font-size:17px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:84%}
 #hint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);text-align:center;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000;pointer-events:none;display:none}
+#err{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:99999;display:none;background:rgba(150,10,10,.95);color:#fff;border:2px solid #fff;border-radius:12px;padding:8px 12px;font:12px/1.35 monospace;max-height:40%;overflow:auto;-webkit-user-select:text;user-select:text;word-break:break-word}
+#err b{display:block;font-size:13px;margin-bottom:3px}
+#err u{position:absolute;right:10px;top:6px;font-size:16px;text-decoration:none;padding:2px 8px}
+#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;z-index:5}
 </style>
 </head>
 <body>
+<div id="err"></div>
+<div id="boot">Yükleniyor…</div>
+<script>
+(function(){
+  var seen={};
+  function show(msg){
+    try{
+      if(seen[msg])return;seen[msg]=1;
+      var e=document.getElementById('err');if(!e)return;
+      e.style.display='block';
+      e.innerHTML='<u onclick="this.parentNode.style.display=\'none\'">✕</u><b>⚠ Hata</b>';
+      var d=document.createElement('div');d.textContent=msg;e.appendChild(d);
+    }catch(x){}
+  }
+  window.__showErr=show;
+  window.addEventListener('error',function(ev){
+    if(ev.target&&ev.target!==window&&(ev.target.src||ev.target.href)){show('Dosya yüklenemedi: '+(ev.target.src||ev.target.href));return}
+    show((ev.message||'Bilinmeyen hata')+(ev.lineno?' (satır '+ev.lineno+(ev.colno?':'+ev.colno:'')+')':''));
+  },true);
+  window.addEventListener('unhandledrejection',function(ev){
+    var r=ev.reason;show('Promise hatası: '+(r&&r.message?r.message:r));
+  });
+})();
+</script>
 <div id="hud">
   <div id="row1"><div class="pill" id="lv">BÖLÜM 1</div><div class="pill" id="gold">🪙 0</div></div>
   <div id="barw"><div id="bar"></div><div id="pct">0%</div></div>
@@ -50,9 +78,20 @@ h1{margin:0;font-size:38px;line-height:1.05;color:#ffd84a;font-weight:900;text-s
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+if(typeof THREE==='undefined'){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')}
+</script>
+<script>
+if(typeof THREE==='undefined'){document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')}
+</script>
+<script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
+if(typeof THREE==='undefined'){
+  const b=$('boot');if(b)b.style.display='none';
+  window.__showErr('Three.js kütüphanesi hiçbir CDN\'den yüklenemedi. İnternet bağlantını veya reklam/içerik engelleyiciyi kontrol et.');
+  return;
+}
 const VEH=[{n:'Araba',i:'🚗'},{n:'Tekne',i:'⛵'},{n:'Helikopter',i:'🚁'},{n:'Otobüs',i:'🚌'},{n:'Tren',i:'🚆'},{n:'Uçak',i:'✈️'}];
 let save={level:1,gold:0,unlocked:0};
 try{Object.assign(save,JSON.parse(localStorage.getItem('cbm_save')||'{}'))}catch(e){}
@@ -61,7 +100,16 @@ const rnd=Math.random, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ease=t=>1-Math.pow(1-t,3);
 
 /* ---------- Sahne ---------- */
-const renderer=new THREE.WebGLRenderer({antialias:true});
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true})}
+catch(e1){
+  try{renderer=new THREE.WebGLRenderer({antialias:false})}
+  catch(e2){
+    const b=$('boot');if(b)b.style.display='none';
+    window.__showErr('WebGL başlatılamadı: '+(e2&&e2.message?e2.message:e2)+' — tarayıcın WebGL\'i desteklemiyor veya kapalı olabilir.');
+    return;
+  }
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene();
@@ -385,7 +433,6 @@ function updateRun(dt,lifting){
   }
   for(const c of coins){
     if(!c.visible)continue;const dz=c.position.z-hz;
-    if(dz<-3)break===undefined;
     if(Math.abs(dz)>1.6)continue;
     if(Math.abs(c.position.x-hx)<.95&&Math.abs(c.position.y-(hero.position.y+1))<(inV?2.4:1.4)){c.visible=false;save.gold++;burst(c.position.x,c.position.y,c.position.z,5,[0xffd84a],2,1);hud()}
   }
@@ -576,16 +623,24 @@ document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 let last=performance.now();
 function loop(now){
   requestAnimationFrame(loop);
-  const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
-  if(state==='menu')updateMenu(dt);
-  else if(state==='run')updateRun(dt,false);
-  else if(state==='lift')updateLift(dt);
-  else if(state==='maze')updateMaze(dt);
-  else if(state==='win')updateWin(dt);
-  stepP(dt);
-  renderer.render(scene,cam);
+  try{
+    const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
+    if(state==='menu')updateMenu(dt);
+    else if(state==='run')updateRun(dt,false);
+    else if(state==='lift')updateLift(dt);
+    else if(state==='maze')updateMaze(dt);
+    else if(state==='win')updateWin(dt);
+    stepP(dt);
+    renderer.render(scene,cam);
+  }catch(e){window.__showErr('Döngü hatası ['+state+']: '+(e&&e.stack?e.stack.split('\n').slice(0,3).join(' | '):e))}
 }
-hud();showMenu();requestAnimationFrame(loop);
+try{
+  hud();showMenu();requestAnimationFrame(loop);
+  const b=$('boot');if(b)b.style.display='none';
+}catch(e){
+  const b=$('boot');if(b)b.style.display='none';
+  window.__showErr('Başlatma hatası: '+(e&&e.stack?e.stack.split('\n').slice(0,3).join(' | '):e));
+}
 })();
 </script>
 </body>
