@@ -1,5 +1,14 @@
 # Sürüm Notları
 
+## 2.2.0
+
+### Yeni
+- **Türk Lirası banknotları**: altın paraların yerine 5, 10, 20, 50, 100 ve 200 ₺ banknotlar geldi (ön ve arka yüz). Tasarımlar oyuna özeldir; 8K vektör ana dosyalardan 1024×512 oyun dokularına küçültüldü.
+- **Ekonomi TL'ye çevrildi**: tüm fiyat ve ödüller 10 kat ölçeklendi, eski kayıtlar otomatik 10 ile çarpılır.
+- **Tam ekran 4K açılış**: bulanık arka plan kaldırıldı. OYNA'ya basınca motto kısa süre görünür, sonra oyun başlar; oyun hazır değilse "Oyun yükleniyor…" gösterilir.
+- **Yeni logo ve ikonlar**: ana ekran, sekme, iOS, link önizlemesi; ikon zemini buz mavisi.
+- **Grafik**: 2048 gölge haritası, daha yüksek anizotropik filtre, kenar ışığı, hız çizgileri ve vinyet.
+
 ## 2.1.0
 
 ### Yeni

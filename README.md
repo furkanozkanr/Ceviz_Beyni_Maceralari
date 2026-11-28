@@ -41,14 +41,14 @@ Oyun tek dosyalık bir web uygulaması (`index.html`) olarak çalışır ve **PW
 ### ✨ Öne Çıkanlar
 
 - 📱 Telefon için tasarlanmış dokunmatik kontroller ve arayüz
-- 🎬 Özel çizim açılış görseli (Ceviz Beyni, kötü kral ve şato), mottolu açılış ekranı ve gerçek **OYNA** butonu
+- 🎬 Tam ekran, **4K** özel çizim açılış görseli (Ceviz Beyni, kötü kral ve şato); **OYNA**'ya basınca motto kısa süre görünür ve oyun başlar
 - 🧠 3D karakter, kristal köprü yol, uçan adalar ve şatolu atmosfer
 - 🎩 **Şapka Gücü** ile araca dönüşüm
-- 🪙 Altın toplama, **kombo çarpanı**, skor ve bölüm sonunda **3 yıldız** değerlendirmesi
+- 💵 **Türk Lirası banknotları** (5, 10, 20, 50, 100, 200 ₺) toplama, **kombo çarpanı**, skor ve bölüm sonunda **3 yıldız** değerlendirmesi
 - 🛡️🧲 Yolda toplanan **kalkan** ve **mıknatıs** güçlendiricileri
 - 🔊 Dosyasız, canlı üretilen **ses efektleri ve müzik** (ayarlardan kapatılabilir)
 - ⏸️ Özel tasarım duraklat düğmesi (uygulama arka plana atılınca otomatik duraklar)
-- 🛒 Altınla alınan **yükseltmeler** ve **şapka renkleri**
+- 🛒 Toplanan parayla alınan **yükseltmeler** ve **şapka renkleri**
 - 🎁 Günlük ödül, ödüllü görevler, başarılar, mağaza ve rekorlar ekranları
 - 🌍 Her bölümde değişen tema (çayır, çöl, kış, gün batımı, lav, kristal)
 - 💾 İlerleme telefonda otomatik kaydedilir
@@ -151,39 +151,40 @@ Altın şapka, ulaşım araçlarına dönüşebilir. Hangi araca dönüşürse d
 - Karakter **3 şeritli** köprü yolda sürekli ileri koşar.
 - Ekranda parmağını kaydırarak şerit değiştirir, zıplar veya kayarsın.
 
-### 🧱 Engeller ve Altınlar
+### 🧱 Engeller ve Paralar
+- Yolda dönen **TL banknotları** toplanır: çoğu 5/10/20 ₺, nadiren 50/100/200 ₺ çıkar; engellerin üstündeki havadaki notlar daha değerlidir. Banknotlar oyuna özel tasarımdır, gerçek paranın kopyası değildir.
 - Yolda tahta sandıklar, çizgili bariyerler ve alçak engeller çıkar.
-- Çarpınca altın kaybedersin (**Çarptın! −5 altın**) ve kombon sıfırlanır; ekran kızarır, telefon titrer.
-- Art arda toplanan altınlar **kombo** yapar (10 altında bir çarpan artar, en çok **x5**).
-- Yoldaki **🛡️ kalkan** bir çarpmayı emer (en fazla 3), **🧲 mıknatıs** 8 saniye altınları kendine çeker.
+- Çarpınca para kaybedersin (**Çarptın! −50 ₺**) ve kombon sıfırlanır; ekran kızarır, telefon titrer.
+- Art arda toplanan banknotlar **kombo** yapar (10 notta bir çarpan artar, en çok **x5**).
+- Yoldaki **🛡️ kalkan** bir çarpmayı emer (en fazla 3), **🧲 mıknatıs** 8 saniye banknotları kendine çeker.
 - Engel aralığı hıza göre ayarlanır; yüksek bölümlerde bile tepki süresi adildir.
 
 ### 🎩 Şapka Gücü
 Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokununca altın şapka devreye girer ve Ceviz Beyni o bölümün aracına dönüşür. Araç formunda tehlikelerden korunur ve daha hızlı ilerlersin. Süre dolunca Ceviz Beyni'ne geri dönülür.
 
 ### ⭐ Skor, Yıldız ve Rekorlar
-- Skor; mesafe, altın (kombo ile çarpılır), güçlendirici ve kırılan engellerden gelir; labirenti ne kadar hızlı bitirirsen o kadar bonus alırsın.
-- Bölüm sonunda **1–3 yıldız** verilir: bitirmek 1, altınların %35'i 2, altınların %60'ı ve en çok 2 çarpma 3 yıldızdır. Yıldız sayısı altın sandığındaki ödülü artırır.
+- Skor; mesafe, banknot (kombo ile çarpılır), güçlendirici ve kırılan engellerden gelir; labirenti ne kadar hızlı bitirirsen o kadar bonus alırsın.
+- Bölüm sonunda **1–3 yıldız** verilir: bitirmek 1, banknotların %35'i 2, banknotların %60'ı ve en çok 2 çarpma 3 yıldızdır. Yıldız sayısı Hazine Sandığı'ndaki ödülü artırır.
 - Üstteki **‹ ›** oklarıyla tamamladığın bölümleri tekrar oynayıp daha çok yıldız toplayabilirsin.
 - **Rekorlar** ekranı bu telefondaki en iyi 5 skoru gösterir.
 
 ### 🛒 Mağaza
 | Yükseltme | Etki | Seviye |
 |---|---|---|
-| 🧲 Mıknatıs | Altın çekme alanı büyür | 5 |
+| 🧲 Mıknatıs | Banknot çekme alanı büyür | 5 |
 | 🎩 Şapka Süresi | Araç gücü +1 sn / seviye | 5 |
 | 🛡️ Başlangıç Kalkanı | Her bölüme kalkanla başla | 3 |
 
-Ayrıca **Gümüş, Gül ve Zümrüt** şapka renkleri satın alınabilir.
+Ayrıca **Gümüş, Gül ve Zümrüt** şapka renkleri satın alınabilir. Fiyatlar TL cinsindendir (ör. Mıknatıs 800 ₺, şapka rengi 2.000–3.000 ₺).
 
 ### 📈 Bölümler ve İlerleme
 - Üstteki çubukta **bölüm numarası**, **ilerleme yüzdesi** ve **kupa** puanı görünür.
 - Bölüm tamamlandıkça yeni araçların kilidi açılır; araç simgeleri ekranın üstünde sıralanır.
 - Her bölümde zemin, gökyüzü ve renk teması değişir.
-- İlerleme ve altın, telefonun tarayıcı depolamasında saklanır. **Ayarlar** ⚙️ üzerinden sıfırlanabilir.
+- İlerleme ve para, telefonun tarayıcı depolamasında saklanır. **Ayarlar** ⚙️ üzerinden sıfırlanabilir.
 
 ### 🏠 Menü
-**Günlük Ödül**, **Görevler** (tamamlayınca altın ödülü), **Başarılar**, **Mağaza** ve **Rekorlar** ekranları ana menüden açılır, ortadaki büyük **OYNA** butonu oyunu başlatır.
+**Günlük Ödül**, **Görevler** (tamamlayınca TL ödülü), **Başarılar**, **Mağaza** ve **Rekorlar** ekranları ana menüden açılır, ortadaki büyük **OYNA** butonu oyunu başlatır.
 
 ---
 
@@ -217,11 +218,11 @@ Ayrıca **Gümüş, Gül ve Zümrüt** şapka renkleri satın alınabilir.
 ```
 index.html              # Oyunun tamamı (sahne, oynanış, arayüz, açılış, kurulum çubuğu)
 manifest.webmanifest    # Uygulama adı, ikonlar, tam ekran ayarı
-sw.js                   # Servis çalışanı v2 (çevrimdışı oynama, Three.js önbelleği)
+sw.js                   # Servis çalışanı (çevrimdışı oynama, Three.js önbelleği)
 CHANGELOG.md            # Sürüm notları
 docs/
 ├── icons/              # Uygulama ve kısayol ikonları
-└── images/             # Logo, karakter görselleri, açılış görseli (acilis-sanati.jpg, acilis-arka.jpg)
+└── images/             # Logo, karakter görselleri, 4K açılış görseli (acilis-sanati-4k.jpg), link önizlemesi (og-image.jpg) ve TL banknot dokuları (tl/)
 Assets/                 # Unity prototipi: C# betikleri ve dokular (arşiv)
 .github/workflows/      # Otomatik zip açma ve görsel düzenleme
 ```
@@ -249,10 +250,10 @@ Assets/                 # Unity prototipi: C# betikleri ve dokular (arşiv)
 - [x] Telefon için dokunmatik kontrol ve arayüz
 - [x] 3 şeritli koşu, zıplama ve kayma
 - [x] Şapka Gücü ile 6 araca dönüşüm
-- [x] Bölüm ilerlemesi, altın, kupa ve tema çeşitliliği
+- [x] Bölüm ilerlemesi, TL banknotları, kupa ve tema çeşitliliği
 - [x] Günlük ödül, görevler, başarılar, liderlik ekranı
-- [x] Açılış ekranı (karakter, motto, OYNA)
-- [x] Telefona indirme (PWA) ve ana ekran ikonu
+- [x] Tam ekran 4K açılış ekranı (karakter, OYNA → motto → oyun)
+- [x] Telefona indirme (PWA) ve buz mavisi zeminli ana ekran ikonu
 - [x] Ses efektleri ve müzik
 - [x] Mağaza: yükseltmeler ve şapka renkleri
 - [x] Skor, kombo, yıldız ve yerel rekorlar
