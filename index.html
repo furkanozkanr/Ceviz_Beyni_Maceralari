@@ -128,7 +128,7 @@ h1{background:linear-gradient(#fff6b0,#ffd700 45%,#d98a00);-webkit-background-cl
 <circle cx="41.5" cy="56" r="3.6" fill="#7a4018"/><circle cx="58.5" cy="56" r="3.6" fill="#7a4018"/><circle cx="41.8" cy="56" r="1.8" fill="#000"/><circle cx="58.2" cy="56" r="1.8" fill="#000"/>
 <path d="M31 46l13 4M69 46l-13 4" stroke="#111" stroke-width="3.6" stroke-linecap="round"/>
 <path d="M33 68q17 20 34 0z" fill="#8a1020" stroke="#2a0610" stroke-width="1.6" stroke-linejoin="round"/><path d="M36 69h28q-4 4-14 4t-14-4z" fill="#fff"/><path d="M42 78q8 4 16 0q-3-4-8-4t-8 4z" fill="#ff7a8a"/>
-<path d="M32 36l2-20q16-7 32 0l2 20z" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 30q18 6 36 0v5q-18 6-36 0z" fill="#d0161e"/><ellipse cx="50" cy="37" rx="27" ry="6" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.8"/></g></svg></div>
+<path d="M32 36l2-20q16-7 32 0l2 20z" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 30q18 6 36 0v5q-18 6-36 0z" fill="#d0161e"/><ellipse cx="50" cy="37" rx="27" ry="6" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.8"/><image href="docs/images/karakter-portre.jpg" x="9" y="9" width="82" height="82" preserveAspectRatio="xMidYMid slice"/></g><circle cx="50" cy="50" r="41" fill="none" stroke="#5a3600" stroke-width="1.2" opacity=".6"/></svg></div>
     <div id="logo"><div class="l1">CEVİZ BEYNİ</div><div class="l2"><i>★</i><span>MACERALARI</span><i>★</i></div></div>
     <div id="rt"><div class="pill" id="gold"></div><button id="gear" aria-label="Ayarlar"></button></div></div>
   <div id="prog"><span id="lv">BÖLÜM 1</span><div id="bw"><div id="bar"></div><div id="pct">0%</div></div><span id="tro"></span></div>
@@ -516,9 +516,9 @@ function trackTex(t){
   g.fillStyle='#46547a';g.fillRect(0,0,256,512);
   for(let r=0;r<8;r++)for(let k=-1;k<5;k++){const x=k*64+(r%2?32:0)+2,y=r*64+2,l=60+rnd()*14;
     g.fillStyle='hsl('+(218+rnd()*10)+',20%,'+l+'%)';rrect(g,x,y,60,60,8);g.fill();
-    g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.beginPath();g.moveTo(x+8,y+3);g.lineTo(x+52,y+3);g.stroke();
+    g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=2;g.beginPath();g.moveTo(x+8,y+3);g.lineTo(x+52,y+3);g.stroke();
     g.fillStyle='rgba(255,255,255,.1)';g.fillRect(x+10,y+8,22,6)}
-  g.fillStyle='rgba(255,255,255,.9)';for(let r=0;r<8;r++){g.fillRect(85,r*64+10,5,40);g.fillRect(171,r*64+10,5,40)}
+  g.fillStyle='rgba(255,255,255,.5)';for(let r=0;r<8;r++){g.fillRect(85,r*64+10,5,40);g.fillRect(171,r*64+10,5,40)}
   g.fillStyle=t.edge;g.fillRect(0,0,7,512);g.fillRect(249,0,7,512);
   const x=new THREE.CanvasTexture(c);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=8;return x;
 }
@@ -554,7 +554,7 @@ function buildRun(){
   runWorld=new THREE.Group();scene.add(runWorld);obs=[];coins=[];rings=[];pads=[];balloons=[];castle=null;
   const tl=L+220,cz=-(L+100)/2+25;
   const t=trackTex(TH);t.repeat.set(1,tl/12.8);
-  const sideM=new THREE.MeshStandardMaterial({color:0x7d8cb5,roughness:.6,envMapIntensity:.4}),deckM=new THREE.MeshStandardMaterial({map:t,roughness:.18,metalness:.12,envMapIntensity:1.5});
+  const sideM=new THREE.MeshStandardMaterial({color:0x7d8cb5,roughness:.6,envMapIntensity:.4}),deckM=new THREE.MeshStandardMaterial({map:t,color:0xa4afcc,roughness:.88,metalness:0,envMapIntensity:.18});
   const deck=new THREE.Mesh(new THREE.BoxGeometry(6.4,1,tl),[sideM,sideM,deckM,sideM,sideM,sideM]);deck.position.set(0,-.5,cz);deck.receiveShadow=true;runWorld.add(deck);
   const under=new THREE.Mesh(new THREE.BoxGeometry(4.6,1.6,tl),new THREE.MeshStandardMaterial({color:0x56648d,roughness:.8}));under.position.set(0,-1.8,cz);runWorld.add(under);
   const parM=new THREE.MeshStandardMaterial({color:0xb8c4e6,roughness:.5,envMapIntensity:.5});
