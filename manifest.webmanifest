@@ -8,7 +8,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#7ec8ff",
+  "background_color": "#050505",
   "theme_color": "#7ec8ff",
   "categories": ["games"],
   "icons": [

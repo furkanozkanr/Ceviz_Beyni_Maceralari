@@ -4,7 +4,7 @@
  * - Sayfa: önce ağ, olmazsa önbellek. Görsel/ikon: önbellekten hemen, arkada yenile.
  * Sürüm değişince eski önbellekler otomatik silinir.
  */
-const V = 'cbm-v2';
+const V = 'cbm-v3';   // v3: yeni logo ikonları önbellekte yenilensin
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './docs/icons/icon-192.png', './docs/icons/icon-512.png', './docs/icons/apple-touch-icon.png', './docs/icons/favicon-32.png',
   './docs/images/karakter-portre.jpg', './docs/images/ceviz-beyni-logo-web.png', './docs/images/arkaplan-web.jpg'];

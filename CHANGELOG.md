@@ -3,6 +3,7 @@
 ## 2.0.0
 
 ### Yeni
+- **Yeni logo**: ana ekran/kısayol ikonu, tarayıcı sekmesi ikonu ve "İNDİR" çubuğu artık Ceviz Beyni logosunu gösterir (normal ve maskable ikonlar).
 - **Ses**: WebAudio ile canlı üretilen efektler (altın, zıplama, çarpma, kalkan, güç, zafer…) ve bölüme göre tonu/temposu değişen müzik. Ses dosyası yoktur.
 - **Duraklatma**: ⏸ düğmesi, `Esc`/`P`, uygulama arka plana atılınca otomatik duraklatma.
 - **Skor sistemi**: kombo çarpanı (en çok x5), bölüm sonu 1–3 yıldız, yerel en iyi 5 skor (Rekorlar). Sahte liderlik tablosu kaldırıldı.
