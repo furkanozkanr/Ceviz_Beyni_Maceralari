@@ -6,6 +6,7 @@
 - **Yeni açılış ekranı**: referans görsel (Ceviz Beyni, kötü kral, şato) oyunun açılışına eklendi. Telefonda dikey ekranda çerçeveli kart, yatay ekran ve masaüstünde tam ekran gösterilir; çevresi görselin renklerinden oluşan bulanık bir arka planla dolar.
 - **Gerçek OYNA butonu**: görselin içindeki OYNA kaldırıldı; yerine görseldeki stile uygun, dokunmatik, kırmızı-altın, defne yapraklı ve parlama animasyonlu gerçek bir düğme eklendi.
 - **Özel duraklat düğmesi**: sade çubuk simgesi yerine altın çerçeveli, camsı lacivert kubbeli, şapka bantlı özel tasarım duraklat simgesi.
+- **Yeni ikon/logo**: ana ekran ikonu, tarayıcı sekmesi ikonu ve İNDİR çubuğu artık yeni görseldeki Ceviz Beyni karakterini gösterir (normal ve maskable).
 - **Başlık**: oyunun adı her yerde **Ceviz Beyni’nin Maceraları** olarak güncellendi (sekme başlığı, uygulama adı, üst çubuk logosu).
 
 ### Teknik
