@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/images/ceviz-beyni-logo-v2.png" alt="Ceviz Beyni Maceraları Logo" width="420"/>
+<img src="docs/images/ceviz-beyni-logo-v2.png" alt="Ceviz Beyni’nin Maceraları Logo" width="420"/>
 
 <img src="docs/images/ceviz-beyni-on-arka.jpg" alt="Ceviz Beyni - ön ve arka görünüm" width="75%"/>
 
-# 🧠🎩 Ceviz Beyni Maceraları
+# 🧠🎩 Ceviz Beyni’nin Maceraları
 
 ### *"Efendim, zekâ bende; macera ise her yerde!"*
 
@@ -34,20 +34,20 @@ Sihirli altın şapkalı, kaslı bir beyin kahramanıyla oynanan, **telefon içi
 
 ## 🎮 Oyun Hakkında
 
-**Ceviz Beyni Maceraları**, telefonda parmakla oynanan 3D bir sonsuz koşu oyunudur. Oyuncu, 3 şeritli bir köprü yolda sürekli ileri koşan **Ceviz Beyni**'ni yönetir; engellerden kaçar, altınları toplar ve **sihirli altın şapkasının** gücüyle farklı araçlara dönüşür.
+**Ceviz Beyni’nin Maceraları**, telefonda parmakla oynanan 3D bir sonsuz koşu oyunudur. Oyuncu, 3 şeritli bir köprü yolda sürekli ileri koşan **Ceviz Beyni**'ni yönetir; engellerden kaçar, altınları toplar ve **sihirli altın şapkasının** gücüyle farklı araçlara dönüşür.
 
 Oyun tek dosyalık bir web uygulaması (`index.html`) olarak çalışır ve **PWA** desteği sayesinde telefona uygulama gibi kurulabilir. Kurulum, mağaza veya APK gerekmez.
 
 ### ✨ Öne Çıkanlar
 
 - 📱 Telefon için tasarlanmış dokunmatik kontroller ve arayüz
-- 🎬 Karakter ve mottolu açılış ekranı, altta **OYNA** butonu
+- 🎬 Özel çizim açılış görseli (Ceviz Beyni, kötü kral ve şato), mottolu açılış ekranı ve gerçek **OYNA** butonu
 - 🧠 3D karakter, kristal köprü yol, uçan adalar ve şatolu atmosfer
 - 🎩 **Şapka Gücü** ile araca dönüşüm
 - 🪙 Altın toplama, **kombo çarpanı**, skor ve bölüm sonunda **3 yıldız** değerlendirmesi
 - 🛡️🧲 Yolda toplanan **kalkan** ve **mıknatıs** güçlendiricileri
 - 🔊 Dosyasız, canlı üretilen **ses efektleri ve müzik** (ayarlardan kapatılabilir)
-- ⏸️ Duraklatma (uygulama arka plana atılınca otomatik duraklar)
+- ⏸️ Özel tasarım duraklat düğmesi (uygulama arka plana atılınca otomatik duraklar)
 - 🛒 Altınla alınan **yükseltmeler** ve **şapka renkleri**
 - 🎁 Günlük ödül, ödüllü görevler, başarılar, mağaza ve rekorlar ekranları
 - 🌍 Her bölümde değişen tema (çayır, çöl, kış, gün batımı, lav, kristal)
@@ -195,7 +195,7 @@ Ayrıca **Gümüş, Gül ve Zümrüt** şapka renkleri satın alınabilir.
 | Zıpla | Yukarı kaydır |
 | Kay | Aşağı kaydır |
 | Şapka Gücü (dönüşüm) | Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokun |
-| Duraklat | Sağ üstteki ⏸ düğmesi |
+| Duraklat | Sağ üstteki altın çerçeveli duraklat düğmesi |
 
 > Bilgisayarda deneme için klavye de desteklenir: ← → ↑ ↓ / **A W S D**, dönüşüm için **Boşluk**, duraklatmak için **Esc** veya **P**.
 
@@ -221,7 +221,7 @@ sw.js                   # Servis çalışanı v2 (çevrimdışı oynama, Three.j
 CHANGELOG.md            # Sürüm notları
 docs/
 ├── icons/              # Uygulama ve kısayol ikonları
-└── images/             # Logo, karakter görselleri, arka plan
+└── images/             # Logo, karakter görselleri, açılış görseli (acilis-sanati.jpg, acilis-arka.jpg)
 Assets/                 # Unity prototipi: C# betikleri ve dokular (arşiv)
 .github/workflows/      # Otomatik zip açma ve görsel düzenleme
 ```

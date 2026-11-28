@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#7ec8ff">
-<title>Ceviz Beyni Maceraları</title>
+<title>Ceviz Beyni’nin Maceraları</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="docs/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="docs/icons/icon-192.png">
@@ -13,7 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ceviz Beyni">
 <meta name="description" content="Sihirli altın şapkalı, kaslı beyin kahramanıyla hızlı tempolu sonsuz koşu macerası.">
-<meta property="og:title" content="Ceviz Beyni Maceraları">
+<meta property="og:title" content="Ceviz Beyni’nin Maceraları">
+<link rel="preload" as="image" href="docs/images/acilis-sanati.jpg">
 <meta property="og:description" content="Efendim, zekâ bende; macera ise her yerde!">
 <meta property="og:image" content="https://furkanozkanr.github.io/Ceviz_Beyni_Maceralari/docs/icons/icon-512.png">
 <style>
@@ -55,15 +56,41 @@ h1{background:linear-gradient(#fff6b0,#ffd700 45%,#d98a00);-webkit-background-cl
 @keyframes spark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 .sp{transform-box:fill-box;transform-origin:center;animation:spark 1.6s infinite}
 
-#intro{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 64px) 18px calc(env(safe-area-inset-bottom,0px) + 30px);background:linear-gradient(#3f9cff,#bfe6ff);text-align:center;overflow:hidden;transition:opacity .35s}
-#intro::before{content:"";position:absolute;inset:0;background:url(docs/images/arkaplan-web.jpg) center/cover no-repeat}
-#intro>*{position:relative}
+#intro{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px);padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 18px);background:#2a1a5e url(docs/images/acilis-arka.jpg) center/cover no-repeat;text-align:center;overflow:hidden;transition:opacity .35s}
+#intro::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(20,8,60,0) 30%,rgba(20,8,60,.6))}
+#intro>*{position:relative;z-index:1}
 #intro.out{opacity:0;pointer-events:none}
-#introLogo{width:min(94vw,470px);max-height:46vh;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,40,.5))}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#introArt{flex:none;width:min(100%,760px);aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:3px solid #ffd84a;background:#2a1a5e;box-shadow:0 0 0 3px #8a5600,0 14px 32px rgba(10,0,40,.65),0 0 36px rgba(255,200,60,.35)}
+#introImg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%;animation:introZoom 14s ease-in-out infinite alternate}
+@keyframes introZoom{to{transform:scale(1.045)}}
+@media (min-width:600px){#introArt{aspect-ratio:16/9}}
 #motto{max-width:360px;background:linear-gradient(#2a4fb0,#1b2f78);border:4px solid #ffd84a;border-radius:22px;padding:14px 18px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.25)}
 #motto b{display:block;font-size:20px;font-style:italic;line-height:1.25;text-shadow:0 2px 0 rgba(0,0,0,.5)}
 #motto i{display:block;margin-top:6px;font-size:14px;font-style:normal;font-weight:800;color:#ffe27a}
-#introGo{flex:none;width:min(100%,340px)}
+/* gerçek OYNA düğmesi (görseldeki düğmenin birebir stili) */
+.introBtn{--lw:clamp(24px,8vw,34px);position:relative;pointer-events:auto;flex:none;width:min(88vw,340px);height:clamp(66px,10vh,86px);padding:0;border:0;background:none;font-family:inherit;cursor:pointer;animation:introPulse 1.3s ease-in-out infinite alternate}
+.introBtn:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:999px}
+.introBtn .lf{position:absolute;top:50%;left:0;width:var(--lw);height:118%;transform:translateY(-50%);filter:drop-shadow(0 3px 0 rgba(90,46,0,.7))}
+.introBtn .lf.r{left:auto;right:0;transform:translateY(-50%) scaleX(-1)}
+.introBtn .rim{position:absolute;inset:0 calc(var(--lw) - 8px);border-radius:999px;padding:5px;background:linear-gradient(#fff6b0,#ffd23a 35%,#e39a00 72%,#a86100);box-shadow:0 7px 0 #7a3f00,0 11px 20px rgba(40,0,50,.55),0 0 30px rgba(255,200,60,.75);transition:transform .08s,box-shadow .08s}
+.introBtn:active .rim{transform:translateY(5px);box-shadow:0 2px 0 #7a3f00,0 4px 10px rgba(40,0,50,.5),0 0 20px rgba(255,200,60,.6)}
+.introBtn .face{position:relative;height:100%;border-radius:999px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.3em;background:linear-gradient(#ff7d5e,#e5291f 42%,#b3121b);box-shadow:inset 0 0 0 2px #8a0f16,inset 0 -7px 12px rgba(90,0,10,.45)}
+.introBtn .face::before{content:"";position:absolute;left:5%;right:5%;top:5%;height:40%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.04))}
+.introBtn .face::after{content:"";position:absolute;top:-10%;bottom:-10%;width:26%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:introShine 2.8s ease-in-out infinite}
+.introBtn .tx{position:relative;font-weight:900;font-size:clamp(34px,10.5vw,46px);line-height:1;letter-spacing:1px;color:#ffe14d;-webkit-text-stroke:3px #5a2e00;paint-order:stroke fill;text-shadow:0 4px 0 #5a2e00}
+.introBtn .pl{position:relative;width:.95em;height:.95em;font-size:clamp(34px,10.5vw,46px);filter:drop-shadow(0 3px 0 #5a2e00)}
+@keyframes introPulse{to{transform:scale(1.045)}}
+@keyframes introShine{0%,55%{left:-40%}100%{left:130%}}
+/* yatay ekran / masaüstü: görsel tam ekran, düğme altta ortada */
+@media (orientation:landscape) and (min-aspect-ratio:13/10){
+  #intro{padding:0;justify-content:flex-end;gap:0}
+  #introArt{position:absolute;inset:0;width:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:none}
+  #introImg{object-fit:contain;animation:none}
+  #motto{display:none}
+  .introBtn{position:absolute;left:0;right:0;margin:0 auto;bottom:max(env(safe-area-inset-bottom,0px),2.8vh);width:min(40vw,360px);height:clamp(58px,13vh,84px)}
+  .introBtn .tx,.introBtn .pl{font-size:clamp(28px,7vh,44px)}
+}
 #inst{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:70;display:none;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(#27388a,#101a55);border:3px solid #ffd84a;border-radius:18px;color:#fff;font-weight:800;font-size:14px;line-height:1.2;box-shadow:0 6px 16px rgba(0,0,0,.5);text-align:left}
 #inst img{width:40px;height:40px;border-radius:50%;border:2px solid #ffd84a;flex:none}
 #inst span{flex:1;min-width:0}
@@ -73,7 +100,7 @@ body.playing #inst{display:none!important}
 #top{display:flex;align-items:flex-start;gap:8px}
 #portrait{width:64px;height:64px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 #logo{flex:1;text-align:center;min-width:0;margin-top:2px}
-.l1{font-size:clamp(21px,7.2vw,34px);font-weight:900;line-height:1;color:#ffd62e;-webkit-text-stroke:2.5px #5a2e00;paint-order:stroke fill;text-shadow:0 3px 0 #7a4200,0 6px 8px rgba(0,0,0,.4);letter-spacing:.5px;white-space:nowrap}
+.l1{font-size:clamp(17px,5.6vw,28px);font-weight:900;line-height:1;color:#ffd62e;-webkit-text-stroke:2.5px #5a2e00;paint-order:stroke fill;text-shadow:0 3px 0 #7a4200,0 6px 8px rgba(0,0,0,.4);letter-spacing:.5px;white-space:nowrap}
 .l2{display:inline-flex;align-items:center;gap:6px;padding:1px 10px;margin-top:3px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 3px,transparent 3px 10px),linear-gradient(#bd7a32,#7b4617);border:2px solid #ffd84a;border-radius:8px;box-shadow:0 3px 0 #4a2a0a,0 4px 8px rgba(0,0,0,.35)}
 .l2 span{font-weight:900;font-size:clamp(13px,4.4vw,20px);color:#ffd62e;-webkit-text-stroke:1.5px #3a1c00;paint-order:stroke fill;letter-spacing:.5px}
 .l2 i{color:#ffd84a;font-style:normal;font-size:15px;text-shadow:0 1px 0 #5a2e00}
@@ -111,9 +138,10 @@ body.playing #inst{display:none!important}
 /* v2: duraklatma, skor, mağaza, ayarlar */
 #flash{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;z-index:4;background:radial-gradient(ellipse at center,rgba(255,40,40,0) 42%,rgba(255,30,30,.62))}
 #flash.on{opacity:1;transition:none}
-#pauseBtn{pointer-events:auto;display:none;width:38px;height:38px;padding:0;border-radius:50%;border:3px solid #ffd84a;background:radial-gradient(circle at 35% 30%,#3b55c9,#101a55);align-items:center;justify-content:center;box-shadow:0 3px 6px rgba(0,0,0,.45)}
+#pauseBtn{pointer-events:auto;display:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;align-items:center;justify-content:center;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));transition:transform .08s}
+#pauseBtn:active{transform:scale(.9)}
 .playing #pauseBtn{display:flex}
-#pauseBtn .ic{width:22px;height:22px;filter:none}
+#pauseBtn .ic{width:100%;height:100%;filter:none;display:block}
 #stat{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-height:26px;font-weight:900;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.6)}
 #stat .chip{display:inline-flex;align-items:center;gap:4px;padding:1px 10px;border-radius:14px;background:rgba(10,20,70,.62);border:2px solid #ffd84a;font-size:13px;white-space:nowrap}
 #stat .chip .ic{width:17px;height:17px}
@@ -176,7 +204,7 @@ body.playing #inst{display:none!important}
 <path d="M31 46l13 4M69 46l-13 4" stroke="#111" stroke-width="3.6" stroke-linecap="round"/>
 <path d="M33 68q17 20 34 0z" fill="#8a1020" stroke="#2a0610" stroke-width="1.6" stroke-linejoin="round"/><path d="M36 69h28q-4 4-14 4t-14-4z" fill="#fff"/><path d="M42 78q8 4 16 0q-3-4-8-4t-8 4z" fill="#ff7a8a"/>
 <path d="M32 36l2-20q16-7 32 0l2 20z" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 30q18 6 36 0v5q-18 6-36 0z" fill="#d0161e"/><ellipse cx="50" cy="37" rx="27" ry="6" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.8"/><image href="docs/images/karakter-portre.jpg" x="9" y="9" width="82" height="82" preserveAspectRatio="xMidYMid slice"/></g><circle cx="50" cy="50" r="41" fill="none" stroke="#5a3600" stroke-width="1.2" opacity=".6"/></svg></div>
-    <div id="logo"><div class="l1">CEVİZ BEYNİ</div><div class="l2"><i>★</i><span>MACERALARI</span><i>★</i></div></div>
+    <div id="logo"><div class="l1">CEVİZ BEYNİ’NİN</div><div class="l2"><i>★</i><span>MACERALARI</span><i>★</i></div></div>
     <div id="rt"><div class="pill" id="gold"></div><button id="gear" aria-label="Ayarlar"></button><button id="pauseBtn" aria-label="Duraklat"></button></div></div>
   <div id="prog"><span id="lvw"><button class="lvb" id="lvp" aria-label="Önceki bölüm">‹</button><span id="lv">BÖLÜM 1</span><button class="lvb" id="lvn" aria-label="Sonraki bölüm">›</button></span><div id="bw"><div id="bar"></div><div id="pct">0%</div></div><span id="tro"></span></div>
   <div id="stat"></div>
@@ -187,7 +215,7 @@ body.playing #inst{display:none!important}
 <div id="toast"></div>
 <div id="ov"></div>
 <div id="modal"></div>
-<div id="intro"><img id="introLogo" src="docs/images/ceviz-beyni-logo-web.png" alt="Ceviz Beyni"><div id="motto"><b>“Efendim, zekâ bende; macera ise her yerde!”</b><i>Küçük oğlan, kocaman zeka!</i></div><button class="pbtn" id="introGo" type="button">OYNA</button></div>
+<div id="intro"><h1 class="sr">Ceviz Beyni’nin Maceraları</h1><div id="introArt"><img id="introImg" src="docs/images/acilis-sanati.jpg" width="1600" height="900" alt="Ceviz Beyni’nin Maceraları — Ceviz Beyni, kötü kral ve şato" decoding="async" fetchpriority="high"></div><div id="motto"><b>“Efendim, zekâ bende; macera ise her yerde!”</b><i>Küçük oğlan, kocaman zeka!</i></div><button class="introBtn" id="introGo" type="button" aria-label="Oyna"><svg class="lf" viewBox="0 0 40 100" aria-hidden="true"><path d="M31 95C9 78 6 32 30 5" fill="none" stroke="#b97a00" stroke-width="3" stroke-linecap="round"/><g fill="url(#gGold)" stroke="#5a3600" stroke-width="1.4" stroke-linejoin="round"><ellipse cx="14" cy="84" rx="5.2" ry="10" transform="rotate(-62 14 84)"/><ellipse cx="9" cy="68" rx="5.2" ry="10.5" transform="rotate(-82 9 68)"/><ellipse cx="8" cy="51" rx="5.2" ry="10.5" transform="rotate(-100 8 51)"/><ellipse cx="11" cy="34" rx="5.2" ry="10.5" transform="rotate(-122 11 34)"/><ellipse cx="19" cy="19" rx="5" ry="9.5" transform="rotate(-145 19 19)"/><ellipse cx="29" cy="9" rx="4.4" ry="8" transform="rotate(-170 29 9)"/></g></svg><svg class="lf r" viewBox="0 0 40 100" aria-hidden="true"><path d="M31 95C9 78 6 32 30 5" fill="none" stroke="#b97a00" stroke-width="3" stroke-linecap="round"/><g fill="url(#gGold)" stroke="#5a3600" stroke-width="1.4" stroke-linejoin="round"><ellipse cx="14" cy="84" rx="5.2" ry="10" transform="rotate(-62 14 84)"/><ellipse cx="9" cy="68" rx="5.2" ry="10.5" transform="rotate(-82 9 68)"/><ellipse cx="8" cy="51" rx="5.2" ry="10.5" transform="rotate(-100 8 51)"/><ellipse cx="11" cy="34" rx="5.2" ry="10.5" transform="rotate(-122 11 34)"/><ellipse cx="19" cy="19" rx="5" ry="9.5" transform="rotate(-145 19 19)"/><ellipse cx="29" cy="9" rx="4.4" ry="8" transform="rotate(-170 29 9)"/></g></svg><span class="rim"><span class="face"><span class="tx">OYNA</span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 7.5v33c0 1.6 1.7 2.5 3 1.7l26-16.5c1.2-.8 1.2-2.6 0-3.4L16 5.8c-1.300-.8-3 .1-3 1.700z" fill="url(#gGold)" stroke="#5a2e00" stroke-width="2.6" stroke-linejoin="round"/><path d="M17.500 11v20" stroke="#fff8c4" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg></span></span></button></div>
 <div id="inst"><img src="docs/icons/icon-192.png" alt=""><span id="instTxt">Oyunu telefonuna indir, tek dokunuşla oyna!</span><button id="instGo" type="button">İNDİR</button><button id="instX" type="button" aria-label="Kapat">✕</button></div>
 <script>
 (function(){
@@ -256,7 +284,7 @@ const IC={
  plane:SV('<path d="M24 3c2.5 3 3 8 3 14l16 10v4l-16-4v8l5 4v3l-8-2-8 2v-3l5-4v-8L5 31v-4l16-10c0-6 .5-11 3-14z" fill="#f4f4f8" '+SK+'/><path d="M5 27l16-10v6L5 31zM43 27L27 17v6l16 8z" fill="url(#gRed)" '+SK+'/><circle cx="24" cy="13" r="2" fill="#6fb9e8"/>'),
  shield:SV('<path d="M24 4l16 6v12c0 10-7 17-16 21C15 39 8 32 8 22V10z" fill="#5ac8ff" '+SK+'/><path d="M24 10l12 4.5v8c0 7.5-5 12.5-12 16-7-3.5-12-8.5-12-16v-8z" fill="#bfeaff"/><path d="M24 15l2.4 5.2 5.6.6-4.2 3.7 1.3 5.5-5.1-3-5.1 3 1.3-5.5-4.2-3.7 5.6-.6z" fill="#fff"/>'),
  magnet:SV('<path d="M9 41V22a15 15 0 0 1 30 0v19h-9V22a6 6 0 0 0-12 0v19z" fill="url(#gRed)" '+SK+'/><rect x="9" y="33" width="9" height="8" fill="#e8eef8" '+SK+'/><rect x="30" y="33" width="9" height="8" fill="#e8eef8" '+SK+'/>'),
- pause:SV('<rect x="11" y="8" width="9" height="32" rx="3" fill="#9ec8ff"/><rect x="28" y="8" width="9" height="32" rx="3" fill="#9ec8ff"/>')
+ pause:'<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30.5" fill="url(#gGoldD)" stroke="#4a2a00" stroke-width="2"/><circle cx="32" cy="32" r="26" fill="url(#gGold)"/><circle cx="32" cy="32" r="22.5" fill="url(#gNavy)" stroke="#0b1240" stroke-width="2"/><path d="M14 36c3-5 6 1 9-3s5 2 8-1M38 47c3-3 6 1 9-2M42 20c3-1 5 2 8 1" fill="none" stroke="#8fb0ff" stroke-width="1.8" stroke-linecap="round" opacity=".32"/><rect x="20.500" y="16.500" width="9.500" height="31" rx="3.800" fill="url(#gGold)"/><rect x="34" y="16.500" width="9.500" height="31" rx="3.800" fill="url(#gGold)"/><rect x="20.500" y="36" width="9.500" height="4.500" fill="#d0161e"/><rect x="34" y="36" width="9.500" height="4.500" fill="#d0161e"/><rect x="20.500" y="16.500" width="9.500" height="31" rx="3.800" fill="none" stroke="#3a2300" stroke-width="2"/><rect x="34" y="16.500" width="9.500" height="31" rx="3.800" fill="none" stroke="#3a2300" stroke-width="2"/><path d="M23.500 21v11M37 21v11" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".8"/><path d="M12.500 28a20.500 20.500 0 0 1 39 0c-9-6.500-30-6.500-39 0z" fill="url(#gGloss)"/><path d="M50 9.500l1.400 3.400 3.400 1.400-3.400 1.400L50 19.100l-1.400-3.400-3.400-1.400 3.400-1.400z" fill="#fff"/></svg>'
 };
 function starPath(cx,cy,R,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;d+=(i?'L':'M')+(cx+Math.cos(a)*q).toFixed(1)+' '+(cy+Math.sin(a)*q).toFixed(1)}return d+'z'}
 const STAR_ON=SV('<path d="'+starPath(24,25,20,8.6)+'" fill="url(#gGold)" '+SK+'/>'),

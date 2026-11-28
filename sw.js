@@ -1,13 +1,13 @@
-/* Ceviz Beyni Maceraları — servis çalışanı v2
+/* Ceviz Beyni’nin Maceraları — servis çalışanı v2
  * - Oyun dosyaları ve görseller kurulumda önbelleğe alınır.
  * - Three.js (CDN) de önbelleğe alınır; böylece oyun İLK açılıştan sonra internetsiz de çalışır.
  * - Sayfa: önce ağ, olmazsa önbellek. Görsel/ikon: önbellekten hemen, arkada yenile.
  * Sürüm değişince eski önbellekler otomatik silinir.
  */
-const V = 'cbm-v3';   // v3: yeni logo ikonları önbellekte yenilensin
+const V = 'cbm-v4';   // v4: yeni açılış görseli ve duraklat simgesi önbellekte yenilensin
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './docs/icons/icon-192.png', './docs/icons/icon-512.png', './docs/icons/apple-touch-icon.png', './docs/icons/favicon-32.png',
-  './docs/images/karakter-portre.jpg', './docs/images/ceviz-beyni-logo-web.png', './docs/images/arkaplan-web.jpg'];
+  './docs/images/karakter-portre.jpg', './docs/images/acilis-sanati.jpg', './docs/images/acilis-arka.jpg'];
 const THREE_URLS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
