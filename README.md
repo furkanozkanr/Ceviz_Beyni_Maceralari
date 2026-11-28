@@ -44,11 +44,15 @@ Oyun tek dosyalık bir web uygulaması (`index.html`) olarak çalışır ve **PW
 - 🎬 Karakter ve mottolu açılış ekranı, altta **OYNA** butonu
 - 🧠 3D karakter, kristal köprü yol, uçan adalar ve şatolu atmosfer
 - 🎩 **Şapka Gücü** ile araca dönüşüm
-- 🪙 Altın toplama, bölüm ilerlemesi ve kupa skoru
-- 🎁 Günlük ödül, görevler, başarılar, mağaza ve liderlik ekranları
+- 🪙 Altın toplama, **kombo çarpanı**, skor ve bölüm sonunda **3 yıldız** değerlendirmesi
+- 🛡️🧲 Yolda toplanan **kalkan** ve **mıknatıs** güçlendiricileri
+- 🔊 Dosyasız, canlı üretilen **ses efektleri ve müzik** (ayarlardan kapatılabilir)
+- ⏸️ Duraklatma (uygulama arka plana atılınca otomatik duraklar)
+- 🛒 Altınla alınan **yükseltmeler** ve **şapka renkleri**
+- 🎁 Günlük ödül, ödüllü görevler, başarılar, mağaza ve rekorlar ekranları
 - 🌍 Her bölümde değişen tema (çayır, çöl, kış, gün batımı, lav, kristal)
 - 💾 İlerleme telefonda otomatik kaydedilir
-- 📲 Telefona indirme (PWA) ve ana ekran kısayolu
+- 📲 Telefona indirme (PWA); ilk açılıştan sonra **internetsiz de oynanır**
 
 <!-- 📸 Ekran görüntülerini docs/images/ klasörüne ekleyip aşağıdaki tabloyu açmak için bu yorum bloğunu kaldırın
 
@@ -149,10 +153,28 @@ Altın şapka, ulaşım araçlarına dönüşebilir. Hangi araca dönüşürse d
 
 ### 🧱 Engeller ve Altınlar
 - Yolda tahta sandıklar, çizgili bariyerler ve alçak engeller çıkar.
-- Çarpınca altın kaybedersin (**Çarptın! −5 altın**); altınları toplayarak kasanı büyütürsün.
+- Çarpınca altın kaybedersin (**Çarptın! −5 altın**) ve kombon sıfırlanır; ekran kızarır, telefon titrer.
+- Art arda toplanan altınlar **kombo** yapar (10 altında bir çarpan artar, en çok **x5**).
+- Yoldaki **🛡️ kalkan** bir çarpmayı emer (en fazla 3), **🧲 mıknatıs** 8 saniye altınları kendine çeker.
+- Engel aralığı hıza göre ayarlanır; yüksek bölümlerde bile tepki süresi adildir.
 
 ### 🎩 Şapka Gücü
 Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokununca altın şapka devreye girer ve Ceviz Beyni o bölümün aracına dönüşür. Araç formunda tehlikelerden korunur ve daha hızlı ilerlersin. Süre dolunca Ceviz Beyni'ne geri dönülür.
+
+### ⭐ Skor, Yıldız ve Rekorlar
+- Skor; mesafe, altın (kombo ile çarpılır), güçlendirici ve kırılan engellerden gelir; labirenti ne kadar hızlı bitirirsen o kadar bonus alırsın.
+- Bölüm sonunda **1–3 yıldız** verilir: bitirmek 1, altınların %35'i 2, altınların %60'ı ve en çok 2 çarpma 3 yıldızdır. Yıldız sayısı altın sandığındaki ödülü artırır.
+- Üstteki **‹ ›** oklarıyla tamamladığın bölümleri tekrar oynayıp daha çok yıldız toplayabilirsin.
+- **Rekorlar** ekranı bu telefondaki en iyi 5 skoru gösterir.
+
+### 🛒 Mağaza
+| Yükseltme | Etki | Seviye |
+|---|---|---|
+| 🧲 Mıknatıs | Altın çekme alanı büyür | 5 |
+| 🎩 Şapka Süresi | Araç gücü +1 sn / seviye | 5 |
+| 🛡️ Başlangıç Kalkanı | Her bölüme kalkanla başla | 3 |
+
+Ayrıca **Gümüş, Gül ve Zümrüt** şapka renkleri satın alınabilir.
 
 ### 📈 Bölümler ve İlerleme
 - Üstteki çubukta **bölüm numarası**, **ilerleme yüzdesi** ve **kupa** puanı görünür.
@@ -161,7 +183,7 @@ Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokununca altın şapka devreye girer
 - İlerleme ve altın, telefonun tarayıcı depolamasında saklanır. **Ayarlar** ⚙️ üzerinden sıfırlanabilir.
 
 ### 🏠 Menü
-**Günlük Ödül**, **Görevler**, **Başarılar**, **Mağaza** ve **Liderlik** ekranları ana menüden açılır, ortadaki büyük **OYNA** butonu oyunu başlatır.
+**Günlük Ödül**, **Görevler** (tamamlayınca altın ödülü), **Başarılar**, **Mağaza** ve **Rekorlar** ekranları ana menüden açılır, ortadaki büyük **OYNA** butonu oyunu başlatır.
 
 ---
 
@@ -173,8 +195,9 @@ Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokununca altın şapka devreye girer
 | Zıpla | Yukarı kaydır |
 | Kay | Aşağı kaydır |
 | Şapka Gücü (dönüşüm) | Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokun |
+| Duraklat | Sağ üstteki ⏸ düğmesi |
 
-> Bilgisayarda deneme için klavye de desteklenir: ← → ↑ ↓ / **A W S D**, dönüşüm için **Boşluk**.
+> Bilgisayarda deneme için klavye de desteklenir: ← → ↑ ↓ / **A W S D**, dönüşüm için **Boşluk**, duraklatmak için **Esc** veya **P**.
 
 ---
 
@@ -184,7 +207,8 @@ Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokununca altın şapka devreye girer
 |---|---|
 | Oyun motoru | **Three.js** (r128), tek dosya `index.html` |
 | Arayüz | HTML + CSS, satır içi SVG simgeler |
-| Kayıt | `localStorage` |
+| Ses | WebAudio ile canlı sentez (ses dosyası yok) |
+| Kayıt | `localStorage` (sürümler arası güvenli göç) |
 | Kurulum | **PWA**: `manifest.webmanifest` + `sw.js` servis çalışanı |
 | Yayın | GitHub Pages |
 
@@ -193,7 +217,8 @@ Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokununca altın şapka devreye girer
 ```
 index.html              # Oyunun tamamı (sahne, oynanış, arayüz, açılış, kurulum çubuğu)
 manifest.webmanifest    # Uygulama adı, ikonlar, tam ekran ayarı
-sw.js                   # Servis çalışanı (kurulum ve çevrimdışı yedek)
+sw.js                   # Servis çalışanı v2 (çevrimdışı oynama, Three.js önbelleği)
+CHANGELOG.md            # Sürüm notları
 docs/
 ├── icons/              # Uygulama ve kısayol ikonları
 └── images/             # Logo, karakter görselleri, arka plan
@@ -204,9 +229,10 @@ Assets/                 # Unity prototipi: C# betikleri ve dokular (arşiv)
 > `Assets/` altındaki Unity URP betikleri, oyunun ilk prototipinden kalan arşiv çalışmasıdır. Güncel ve oynanabilir sürüm web (mobil) sürümüdür.
 
 ### ⚡ Performans
-- Mobil için piksel oranı sınırlandırılır, gölge ve kaplamalar hafif tutulur.
+- Mobil için piksel oranı sınırlandırılır; **otomatik kalite** FPS düşerse önce çözünürlüğü, sonra gölgeyi kısar (Ayarlar'dan Yüksek/Düşük seçilebilir).
+- Bölüm değişirken eski sahnenin GPU belleği (geometri, doku, malzeme) serbest bırakılır.
 - Dünya parçaları ve süslemeler tekrar kullanılan (instanced) nesnelerle çizilir.
-- Servis çalışanı sayesinde ikinci açılışlar daha hızlıdır.
+- Servis çalışanı sayesinde ikinci açılışlar daha hızlıdır ve oyun çevrimdışı açılır.
 
 ---
 
@@ -227,10 +253,14 @@ Assets/                 # Unity prototipi: C# betikleri ve dokular (arşiv)
 - [x] Günlük ödül, görevler, başarılar, liderlik ekranı
 - [x] Açılış ekranı (karakter, motto, OYNA)
 - [x] Telefona indirme (PWA) ve ana ekran ikonu
-- [ ] Ses efektleri ve müzik
-- [ ] Mağaza: yeni şapkalar ve kostümler
+- [x] Ses efektleri ve müzik
+- [x] Mağaza: yükseltmeler ve şapka renkleri
+- [x] Skor, kombo, yıldız ve yerel rekorlar
+- [x] Duraklatma, kalkan ve mıknatıs güçlendiricileri
+- [ ] Yeni kostümler (şapka dışı)
 - [ ] Gerçek çevrimiçi liderlik tablosu
 - [ ] Ek düşman ve engel çeşitleri
+- [ ] Boss bölümleri
 - [ ] Google Play / App Store yayını
 
 ---
