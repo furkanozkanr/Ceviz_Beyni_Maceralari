@@ -301,7 +301,7 @@ const GL='fill="url(#gGlass)" stroke="#1d4a6e" stroke-width="1"';
 const HAT_IN='<ellipse cx="24" cy="37" rx="20" ry="6" fill="url(#gGoldD)" '+SK+'/><path d="M12 36V12c0-3 5-5 12-5s12 2 12 5v24c0 2-5 4-12 4s-12-2-12-4z" fill="url(#gGold)" '+SK+'/><ellipse cx="24" cy="12" rx="12" ry="4.2" fill="#ffe680" '+SK+'/><path d="M12 29c0 2 5 4 12 4s12-2 12-4v-5c0 2-5 4-12 4s-12-2-12-4z" fill="#d0161e" stroke="#7a0a10" stroke-width="1.2"/><path d="M16.5 14v17" stroke="#fff" stroke-width="2.4" opacity=".65" stroke-linecap="round"/>';
 const IC={
  hat:SV(HAT_IN),
- coin:SV('<circle cx="24" cy="24" r="19" fill="url(#gGold)" '+SK+'/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#b97a00" stroke-width="2"/><path d="M24 14.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4-5.8-3.4-5.8 3.4 1.5-6.4-4.9-4.3 6.5-.6z" fill="#fff4b0" stroke="#b97a00" stroke-width="1"/><path d="M11 17a15 15 0 0 1 9-8" stroke="#fff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>'),
+ coin:SV('<rect x="2.5" y="11" width="43" height="26" rx="4" fill="#3fb36d" stroke="#0d4529" stroke-width="2"/><rect x="6.5" y="15" width="35" height="18" rx="2" fill="none" stroke="#c8ffd8" stroke-width="1.4" stroke-dasharray="2 2.4"/><circle cx="24" cy="24" r="7.6" fill="#ffe27a" stroke="#0d4529" stroke-width="1.6"/><text x="24" y="28.6" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0d4529" font-family="Arial,sans-serif">₺</text><circle cx="10.6" cy="24" r="2" fill="#c8ffd8"/><circle cx="37.4" cy="24" r="2" fill="#c8ffd8"/>'),
  lock:SV('<rect x="9" y="21" width="30" height="21" rx="5" fill="url(#gGold)" '+SK+'/><path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#c89000" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="30" r="3.2" fill="#6b4300"/><path d="M24 31v5" stroke="#6b4300" stroke-width="2.4" stroke-linecap="round"/>'),
  zzz:SV('<path d="M27 10A16 16 0 1 0 41 34 13 13 0 0 1 27 10z" fill="url(#gGold)" '+SK+'/><path d="M30 8h9l-9 10h9" fill="none" stroke="#3a2300" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 8h9l-9 10h9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'),
  trophy:SV('<path d="M14 9H7c0 8 3 12 8 13M34 9h7c0 8-3 12-8 13" fill="none" stroke="#c89000" stroke-width="3.2" stroke-linecap="round"/><path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="url(#gGold)" '+SK+'/><rect x="21" y="27" width="6" height="8" fill="url(#gGoldD)" '+SK+'/><path d="M14 42l3-7h14l3 7z" fill="url(#gGold)" '+SK+'/><path d="M19 9v9" stroke="#fff" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>'),
@@ -338,16 +338,16 @@ const VEH=[{n:'Araba',svg:IC.car},{n:'Tekne',svg:IC.boat},{n:'Helikopter',svg:IC
 const VER='2.0.0';
 /* Mağaza verileri */
 const UPG=[
- {id:'mag',n:'Mıknatıs',d:'Yakındaki altınları kendine çeker',ic:IC.magnet,max:5,cost:l=>80*(l+1)},
- {id:'dur',n:'Şapka Süresi',d:'Araç gücü her seviyede +1 saniye',ic:IC.hat,max:5,cost:l=>100*(l+1)},
- {id:'shd',n:'Başlangıç Kalkanı',d:'Her bölüme kalkanla başla',ic:IC.shield,max:3,cost:l=>150*(l+1)}
+ {id:'mag',n:'Mıknatıs',d:'Yakındaki paraları kendine çeker',ic:IC.magnet,max:5,cost:l=>800*(l+1)},
+ {id:'dur',n:'Şapka Süresi',d:'Araç gücü her seviyede +1 saniye',ic:IC.hat,max:5,cost:l=>1000*(l+1)},
+ {id:'shd',n:'Başlangıç Kalkanı',d:'Her bölüme kalkanla başla',ic:IC.shield,max:3,cost:l=>1500*(l+1)}
 ];
 const SKINS=[
- {n:'Altın Şapka',c:0xffc928,e:0x6a4300,p:0,h:'#ffc928'},{n:'Gümüş Şapka',c:0xdfe6f2,e:0x3a4252,p:200,h:'#dfe6f2'},
- {n:'Gül Şapka',c:0xf2a08a,e:0x5a2a20,p:200,h:'#f2a08a'},{n:'Zümrüt Şapka',c:0x37d67a,e:0x0e4a2a,p:300,h:'#37d67a'}
+ {n:'Altın Şapka',c:0xffc928,e:0x6a4300,p:0,h:'#ffc928'},{n:'Gümüş Şapka',c:0xdfe6f2,e:0x3a4252,p:2000,h:'#dfe6f2'},
+ {n:'Gül Şapka',c:0xf2a08a,e:0x5a2a20,p:2000,h:'#f2a08a'},{n:'Zümrüt Şapka',c:0x37d67a,e:0x0e4a2a,p:3000,h:'#37d67a'}
 ];
 /* Kayıt: varsayılanlar + sürümler arası güvenli birleştirme */
-const DEF={v:2,level:1,gold:0,unlocked:0,trophy:0,pct:0,daily:'',hi:0,skin:0,stars:{},best:{},scores:[],claimed:{},skins:[1,0,0,0],
+const DEF={v:3,level:1,gold:0,unlocked:0,trophy:0,pct:0,daily:'',hi:0,skin:0,stars:{},best:{},scores:[],claimed:{},skins:[1,0,0,0],
  up:{mag:0,dur:0,shd:0},st:{coins:0,levels:0,hits:0,smash:0,buys:0,stars3:0,runs:0,pick:0},set:{sfx:1,mus:1,vib:1,q:0}};
 const freshSave=()=>JSON.parse(JSON.stringify(DEF));
 function loadSave(){
@@ -361,6 +361,7 @@ function loadSave(){
     }else if(typeof v===typeof d&&(typeof v!=='number'||isFinite(v)))o[k]=v;
   }
   o.level=Math.max(1,o.level|0);o.unlocked=Math.min(6,Math.max(0,o.unlocked|0));o.gold=Math.max(0,o.gold|0);
+  if((s.v|0)<3){o.gold*=10;o.v=3}   /* v3: para birimi TL, tüm ekonomi 10 kat ölçeklendi */
   while(o.skins.length<SKINS.length)o.skins.push(0);o.skins[0]=1;if(!o.skins[o.skin])o.skin=0;
   o.scores=o.scores.filter(r=>r&&isFinite(r.s)).slice(0,5);
   return o;
@@ -737,7 +738,8 @@ const levelSpeed=l=>Math.min(11+l*1.2,26);   // çok yüksek bölümlerde oynana
 const comboMult=()=>1+Math.min(4,Math.floor(streak/10));
 
 function toast(t,ms=1600){const e=$('toast');e.innerHTML=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,ms)}
-const hudGold=()=>{$('gold').innerHTML=IC.coin+'<span>'+save.gold+'</span>'};
+const fm=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const hudGold=()=>{$('gold').innerHTML=IC.coin+'<span>'+fm(save.gold)+' ₺</span>'};
 let statKey='';
 function hudStat(){
   let k,h;
@@ -772,18 +774,28 @@ function showOv(html,card){const o=$('ov');o.className=card?'card':'';o.style.di
 function hideOv(){$('ov').style.display='none'}
 
 /* ---------- Koşu dünyası ---------- */
-const coinGeo=new THREE.CylinderGeometry(.44,.44,.11,32).rotateX(Math.PI/2),
-  treeTrunk=new THREE.CylinderGeometry(.25,.3,1.6,8),treeTop=new THREE.ConeGeometry(1.3,3,8);
+const treeTrunk=new THREE.CylinderGeometry(.25,.3,1.6,8),treeTop=new THREE.ConeGeometry(1.3,3,8);
 const crateM=mat(0xb5651d,.7),yelM=mat(0xffd21a,.5),orgM=mat(0xff7a1a,.5),whM=mat(0xffffff,.5),greyM=mat(0x777777,.5),redM=mat(0xd8232a,.5);
 const blobGeo=new THREE.SphereGeometry(1,10,8),rockGeo=new THREE.IcosahedronGeometry(1,0),rockM=mat(0xffffff,.9);rockM.flatShading=true;
 let rings=[],ringM=null;
 
-function coinTex(){const c=mkCan(128,128),g=c.getContext('2d'),r=g.createRadialGradient(54,48,6,64,64,64);r.addColorStop(0,'#fff3a0');r.addColorStop(.6,'#ffcf2a');r.addColorStop(1,'#e09a00');g.fillStyle=r;g.fillRect(0,0,128,128);
- g.strokeStyle='#b97a00';g.lineWidth=6;g.beginPath();g.arc(64,64,52,0,6.3);g.stroke();g.strokeStyle='#fff0a0';g.lineWidth=2;g.beginPath();g.arc(64,64,45,0,6.3);g.stroke();
- const star=(cx,cy,R,r2)=>{g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r2:R;g.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}g.closePath()};
- star(67,69,34,15);g.fillStyle='rgba(120,70,0,.55)';g.fill();star(64,64,34,15);g.fillStyle='#ffe66b';g.fill();g.strokeStyle='#c98a00';g.lineWidth=3;g.lineJoin='round';g.stroke();star(62,61,22,9);g.fillStyle='rgba(255,255,230,.6)';g.fill();
- const x=new THREE.CanvasTexture(c);x.anisotropy=AN;return x}
-const coinFace=new THREE.MeshStandardMaterial({map:coinTex(),roughness:.35,metalness:.45,emissive:0x4a3000,envMapIntensity:.6}),coinMat=[goldMat,coinFace,coinFace];
+/* ---- Türk Lirası banknotları (5/10/20/50/100/200 ₺): orijinal oyun tasarımı, 8K vektör ana dosyalardan üretilmiş 1024×512 dokular ---- */
+const noteGeo=new THREE.BoxGeometry(1.14,.6,.014);
+const NOTE_DEN=[5,10,20,50,100,200],NOTE_COL={5:0x9b6fd0,10:0xee5a4c,20:0x48b877,50:0xf6a04a,100:0x4a8cee,200:0xd958a6};
+const NOTE_W=[50,30,12,6,1.8,.2],NOTE_WP=[0,45,35,15,4.5,.5];   // normal ve "havadaki" (daha değerli) banknot olasılıkları
+const noteEdge=new THREE.MeshStandardMaterial({color:0xf3ecd4,roughness:.9});
+const NOTE_MAT={},NOTE_ALL=[noteEdge];
+(function(){
+  let TL=null;try{TL=new THREE.TextureLoader()}catch(e){}
+  NOTE_DEN.forEach(d=>{
+    const face=sfx=>{
+      const m=new THREE.MeshStandardMaterial({color:NOTE_COL[d],roughness:.7,metalness:0,alphaTest:.5,side:THREE.FrontSide,envMapIntensity:.25});
+      if(TL)TL.load('docs/images/tl/'+d+'-'+sfx+'.webp',t=>{t.anisotropy=AN;m.map=t;m.emissiveMap=t;m.emissive.setHex(0xffffff);m.emissiveIntensity=.42;m.color.setHex(0xffffff);m.needsUpdate=true},undefined,()=>{});
+      NOTE_ALL.push(m);return m};
+    NOTE_MAT[d]=[noteEdge,noteEdge,noteEdge,noteEdge,face('f'),face('b')];
+  });
+})();
+function pickDen(prem){const w=prem?NOTE_WP:NOTE_W;let t=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){t-=w[i];if(t<=0)return NOTE_DEN[i]}return 5}
 function padTex(){const c=mkCan(128,192),g=c.getContext('2d'),r=g.createLinearGradient(0,0,0,192);r.addColorStop(0,'rgba(60,160,255,.25)');r.addColorStop(1,'rgba(60,160,255,.55)');g.fillStyle=r;rrect(g,6,6,116,180,14);g.fill();g.strokeStyle='#bfeaff';g.lineWidth=5;rrect(g,6,6,116,180,14);g.stroke();
  for(let i=0;i<3;i++){const y=30+i*52;g.strokeStyle=i===1?'#fff':'#9fe0ff';g.lineWidth=13;g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(26,y+28);g.lineTo(64,y);g.lineTo(102,y+28);g.stroke()}return new THREE.CanvasTexture(c)}
 const padGeo=new THREE.PlaneGeometry(1.7,2.5);
@@ -798,7 +810,7 @@ function crateTex(){const c=mkCan(128,128),g=c.getContext('2d');g.fillStyle='#c9
 function stripeTex(){const c=mkCan(256,64),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,64);g.fillStyle='#e0262c';for(let i=-2;i<10;i++){g.beginPath();g.moveTo(i*32,64);g.lineTo(i*32+16,64);g.lineTo(i*32+80,0);g.lineTo(i*32+64,0);g.closePath();g.fill()}const x=new THREE.CanvasTexture(c);x.anisotropy=AN;return x}
 const crateMat=new THREE.MeshStandardMaterial({map:crateTex(),roughness:.7,envMapIntensity:.15}),stripeMat=new THREE.MeshStandardMaterial({map:stripeTex(),roughness:.45,envMapIntensity:.3}),woodD=mat(0x5a3010,.8);
 /* Bölüm değişince eski dünyanın GPU kaynaklarını serbest bırak (ortak olanlar hariç) */
-const KEEP_MAT=new Set([goldMat,hatMat,crateMat,stripeMat,woodD,greyM,coinFace,...coinMat]),KEEP_GEO=new Set([coinGeo,treeTrunk,treeTop,blobGeo,rockGeo,padGeo]);
+const KEEP_MAT=new Set([goldMat,hatMat,crateMat,stripeMat,woodD,greyM,...NOTE_ALL]),KEEP_GEO=new Set([noteGeo,treeTrunk,treeTop,blobGeo,rockGeo,padGeo]);
 function disposeTree(root){
   root.traverse(n=>{
     if(n.geometry&&!KEEP_GEO.has(n.geometry)&&n.geometry.dispose)n.geometry.dispose();
@@ -848,7 +860,7 @@ function envFx(){
   if(castle){castle.position.z=Math.max(hero.position.z-120,-(L+100));castle.userData.pm.opacity=.6+.3*Math.sin(time*3)}
   balloons.forEach(b=>{b.position.y=b.userData.y0+Math.sin(time*.7+b.userData.p)*.8;b.rotation.y+=.002});
 }
-function mkCoin(x,yy,z){const m=new THREE.Mesh(coinGeo,coinMat);m.position.set(x,yy,z);runWorld.add(m);coins.push(m);runCoinsTot++}
+function mkCoin(x,yy,z,prem){const d=pickDen(prem),m=new THREE.Mesh(noteGeo,NOTE_MAT[d]);m.userData.v=d;m.rotation.z=.16;m.position.set(x,yy,z);runWorld.add(m);coins.push(m);runCoinsTot++}
 /* Toplanabilir güçlendiriciler: kalkan ve mıknatıs */
 function mkPickup(type,x,z){
   const g=new THREE.Group();
@@ -921,7 +933,7 @@ function buildRun(){
     const cand=[0,1,2].filter(i=>i!==free).sort(()=>rnd()-.5).slice(0,n);
     if(rnd()<.3)mkPad(LANE[free],z+5.5);
     if(!demo&&rnd()<.14)mkPickup(level>1&&rnd()<.5?'shield':'magnet',LANE[free],z-8.5);
-    cand.forEach(i=>{const r=rnd(),ty=r<.4?'block':(r<.7?'low':'high');mkObs(ty,LANE[i],z);if(ty==='low'){mkCoin(LANE[i],2.1,z+.6);mkCoin(LANE[i],2.4,z);mkCoin(LANE[i],2.1,z-.6)}});
+    cand.forEach(i=>{const r=rnd(),ty=r<.4?'block':(r<.7?'low':'high');mkObs(ty,LANE[i],z);if(ty==='low'){mkCoin(LANE[i],2.1,z+.6,1);mkCoin(LANE[i],2.4,z,1);mkCoin(LANE[i],2.1,z-.6,1)}});
     for(let k=-2;k<=2;k++)mkCoin(LANE[free],.95,z+k*1.6);
     if(rnd()<.6){const l=Math.floor(rnd()*3);for(let k=0;k<4;k++)mkCoin(LANE[l],.95,z-7-k*1.4)}
   }
@@ -951,13 +963,13 @@ function startLevel(lv){
   $('hud').style.display='block';$('pw').style.display='flex';$('hint').style.display='block';
   $('hint').textContent='← → şerit  •  ↑ zıpla  •  ↓ eğil';setTimeout(()=>$('hint').style.display='none',4500);
   hud();prog(0);pwHTML='';pbtn();state='run';
-  toast('Bölüm '+level+' başladı! Altınları topla '+IC.coin);
+  toast('Bölüm '+level+' başladı! Paraları topla '+IC.coin);
 }
 
 /* ---------- Şapka gücü ---------- */
 function activatePower(){
   if(state!=='run')return;
-  if(save.unlocked<1){toast(IC.lock+'Önce 1. bölümü bitir: Altın Sandık araç açar!');return}
+  if(save.unlocked<1){toast(IC.lock+'Önce 1. bölümü bitir: Hazine Sandığı araç açar!');return}
   if(powerUsed||vehT>0){toast('Bu bölümde şapka gücünü kullandın '+IC.zzz);return}
   powerUsed=true;vehT=6+save.up.dur;vehA=0;
   const idx=vehIdx();veh=buildVehicle(idx);veh.scale.setScalar(.01);veh.position.copy(hero.position);veh.userData.idx=idx;scene.add(veh);
@@ -1010,13 +1022,13 @@ function updateRun(dt,lifting){
         if(shield>0){   // kalkan çarpmayı emer
           shield--;burst(o.position.x,1,o.position.z,24,[0x5ac8ff,0xffffff],6,3);Snd.play('shield');vib(30);toast(IC.shield+'Kalkan seni korudu!',900);hudStat();
         }else{
-          slowT=1.1;shakeT=.4;streak=0;runHits++;save.st.hits++;save.gold=Math.max(0,save.gold-5);
-          burst(o.position.x,1,o.position.z,24,[0xff3b3b,0xffffff],6,3);Snd.play('hit');vib(80);flash();toast(IC.hit+'Çarptın! -5 altın',900);hudGold();hudStat();
+          slowT=1.1;shakeT=.4;streak=0;runHits++;save.st.hits++;save.gold=Math.max(0,save.gold-50);
+          burst(o.position.x,1,o.position.z,24,[0xff3b3b,0xffffff],6,3);Snd.play('hit');vib(80);flash();toast(IC.hit+'Çarptın! -50 ₺',900);hudGold();hudStat();
         }
       }
     }
   }
-  // mıknatıs: yakındaki altınları kahramana çeker (yükseltme + geçici güçlendirici)
+  // mıknatıs: yakındaki banknotları kahramana çeker (yükseltme + geçici güçlendirici)
   const mr=Math.max(magT>0?6:0,save.up.mag?2.6+save.up.mag*1.1:0),hy=hero.position.y+1;
   for(const c of coins){
     if(!c.visible)continue;let dz=c.position.z-hz;
@@ -1026,9 +1038,9 @@ function updateRun(dt,lifting){
     }
     if(Math.abs(dz)>1.6)continue;
     if(Math.abs(c.position.x-hx)<.95&&Math.abs(c.position.y-hy)<(inV?2.4:1.4)){
-      c.visible=false;save.gold++;save.st.coins++;runCoins++;
+      c.visible=false;const nv_=c.userData.v||5;save.gold+=nv_;save.st.coins++;runCoins++;
       streak=(time-lastCoin<1.6)?streak+1:1;lastCoin=time;score+=10*comboMult();
-      burst(c.position.x,c.position.y,c.position.z,5,[0xffd84a],2,1);Snd.play('coin',Math.min(streak,10));hudGold();
+      burst(c.position.x,c.position.y,c.position.z,5,[NOTE_COL[nv_]||0x7be28a,0xffffff],2,1);Snd.play('coin',Math.min(streak,10));hudGold();if(nv_>=50)toast(IC.coin+'+'+nv_+' ₺',650);
     }
   }
   for(const p of pickups){
@@ -1197,7 +1209,7 @@ function beginWin(){
   state='win';winT=0;winBurst=0;joy.on=false;
   // yıldız: bitirmek 1, altınların %35'i 2, %60'ı ve en fazla 2 çarpma 3 yıldız
   const ratio=runCoinsTot?runCoins/runCoinsTot:0,st=ratio>=.6&&runHits<=2?3:(ratio>=.35?2:1);
-  const mb=Math.max(0,Math.round(1200-mazeT*35)),chest=25+(st-1)*10;
+  const mb=Math.max(0,Math.round(1200-mazeT*35)),chest=250+(st-1)*100;
   score=Math.floor(score)+500+st*250+mb;
   maze.res={st,mb,chest,coins:runCoins,tot:runCoinsTot,hits:runHits,score,rec:score>save.hi};
   save.gold+=chest;save.trophy=(save.trophy||0)+50+level*8;save.pct=0;
@@ -1229,9 +1241,9 @@ function finishCard(){
   const nv=maze.newVeh,r=maze.res,next=level+1,cur=level;
   let html='<div class="panel"><h2>Bölüm '+cur+' Tamam!</h2><div class="stars">'+starsHTML(r.st)+'</div>';
   html+='<p>Skor: <b>'+r.score+'</b>'+(r.rec?' <b style="color:#7dff9a">YENİ REKOR!</b>':'')+'</p>';
-  html+='<p><small>Altın '+r.coins+'/'+r.tot+' • Çarpma '+r.hits+' • Labirent bonusu +'+r.mb+'</small></p>';
-  html+='<p>Altın Sandıktan <b>+'+r.chest+' '+IC.coin+'</b> çıktı!</p>';
-  html+=nv?'<p class="vbig">'+nv.svg+'</p><p>Yeni araç kilidi açıldı: <b style="color:#ffd84a">'+nv.n+'</b><br><small>Şapka Gücü ile bir sonraki bölümde kullan!</small></p>':'<p>Toplam altının: <b>'+save.gold+' '+IC.coin+'</b></p>';
+  html+='<p><small>Banknot '+r.coins+'/'+r.tot+' • Çarpma '+r.hits+' • Labirent bonusu +'+r.mb+'</small></p>';
+  html+='<p>Hazine Sandığından <b>+'+fm(r.chest)+' ₺</b> '+IC.coin+' çıktı!</p>';
+  html+=nv?'<p class="vbig">'+nv.svg+'</p><p>Yeni araç kilidi açıldı: <b style="color:#ffd84a">'+nv.n+'</b><br><small>Şapka Gücü ile bir sonraki bölümde kullan!</small></p>':'<p>Toplam paran: <b>'+fm(save.gold)+' ₺ '+IC.coin+'</b></p>';
   html+='<p><button class="btn" id="nx" style="margin-top:4px">Bölüm '+next+' '+IC.play+'</button></p>'+(r.st<3?'<p><button class="btn sm" id="rp">TEKRAR OYNA (daha çok yıldız)</button></p>':'')+'<p><button class="btn sm" id="mn">ANA MENÜ</button></p></div>';
   showOv(html,true);
   $('nx').onclick=()=>startLevel(next);
@@ -1257,20 +1269,20 @@ const bind=(sel,fn)=>document.querySelectorAll('#modal '+sel).forEach(b=>{b.oncl
 function openDaily(){
   const today=new Date().toDateString();
   if(save.daily===today){modal('GÜNLÜK ÖDÜL','<p>Bugünkü ödülünü aldın!<br>Yarın tekrar gel '+IC.coin+'</p>');return}
-  modal('GÜNLÜK ÖDÜL','<div class="big">'+UI.gift+'</div><p><b>+50</b> '+IC.coin+'</p><button class="btn sm" id="claim">ÖDÜLÜ AL</button>');
-  $('claim').onclick=()=>{save.gold+=50;save.daily=today;persist();hudGold();burst(0,2,hero.position.z-3,60,CONF,8,5);Snd.play('buy');closeModal();toast(IC.coin+'+50 altın kazandın!')}
+  modal('GÜNLÜK ÖDÜL','<div class="big">'+UI.gift+'</div><p><b>+500 ₺</b> '+IC.coin+'</p><button class="btn sm" id="claim">ÖDÜLÜ AL</button>');
+  $('claim').onclick=()=>{save.gold+=500;save.daily=today;persist();hudGold();burst(0,2,hero.position.z-3,60,CONF,8,5);Snd.play('buy');closeModal();toast(IC.coin+'+500 ₺ kazandın!')}
 }
 /* Görevler: gerçek ilerleme sayaçları ve tek seferlik altın ödülleri */
 const QUESTS=[
- {id:'a1',t:'50 altın topla',v:()=>save.st.coins,n:50,r:20},
- {id:'a2',t:'1. bölümü bitir',v:()=>save.st.levels,n:1,r:30},
- {id:'a3',t:'3 araç aç',v:()=>save.unlocked,n:3,r:60},
- {id:'a4',t:'Bölüm 5\'e ulaş',v:()=>save.level,n:5,r:80},
- {id:'a5',t:'Bir bölümü 3 yıldızla bitir',v:()=>save.st.stars3,n:1,r:50},
- {id:'a6',t:'Araçla 10 engel kır',v:()=>save.st.smash,n:10,r:40},
- {id:'a7',t:'Mağazadan 3 şey al',v:()=>save.st.buys,n:3,r:60},
- {id:'a8',t:'500 altın topla',v:()=>save.st.coins,n:500,r:100},
- {id:'a9',t:'10 bölüm tamamla',v:()=>save.st.levels,n:10,r:150}
+ {id:'a1',t:'50 banknot topla',v:()=>save.st.coins,n:50,r:200},
+ {id:'a2',t:'1. bölümü bitir',v:()=>save.st.levels,n:1,r:300},
+ {id:'a3',t:'3 araç aç',v:()=>save.unlocked,n:3,r:600},
+ {id:'a4',t:'Bölüm 5\'e ulaş',v:()=>save.level,n:5,r:800},
+ {id:'a5',t:'Bir bölümü 3 yıldızla bitir',v:()=>save.st.stars3,n:1,r:500},
+ {id:'a6',t:'Araçla 10 engel kır',v:()=>save.st.smash,n:10,r:400},
+ {id:'a7',t:'Mağazadan 3 şey al',v:()=>save.st.buys,n:3,r:600},
+ {id:'a8',t:'500 banknot topla',v:()=>save.st.coins,n:500,r:1000},
+ {id:'a9',t:'10 bölüm tamamla',v:()=>save.st.levels,n:10,r:1500}
 ];
 function openQuests(){
   const sc=($('modal').firstChild||{}).scrollTop||0;
@@ -1287,7 +1299,7 @@ function openAch(){modal('BAŞARILAR',VEH.map((v,i)=>row(v.svg,v.n,i<save.unlock
 /* Mağaza: yükseltmeler ve şapka renkleri */
 function openShop(){
   const sc=($('modal').firstChild||{}).scrollTop||0;
-  let h='<p>Altının: <b>'+save.gold+'</b> '+IC.coin+'</p><h3>YÜKSELTMELER</h3>';
+  let h='<p>Paran: <b>'+fm(save.gold)+' ₺</b> '+IC.coin+'</p><h3>YÜKSELTMELER</h3>';
   UPG.forEach(u=>{
     const l=save.up[u.id],c=u.cost(l);
     h+='<div class="row">'+u.ic+'<span>'+u.n+'<small>Seviye '+l+'/'+u.max+' • '+u.d+'</small></span>'+(l>=u.max?'<b>MAKS</b>':'<button class="buy" data-up="'+u.id+'"'+(save.gold<c?' disabled':'')+'>'+c+' '+IC.coin+'</button>')+'</div>';
@@ -1307,7 +1319,7 @@ function openLead(){
   const s=save.scores;
   let h='<p>En yüksek skor<br><b style="font-size:38px;color:#ffd84a">'+save.hi+'</b></p>';
   h+=s.length?s.map((r,i)=>row('<b style="margin:0">'+(i+1)+'.</b>','Bölüm '+r.l+'<small>'+new Date(r.d).toLocaleDateString('tr-TR')+'</small>',r.s)).join(''):'<p>Henüz rekor yok. Bir bölümü bitir!</p>';
-  h+=row(IC.coin,'Toplam toplanan altın',save.st.coins)+row(IC.trophy,'Tamamlanan bölüm',save.st.levels)+row(STAR_ON,'Toplam yıldız',totalStars());
+  h+=row(IC.coin,'Toplanan banknot',save.st.coins)+row(IC.trophy,'Tamamlanan bölüm',save.st.levels)+row(STAR_ON,'Toplam yıldız',totalStars());
   modal('REKORLAR',h);
 }
 function openSettings(){
@@ -1366,7 +1378,7 @@ function updateMenu(dt){
   if(hero.position.z<-200){hero.position.z=0;coins.forEach(c=>c.visible=true)}
   hero.position.set(0,0,hero.position.z);poseRun(hero,ph,false,1);
   const hz=hero.position.z;
-  for(const c of coins)if(c.visible){c.rotation.y+=dt*4;if(Math.abs(c.position.z-hz)<1.2&&Math.abs(c.position.x)<1.2){c.visible=false;burst(c.position.x,c.position.y,c.position.z,4,[0xffd84a],2,1)}}
+  for(const c of coins)if(c.visible){c.rotation.y+=dt*4;if(Math.abs(c.position.z-hz)<1.2&&Math.abs(c.position.x)<1.2){c.visible=false;burst(c.position.x,c.position.y,c.position.z,4,[0x7be28a,0xffffff],2,1)}}
   if(padM)padM.opacity=.65+.3*Math.sin(time*7);
   if(ringM)ringM.opacity=.62+.28*Math.sin(time*4);
   cam.position.set(0,4.4,hz+7.2);cam.lookAt(0,1.3,hz-7);
