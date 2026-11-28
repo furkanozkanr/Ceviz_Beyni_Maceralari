@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#7ec8ff">
 <title>Ceviz Beyni Maceraları</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="docs/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="docs/icons/icon-192.png">
+<link rel="apple-touch-icon" href="docs/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ceviz Beyni">
+<meta name="description" content="Sihirli altın şapkalı, kaslı beyin kahramanıyla hızlı tempolu sonsuz koşu macerası.">
+<meta property="og:title" content="Ceviz Beyni Maceraları">
+<meta property="og:description" content="Efendim, zekâ bende; macera ise her yerde!">
+<meta property="og:image" content="https://furkanozkanr.github.io/Ceviz_Beyni_Maceralari/docs/icons/icon-512.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;position:fixed;overscroll-behavior:none;touch-action:none;background:#7ec8ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -44,6 +55,21 @@ h1{background:linear-gradient(#fff6b0,#ffd700 45%,#d98a00);-webkit-background-cl
 @keyframes spark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 .sp{transform-box:fill-box;transform-origin:center;animation:spark 1.6s infinite}
 
+#intro{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 64px) 18px calc(env(safe-area-inset-bottom,0px) + 30px);background:linear-gradient(#3f9cff,#bfe6ff);text-align:center;overflow:hidden;transition:opacity .35s}
+#intro::before{content:"";position:absolute;inset:0;background:url(docs/images/arkaplan-web.jpg) center/cover no-repeat}
+#intro>*{position:relative}
+#intro.out{opacity:0;pointer-events:none}
+#introLogo{width:min(94vw,470px);max-height:46vh;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,40,.5))}
+#motto{max-width:360px;background:linear-gradient(#2a4fb0,#1b2f78);border:4px solid #ffd84a;border-radius:22px;padding:14px 18px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.25)}
+#motto b{display:block;font-size:20px;font-style:italic;line-height:1.25;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+#motto i{display:block;margin-top:6px;font-size:14px;font-style:normal;font-weight:800;color:#ffe27a}
+#introGo{flex:none;width:min(100%,340px)}
+#inst{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:70;display:none;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(#27388a,#101a55);border:3px solid #ffd84a;border-radius:18px;color:#fff;font-weight:800;font-size:14px;line-height:1.2;box-shadow:0 6px 16px rgba(0,0,0,.5);text-align:left}
+#inst img{width:40px;height:40px;border-radius:50%;border:2px solid #ffd84a;flex:none}
+#inst span{flex:1;min-width:0}
+#instGo{pointer-events:auto;font-family:inherit;font-weight:900;font-size:14px;color:#4a2a00;background:linear-gradient(#fff2a0,#ffc61a);border:2px solid #fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 0 #a56200}
+#instX{pointer-events:auto;background:none;border:0;color:#fff;font-size:20px;font-weight:900;padding:4px 6px}
+body.playing #inst{display:none!important}
 #top{display:flex;align-items:flex-start;gap:8px}
 #portrait{width:64px;height:64px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 #logo{flex:1;text-align:center;min-width:0;margin-top:2px}
@@ -139,6 +165,24 @@ h1{background:linear-gradient(#fff6b0,#ffd700 45%,#d98a00);-webkit-background-cl
 <div id="toast"></div>
 <div id="ov"></div>
 <div id="modal"></div>
+<div id="intro"><img id="introLogo" src="docs/images/ceviz-beyni-logo-web.png" alt="Ceviz Beyni"><div id="motto"><b>“Efendim, zekâ bende; macera ise her yerde!”</b><i>Küçük oğlan, kocaman zeka!</i></div><button class="pbtn" id="introGo" type="button">OYNA</button></div>
+<div id="inst"><img src="docs/icons/icon-192.png" alt=""><span id="instTxt">Oyunu telefonuna indir, tek dokunuşla oyna!</span><button id="instGo" type="button">İNDİR</button><button id="instX" type="button" aria-label="Kapat">✕</button></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},dip=null,inst=$('inst');
+var standalone=function(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true};
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+function hideInst(){inst.style.display='none'}
+function showInst(){if(!standalone())inst.style.display='flex'}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;showInst()});
+window.addEventListener('appinstalled',function(){dip=null;hideInst()});
+if(ios&&!standalone()){var d=0;try{d=localStorage.getItem('cbm_ios_x')}catch(e){}if(!d){$('instTxt').textContent='Paylaş ⬆ düğmesine, sonra “Ana Ekrana Ekle”ye dokun.';$('instGo').style.display='none';showInst()}}
+$('instGo').onclick=function(){if(!dip)return;dip.prompt();dip.userChoice.then(function(r){dip=null;hideInst()}).catch(hideInst)};
+$('instX').onclick=function(){hideInst();if(ios){try{localStorage.setItem('cbm_ios_x','1')}catch(e){}}};
+$('introGo').onclick=function(){var o=$('intro');o.classList.add('out');setTimeout(function(){o.remove()},380);if(window.__startGame)window.__startGame()};
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
+</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -967,6 +1011,7 @@ function loop(now){
   }catch(e){window.__showErr('Döngü hatası ['+state+']: '+(e&&e.stack?e.stack.split('\n').slice(0,3).join(' | '):e))}
 }
 try{
+  window.__startGame=startLevel;
   hud();showMenu();requestAnimationFrame(loop);
   const b=$('boot');if(b)b.style.display='none';
 }catch(e){

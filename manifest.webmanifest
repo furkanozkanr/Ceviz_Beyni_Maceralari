@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Ceviz Beyni Maceraları",
+  "short_name": "Ceviz Beyni",
+  "description": "Sihirli altın şapkalı, kaslı beyin kahramanıyla oynanan hızlı tempolu sonsuz koşu macerası.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#7ec8ff",
+  "theme_color": "#7ec8ff",
+  "categories": ["games"],
+  "icons": [
+    {"src": "docs/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "docs/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "docs/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
