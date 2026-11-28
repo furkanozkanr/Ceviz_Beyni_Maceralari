@@ -4,10 +4,10 @@
  * - Sayfa: önce ağ, olmazsa önbellek. Görsel/ikon: önbellekten hemen, arkada yenile.
  * Sürüm değişince eski önbellekler otomatik silinir.
  */
-const V = 'cbm-v4';   // v4: yeni açılış görseli, duraklat simgesi ve ikonlar önbellekte yenilensin
+const V = 'cbm-v6';   // v6: yeni logo/ikonlar + 4K açılış
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './docs/icons/icon-192.png', './docs/icons/icon-512.png', './docs/icons/apple-touch-icon.png', './docs/icons/favicon-32.png',
-  './docs/images/karakter-portre.jpg', './docs/images/acilis-sanati.jpg', './docs/images/acilis-arka.jpg'];
+  './docs/images/karakter-portre.jpg', './docs/images/acilis-sanati-4k.jpg', './docs/images/og-image.jpg'];
 const THREE_URLS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
