@@ -1,5 +1,14 @@
 # Sürüm Notları
 
+## 2.9.0
+
+### Yeni (yakalama animasyonu)
+- **Baş Muhafız artık gerçekten yakalıyor**: mesafe kapanınca Muhafız atılır, Ceviz Beyni yavaşlar; Muhafız onu yakasından kapıp havaya kaldırır, sallar (her sarsıntıda altın dökülür: 3×50 = −150 ₺), sonra ileri fırlatır. Ceviz Beyni takla atıp yola düşer.
+- Kamera sahneye yaklaşır; kılıç kıvılcımları, ekran sarsıntısı, titreşim ve sesler eklendi.
+- Ceza ve oynanış dengesi eskisiyle aynı: −150 ₺, kısa yavaşlama, Muhafız geri çekilir. Düşüşten sonra önündeki engeller temizlenir ve kısa süre dokunulmazlık (yanıp sönme) verilir.
+- Yakalanma sahnesinde duraklatma, menüye dönüş ve yeniden başlatma çalışır.
+- Servis çalışanı v23.
+
 ## 2.8.0
 
 ### Yeni (kenar çitleri)

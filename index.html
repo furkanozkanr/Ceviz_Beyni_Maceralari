@@ -1711,15 +1711,78 @@ function hurt(o){
   runHits++;save.st.hits++;streak=0;save.gold=Math.max(0,save.gold-50);hudGold();
   shakeT=.45;Snd.play('hit');vib([60]);flash();toast(IC.hit+' Çarptın! −50 ₺',1100);
   gap-=18;
-  if(gap<=6){
-    save.gold=Math.max(0,save.gold-150);hudGold();slowT=1.5;gap=GUARD_MAX;shakeT=.7;
-    toast(IC.hit+' Baş Muhafız yakaladı! −150 ₺',1500);vib([120,40,120]);
-  }
+  if(gap<=6)startCatch();   // Baş Muhafız gerçekten yakalar (animasyonlu; ceza −150 ₺ sahne sırasında düşer)
 }
 function smashObs(o,count){
   burst(o.position.x,1,o.position.z,22,[0xc98a45,0x6a3a14,0xffffff],6,3);
   runWorld.remove(o);const k=obs.indexOf(o);if(k>=0)obs.splice(k,1);
   if(count!==false){runSmash++;save.st.smash++;score+=25;Snd.play('smash')}
+}
+/* ---------- YAKALANMA SAHNESİ: Baş Muhafız Ceviz Beyni'ni gerçekten yakalar ----------
+   1) Muhafız atılır, Ceviz Beyni yavaşlar  2) yakasından kapıp havaya kaldırır  3) sallar: her sarsıntıda 50 ₺ düşer (toplam −150 ₺)
+   4) ileri fırlatır; Ceviz Beyni takla atıp yola düşer, önü açılır ve koşu devam eder (ceza/kurtulma mantığı eskisiyle aynı). */
+let ct=0,cSt=0,cDrops=0,cCam=0,cHz=0,cLx=0,cLz=0,cGx=0,cGz=0,cLandZ=0;
+const CA=.5,CB=.95,CC=2.3,CD=2.95,HOLD_Y=2.1,HOLD_DX=-.55,HOLD_DZ=1.05;
+const ease3=t=>t*t*(3-2*t);
+function guardSwing(g,dt,per){
+  const u=g.userData;u.sw=(u.sw+dt/per)%1;const a=swordAngle(u.sw);swingSword(a);
+  if(u.lastA<.2&&a>=.2&&a>u.lastA)burst(g.position.x+.8,1.1,g.position.z+.6,9,[0xff5a3c,0xffffff,0xffd84a],5,2);
+  u.lastA=a;
+}
+function poseHeld(h,t){   // yakasından tutulmuş: kollar ve bacaklar çırpınır
+  const u=h.userData,a=Math.sin(t*22),b=Math.sin(t*22+1.7);
+  u.armL.rotation.set(-2.4+a*.5,0,-.6);u.armR.rotation.set(-2.4+b*.5,0,.6);u.foreL.rotation.set(-.4,0,0);u.foreR.rotation.set(-.4,0,0);
+  u.legL.rotation.set(a*.8,0,-.1);u.legR.rotation.set(-a*.8,0,.1);u.shinL.rotation.x=.6+.5*b;u.shinR.rotation.x=.6-.5*b;u.g.position.y=-.15;
+}
+function startCatch(){
+  if(veh)endVehicle();
+  state='caught';ct=0;cSt=0;cDrops=0;cCam=0;cHz=hero.position.z;
+  hero.visible=true;hitT=0;shieldMesh.visible=false;$('spd').style.opacity=0;$('hint').style.display='none';
+  Snd.play('hit');shakeT=.6;vib([120,40,120]);toast(IC.hit+' Baş Muhafız yakaladı!',2200);
+}
+function updateCaught(dt){
+  const g=ensureGuard(),u=g&&g.userData,sp0=levelSpeed(level);ct+=dt;
+  if(ct<CA){                                   // 1) atılma
+    speed*=Math.exp(-dt*5);const z=hero.position.z-speed*dt;ph+=speed*dt*.95;
+    hero.position.set(hx,0,z);hero.rotation.set(0,Math.PI,0);poseRun(hero,ph,false,clamp(speed/sp0,0,1));
+    if(g){u.vd+=(1.7-u.vd)*Math.min(1,dt*9);const run=time*(8+sp0*.12);
+      g.position.set(hx*.85,Math.abs(Math.sin(run))*.28,z+u.vd);g.rotation.set(0,Math.PI,0);g.children[0].rotation.x=-.28;guardSwing(g,dt,.45)}
+    cCam=Math.min(1,cCam+dt*2);
+    cGx=g?g.position.x:hx;cGz=g?g.position.z:z+1.7;cLx=hx;cLz=z;
+    return;
+  }
+  if(cSt===0){                                 // temas anı
+    cSt=1;Snd.play('hit');burst(cLx,1.4,cLz,26,[0xff5a3c,0xffd84a,0xffffff],6,3);flash();shakeT=.5;vib([60,30,60]);
+    cLandZ=Math.max(-L+2,cGz-HOLD_DZ-9);
+  }
+  const tx=cGx+HOLD_DX,tz=cGz-HOLD_DZ;let px,py,pz;
+  if(ct<CC){                                   // 2) kaldır + 3) salla
+    const e=ease3(clamp((ct-CA)/(CB-CA),0,1)),amp=clamp((ct-CB)/.15,0,1);
+    px=cLx+(tx-cLx)*e;pz=cLz+(tz-cLz)*e;py=HOLD_Y*e+Math.sin(ct*28)*.2*amp;
+    hero.position.set(px,py,pz);hero.rotation.set(Math.sin(ct*17)*.12*e,Math.PI*(1-e),Math.sin(ct*21)*.5*e);poseHeld(hero,ct);
+    if(g){g.position.set(cGx,Math.sin(ct*28)*.08*amp,cGz);g.rotation.set(0,Math.PI,0);g.children[0].rotation.x=-.2;guardSwing(g,dt,ct<CB?.8:.4)}
+    if(cDrops<3&&ct>=CB+.2+cDrops*.42){                              // her sarsıntıda altın dökülür
+      cDrops++;save.gold=Math.max(0,save.gold-50);hudGold();Snd.play('coin',cDrops);
+      burst(px,py+1.2,pz,14,[0xffd84a,0xffffff,0xffa800],5,3);popup('−50 ₺',px,py+2.6,pz,'#ff7a6a');shakeT=.25;vib(20);
+    }
+    cCam=Math.min(1,cCam+dt*2);
+  }else if(ct<CD){                             // 4) fırlatma
+    if(cSt<3){cSt=3;Snd.play('smash');burst(tx,HOLD_Y+1,tz,22,[0xffffff,0xffd84a,0xff5a3c],7,3);shakeT=.35;if(g)g.userData.sw=.6}
+    const k=(ct-CC)/(CD-CC),e=ease3(k),lx=LANE[lane];
+    px=tx+(lx-tx)*e;pz=tz+(cLandZ-tz)*(1-(1-k)*(1-k));py=HOLD_Y*(1-e)+Math.sin(k*Math.PI)*2.4;
+    hero.position.set(px,py,pz);hero.rotation.set(-k*Math.PI*2,Math.PI*ease3(Math.min(1,k*3)),0);poseRun(hero,ct*14,true,1);
+    if(g){g.position.set(cGx,0,cGz);g.children[0].rotation.x=-.12;guardSwing(g,dt,.35)}
+    cCam=Math.max(0,cCam-dt*1.6);
+  }else endCatch();
+}
+function endCatch(){
+  const lz=cLandZ,lx=LANE[lane];
+  for(let i=obs.length-1;i>=0;i--){const o=obs[i];if(o.position.z<cHz+2&&o.position.z>lz-14)smashObs(o,false)}   // önü açılır
+  hx=lx;y=0;vy=0;duckT=0;dk=1;hero.position.set(hx,0,lz);hero.rotation.set(0,Math.PI,0);hero.scale.setScalar(hs);hero.visible=true;
+  speed=levelSpeed(level)*.5;slowT=1.2;hitT=1.4;gap=GUARD_MAX;shakeT=.35;squash=.16;airPrev=false;cCam=0;
+  if(guard)guard.userData.vd=Math.max(GUARD_NEAR,cGz-lz);
+  burst(hx,.1,lz,14,[0xffffff,0xd9c9a8],4,1.6);if(curWet>.12)splash(hx,.05,lz,fxLow?8:16,3,2.4);
+  state='run';
 }
 function updateRun(dt){
   const fly=!!(veh&&veh.userData.fly);
@@ -1825,7 +1888,7 @@ function updateRun(dt){
   const p=clamp(-z/L,0,1);prog(p);
   $('spd').style.opacity=(boostT>0||vehT>0)?.5:0;
   if(hintT>0){hintT-=dt;if(hintT<=0)$('hint').style.display='none'}
-  if(-z>=L)startMaze();
+  if(state==='run'&&-z>=L)startMaze();
 }
 
 /* ---------- Labirent ---------- */
@@ -1960,7 +2023,7 @@ function finishLevel(mazeBonus){
 /* ---------- Duraklatma ---------- */
 function setPause(on){
   if(on){
-    if(paused||(state!=='run'&&state!=='maze'))return;
+    if(paused||(state!=='run'&&state!=='maze'&&state!=='caught'))return;
     paused=true;Snd.suspend();persist();
     showOv('<div class="panel"><h2>DURAKLATILDI</h2><p><button class="btn" id="pResume">DEVAM</button></p><p><button class="btn sm" id="pRestart">BAŞTAN BAŞLA</button> <button class="btn sm" id="pMenu">ANA MENÜ</button></p></div>',true);
     $('pResume').onclick=()=>setPause(false);
@@ -2010,8 +2073,9 @@ function updateCam(dt,snap){
     camB.set(Math.sin(time*.25)*1.2,2.4,7.6);lookB.set(0,1.7,0);
   }else{
     const fly=!!(veh&&veh.userData.fly),zz=hero.position.z;
-    const back=10.8+(vehT>0?2.2:0);   // Baş Muhafız her zaman kadrajda: kamera onun da gerisinde
-    camB.set(hx*.55,5.8+(vehT>0?1.3:0)+(fly?.9:0),zz+back);lookB.set(hx*.4,1.4,zz-9);
+    const cc=state==='caught'?cCam:0;   // yakalanma sahnesinde kamera yaklaşır ve yukarı bakar
+    const back=10.8+(vehT>0?2.2:0)-3.2*cc;   // Baş Muhafız her zaman kadrajda: kamera onun da gerisinde
+    camB.set(hx*.55,5.8+(vehT>0?1.3:0)+(fly?.9:0)+1.0*cc,zz+back);lookB.set(hx*.4,1.4+1.2*cc,zz-9*(1-cc)+.5*cc);
     fov+=clamp((speed-11)*.35,0,6)+(boostT>0?4:0);
   }
   const k=snap?1:Math.min(1,dt*(state==='maze'||state==='win'?3:7));
@@ -2037,7 +2101,7 @@ function loop(now){
   const raw=Math.min(.1,(now-lastT)/1000||.016);lastT=now;const dt=Math.min(raw,.05);
   if(!paused){
     time+=dt;
-    if(state==='run')updateRun(dt);else if(state==='maze')updateMaze(dt);else if(state==='win')updateWin(dt);else updateMenu(dt);
+    if(state==='run')updateRun(dt);else if(state==='caught')updateCaught(dt);else if(state==='maze')updateMaze(dt);else if(state==='win')updateWin(dt);else updateMenu(dt);
     stepP(dt);stepSplash(dt);ENV.step(dt);envFx();pbtn();hudStat();
     if(save.set.q===0&&state!=='menu'){
       fAcc+=raw;fN++;
@@ -2058,7 +2122,7 @@ function init(){
   $('lvp').onclick=()=>{if(state!=='menu')return;selLevel=Math.max(1,selLevel-1);TH=THEMES[(selLevel-1)%THEMES.length];applySky(TH);hud()};
   $('lvn').onclick=()=>{if(state!=='menu')return;selLevel=Math.min(save.level,selLevel+1);TH=THEMES[(selLevel-1)%THEMES.length];applySky(TH);hud()};
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){persist();if(state==='run'||state==='maze')setPause(true);else Snd.suspend()}
+    if(document.hidden){persist();if(state==='run'||state==='maze'||state==='caught')setPause(true);else Snd.suspend()}
     else if(!paused)Snd.resume();
   });
   addEventListener('pagehide',persist);
