@@ -697,14 +697,47 @@ function wetRoughTex(tl){
   g.fillStyle='#8c8c8c';g.fillRect(0,0,7,512);g.fillRect(249,0,7,512);
   const x=new THREE.CanvasTexture(c);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=AN;x.repeat.set(1,tl/12.8);return x;
 }
-/* zemin malzemesini temanın ıslaklığına göre ayarlar (w=0 → eski kuru görünüm aynen kalır) */
+/* ---------- Granit karo dokuları (Poly Haven "granite_tile", CC0): assets/textures/granite_tile/ ----------
+   Diffuse (map) + Normal GL (normalMap) + Rough (roughnessMap). Displacement ve .exr kullanılmaz.
+   Cihaza göre 1k (düşük RAM/CPU, düşük kalite) veya 2k seçilir. Yüklenemezse prosedürel zemine (yedek) dönülür. */
+const GR_DIR='assets/textures/granite_tile/',GR_BRIGHT=2.0,GR_TILE=2.0;   // karo kenarı = 2 dünya birimi (şerit aralığıyla aynı)
+const KEEP_TEX=new Set();                                   // paylaşılan dokular seviye geçişinde silinmez (yeniden yükleme/kasma olmaz)
+const GR={st:0,map:null,nor:null,rough:null};               // st: 0 boşta, 1 yükleniyor, 2 hazır, -1 hata (yedek zemin)
+let curDeckM=null,curTL=0;
+const GR_FILES={map:'granite_tile_diff_',nor:'granite_tile_nor_gl_',rough:'granite_tile_rough_'};   // örn. assets/textures/granite_tile/granite_tile_diff_4k.jpg (hepsi küçük harf)
+/* boyut sırası: düşük RAM/CPU/kalite → 1k; otomatik → 2k; yüksek kalite → 4k. Yüklenemeyen boyut için bir küçüğü denenir. */
+function grTiers(){try{
+  const low=fxLow||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+  return low?['1k']:save.set.q===1?['4k','2k','1k']:['2k','1k'];
+}catch(e){return['1k']}}
+function granitePreload(ti){
+  ti=ti||0;if(ti===0&&GR.st!==0)return;
+  const sz=grTiers()[ti];if(!sz){GR.st=-1;return}
+  GR.st=1;let left=3,bad=false;const got={},ldr=new THREE.TextureLoader();
+  const ld=k=>ldr.load(GR_DIR+GR_FILES[k]+sz+'.jpg',tx=>{
+    tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=Math.min(AN,sz==='1k'?2:4);got[k]=tx;
+    if(--left===0&&!bad){Object.keys(got).forEach(q=>{KEEP_TEX.add(got[q]);GR[q]=got[q]});GR.st=2;if(curDeckM)applyWet(curDeckM,TH,wetOf(TH),curTL)}   // oyun doku gelmeden başladıysa zemini yerinde yükselt
+  },undefined,()=>{if(bad)return;bad=true;Object.keys(got).forEach(q=>got[q].dispose());granitePreload(ti+1)});
+  try{ld('map');ld('nor');ld('rough')}catch(e){GR.st=-1}
+}
+/* zemin malzemesini temanın ıslaklığına göre ayarlar (granit hazırsa granit, değilse prosedürel yedek) */
 function applyWet(m,t,w,tl){
-  if(w<=.08)return;
-  m.roughness=.88-.58*w;                               // ıslak taş: düşük roughness
-  m.roughnessMap=wetRoughTex(tl);
-  m.envMapIntensity=.18+1.15*w;                        // gökyüzü/şato/altın yansıması belirgin
-  const e=wetEnvFor(t);if(e)m.envMap=e;
-  m.color.multiplyScalar(1-.2*w);                      // ıslak taş biraz koyulaşır
+  const gr=GR.st===2;
+  if(!gr&&w<=.08)return;
+  if(gr){
+    ['map','roughnessMap'].forEach(k=>{if(m[k]&&!KEEP_TEX.has(m[k]))m[k].dispose()});   // eski prosedürel doku
+    m.map=GR.map;m.normalMap=GR.nor;m.roughnessMap=GR.rough;m.normalScale.set(.9,.9);
+    [GR.map,GR.nor,GR.rough].forEach(x=>{x.repeat.set(.64,tl/(GR_TILE*5));x.offset.set(.18,0)});   // doku 5 karo: 6.4 genişlik, orantılı uzunluk (karolar esnemez), ortadaki karo orta şeritte
+    m.color.set(t.road[0]).lerp(new THREE.Color(0xffffff),.5).multiplyScalar(GR_BRIGHT*(1-.12*w));   // tema tonu
+    m.roughness=.95-.6*w;m.metalness=0;                    // roughnessMap (~.54) ile çarpılır: ıslakta ≈.19, kuruda ≈.51
+    m.envMapIntensity=.25+1.0*w;
+  }else{
+    m.roughness=.88-.58*w;
+    m.roughnessMap=wetRoughTex(tl);
+    m.envMapIntensity=.18+1.15*w;
+    m.color.multiplyScalar(1-.2*w);
+  }
+  if(w>.08){const e=wetEnvFor(t);if(e)m.envMap=e}          // gökyüzü/şato/altın yansıması
   m.needsUpdate=true;
 }
 /* su birikintileri: yola rastgele serpilmiş, y+0.01, çok parlak (roughness .05), hafif saydam; çarpışması/kayganlığı yok */
@@ -722,7 +755,7 @@ function mkPuddles(t,w,Lr){
   const e=wetEnvFor(t);puddleMat.envMap=e||null;puddleMat.needsUpdate=true;
   const im=new THREE.InstancedMesh(puddleGeo,puddleMat,n),d=new THREE.Object3D();
   for(let i=0;i<n;i++){
-    const x=(rnd()-.5)*5.4,z=z0-(i+rnd())*step,rx=.9+rnd()*1.3,rz=1.4+rnd()*2.4;
+    const rx=.9+rnd()*1.3,x=(rnd()-.5)*(5.6-rx),z=z0-(i+rnd())*step,rz=1.4+rnd()*2.4;   // yol kenarına taşmaz
     d.position.set(x,.01,z);d.rotation.set(0,(rnd()-.5)*.5,0);d.scale.set(rx,1,rz);d.updateMatrix();im.setMatrixAt(i,d.matrix);
     puddles.push({x,z,rx,rz});
   }
@@ -1204,7 +1237,7 @@ function disposeTree(root){
     const ms=n.material?(Array.isArray(n.material)?n.material:[n.material]):[];
     ms.forEach(m=>{
       if(KEEP_MAT.has(m)||m===padM)return;
-      ['map','bumpMap','emissiveMap','alphaMap','roughnessMap'].forEach(k=>{if(m[k]&&m[k].dispose)m[k].dispose()});
+      ['map','bumpMap','emissiveMap','alphaMap','roughnessMap','normalMap'].forEach(k=>{if(m[k]&&!KEEP_TEX.has(m[k])&&m[k].dispose)m[k].dispose()});
       if(m.dispose)m.dispose();
     });
     if(n.isInstancedMesh&&typeof n.dispose==='function')n.dispose();
@@ -1309,10 +1342,13 @@ function buildRun(){
   TH=THEMES[(level-1)%THEMES.length];applySky(TH);
   runWorld=new THREE.Group();scene.add(runWorld);obs=[];coins=[];pickups=[];runCoinsTot=0;rings=[];pads=[];balloons=[];castle=null;
   const tl=L+220,cz=-(L+100)/2+25;
-  const t=trackTex(TH);t.repeat.set(1,tl/12.8);
+  const t=GR.st===2?null:trackTex(TH);if(t)t.repeat.set(1,tl/12.8);   // granit hazırsa prosedürel doku üretilmez
   const sideM=new THREE.MeshStandardMaterial({color:0x7d8cb5,roughness:.6,envMapIntensity:.4}),deckM=new THREE.MeshStandardMaterial({map:t,color:0xa4afcc,roughness:.88,metalness:0,envMapIntensity:.18});
   const deck=new THREE.Mesh(new THREE.BoxGeometry(6.4,1,tl),[sideM,sideM,deckM,sideM,sideM,sideM]);deck.position.set(0,-.5,cz);deck.receiveShadow=true;runWorld.add(deck);
-  const WT=wetOf(TH);curWet=WT;applyWet(deckM,TH,WT,tl);mkPuddles(TH,WT,L);if(puddleIM)runWorld.add(puddleIM);   // ıslak zemin + su birikintileri
+  const WT=wetOf(TH);curWet=WT;curDeckM=deckM;curTL=tl;applyWet(deckM,TH,WT,tl);mkPuddles(TH,WT,L);if(puddleIM)runWorld.add(puddleIM);   // granit + ıslak zemin + su birikintileri
+  /* yol kenar şeritleri: tema rengi (eski dokudaki kenar çizgisinin yerine) */
+  const edgeM=new THREE.MeshStandardMaterial({color:TH.edge,roughness:.4,metalness:.1,emissive:TH.edge,emissiveIntensity:.12,envMapIntensity:.6});
+  for(const sx of[-1,1]){const eg=new THREE.Mesh(new THREE.BoxGeometry(.2,.02,tl),edgeM);eg.position.set(sx*3.1,.005,cz);eg.receiveShadow=true;runWorld.add(eg)}
   const und=new THREE.Mesh(new THREE.BoxGeometry(5.4,2.4,tl),mat(0x2b3566,.85));und.position.set(0,-2.2,cz);runWorld.add(und);
   const fin=im=>{if(im.fin)im.fin();else{im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}return im};
   const zA=25,zB=-(L+120),span=zA-zB;
@@ -1485,7 +1521,7 @@ function clearWorld(){
   if(runWorld){scene.remove(runWorld);disposeTree(runWorld);runWorld=null}
   obs=[];coins=[];pickups=[];pads=[];balloons=[];castle=null;maze=null;rings=[];
   if(guard)guard.visible=false;
-  puddles=[];puddleIM=null;curWet=0;resetSplash();
+  puddles=[];puddleIM=null;curWet=0;curDeckM=null;resetSplash();
   shieldMesh.visible=false;$('spd').style.opacity=0;
 }
 
@@ -1973,6 +2009,7 @@ function loop(now){
 
 /* ---------- Başlatma ---------- */
 function init(){
+  granitePreload();
   $('gear').innerHTML=GEAR;$('pauseBtn').innerHTML=IC.pause;
   playHTML();$('gold').onclick=e=>{if(state==='menu'&&e.target.closest&&e.target.closest('.plus'))openStore()};
   $('gear').onclick=openSettings;$('pauseBtn').onclick=()=>setPause(true);

@@ -1,5 +1,17 @@
 # Sürüm Notları
 
+## 2.7.0
+
+### Yeni (granit koşu yolu)
+- **Poly Haven granite_tile dokuları** (CC0) koşu yoluna bağlandı: Diffuse (map), Normal GL (normalMap), Rough (roughnessMap). Displacement ve .exr kullanılmadı. Dosyalar `assets/textures/granite_tile/granite_tile_{diff,nor_gl,rough}_{1k,2k,4k}.jpg` (hepsi küçük harf; 4k = Poly Haven orijinalleri).
+- **Cihaza göre boyut**: düşük RAM/CPU (≤4 GB veya ≤4 çekirdek) ve düşük kalitede 1k, otomatikte 2k, Yüksek kalitede 4k yüklenir; yüklenemezse bir küçük boyut denenir. Dokular bir kez yüklenir, bölümler arası silinmez.
+- **Orantılı tekrar**: karolar 2×2 birim (şerit aralığı), yol uzunluğuna göre `repeat` ayarlanır; karolar esnemez, ortadaki karo orta şeritte durur.
+- **Islak granit**: roughnessMap ile düşük roughness (ıslakta ≈0.19), gökyüzü/şato/altın yansıması (envMap), su birikintileri ve sıçrama efekti korunur. Reflector yok.
+- **Tema uyumu**: granit, temanın yol rengiyle tonlanır; yolun iki kenarına tema renkli ince şerit eklendi. Bölüm/tema geçişleri aynen çalışır.
+- **Güvenli yedek**: doku yüklenemezse eski prosedürel taş zemin kullanılır; doku oyun başladıktan sonra gelirse zemin yerinde yükseltilir.
+- Su birikintileri artık yolun kenarına taşmaz.
+- Servis çalışanı v21 (tüm granit dokuları önbelleğe alınır).
+
 ## 2.6.1
 
 - **Ayarlar imgesi yenilendi**: ince çizgili güneş yerine altın degradeli, 8 dişli, parlaklık vurgulu gerçek çark; düğme biraz büyüdü, altın kenar ve alt gölge eklendi. Servis çalışanı v20.
