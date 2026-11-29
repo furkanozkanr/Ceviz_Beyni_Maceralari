@@ -327,6 +327,7 @@ if(typeof THREE==='undefined'){document.write('<script src="https://cdn.jsdelivr
 if(typeof THREE==='undefined'){document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')}
 </script>
 <script src="docs/models/nature-kit.js"></script>
+<script src="docs/models/castle-kit.js"></script>
 <script async src="docs/models/kotu-kral.js"></script>
 <script>
 (function(){
@@ -1124,17 +1125,17 @@ function disposeTree(root){
 const NKG={},nkMat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.85,envMapIntensity:.25});KEEP_MAT.add(nkMat);
 /* tema başına: T ağaç, R taş, D küçük süs (çiçek/mantar/çalı/kütük), S nadir özel yapı */
 const NK_SETS=[
- /* Çayır      */{T:['tree_pineTallA','tree_pineTallC','tree_oak'],R:['stone_largeA','stone_tallA'],D:['flower_redA','flower_yellowA','flower_purpleA','plant_bush','mushroom_red','stump_round'],S:[]},
- /* Çöl        */{T:['tree_palmTall','tree_palm','cactus_tall','cactus_short'],R:['stone_largeC','stone_tallA'],D:['plant_bush','stump_old'],S:['statue_columnDamaged']},
- /* Kış        */{T:['tree_pineTallB','tree_pineTallD','tree_pineRoundA'],R:['stone_largeA','stone_tallA'],D:['plant_bush','stump_round','mushroom_tan'],S:[]},
- /* Gün batımı */{T:['tree_oak','tree_fat','tree_default'],R:['stone_largeA'],D:['flower_redA','flower_purpleA','plant_bushLarge','mushroom_red'],S:[]},
- /* Lav        */{T:['tree_pineDefaultA','tree_pineTallC'],R:['stone_largeC','stone_tallA'],D:['stump_old','mushroom_tan','plant_bush'],S:['log_large']},
+ /* Çayır      */{T:['tree_pineTallA','tree_pineTallC','tree_oak'],R:['stone_largeA','stone_tallA'],D:['flower_redA','flower_yellowA','flower_purpleA','plant_bush','mushroom_red','stump_round'],S:['ck_catapult']},
+ /* Çöl        */{T:['tree_palmTall','tree_palm','cactus_tall','cactus_short'],R:['stone_largeC','stone_tallA'],D:['plant_bush','stump_old'],S:['statue_columnDamaged','ck_ballista']},
+ /* Kış        */{T:['tree_pineTallB','tree_pineTallD','tree_pineRoundA'],R:['stone_largeA','stone_tallA'],D:['plant_bush','stump_round','mushroom_tan'],S:['ck_ballista']},
+ /* Gün batımı */{T:['tree_oak','tree_fat','tree_default'],R:['stone_largeA'],D:['flower_redA','flower_purpleA','plant_bushLarge','mushroom_red'],S:['ck_ballista']},
+ /* Lav        */{T:['tree_pineDefaultA','tree_pineTallC'],R:['stone_largeC','stone_tallA'],D:['stump_old','mushroom_tan','plant_bush'],S:['log_large','ck_catapult']},
  /* Kristal    */{T:['tree_fat','tree_thin','tree_oak'],R:['stone_largeA','stone_tallA'],D:['mushroom_red','mushroom_tan','flower_purpleA','plant_bushLarge'],S:['statue_obelisk']}
 ];
 /* Gömülü modeli (docs/models/nature-kit.js) bir kez çözüp önbelleğe alır; parçalar: 't' = tema rengiyle boyanır, 'f' = kendi renginde */
 function nkGeo(name){
   if(NKG[name])return NKG[name];
-  const d=window.NK&&window.NK[name];if(!d)return null;
+  const d=(window.NK&&window.NK[name])||(window.CK&&window.CK[name]);if(!d)return null;
   const r={h:d.h,w:d.w,parts:[]};
   for(const p of d.p){
     const bin=atob(p.b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
@@ -1169,7 +1170,21 @@ function mkObs(type,x,z){
   else{B(g,.16,2.1,.16,greyM,-.9,1.05,0);B(g,.16,2.1,.16,greyM,.9,1.05,0);B(g,1.9,.5,.2,stripeMat,0,1.8,0)}
   g.position.set(x,0,z);g.userData={type};g.traverse(o=>{if(o.isMesh)o.castShadow=true});runWorld.add(g);obs.push(g);
 }
+/* Bitiş şatosu: Kenney Castle Kit parçalarından birleştirilmiş tek geometri (kapı kuleleri, surlar, altıgen kuleler, ana kule, sancaklar, savaş makineleri) */
+const ckMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,emissive:0x1e2745,side:THREE.DoubleSide,envMapIntensity:.3});KEEP_MAT.add(ckMat);
 function mkCastle(){
+  const g=nkGeo('ck_castle');if(!g)return mkCastleOld();
+  const c=new THREE.Group(),lam=(col,e)=>new THREE.MeshStandardMaterial({color:col,roughness:.7,emissive:e,envMapIntensity:.3});
+  const rock=lam(0x8e97b4,0x1c2236),grass=lam(0x58d862,0x143a18);
+  Cy(c,31,15,16,rock,0,-8.4,-6,0,0,24);Cy(c,31.5,31.5,.6,grass,0,-.5,-6,0,0,28);
+  const m=new THREE.Mesh(g.parts[0].g,ckMat);c.add(m);
+  const pm=new THREE.MeshBasicMaterial({color:0x44ddff,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false});
+  for(let i=0;i<6;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(3.9-i*.55,.18,8,40),pm);r.position.set(0,4,-1-i*1.6);c.add(r)}
+  const dc=new THREE.Mesh(new THREE.CircleGeometry(3.9,32),new THREE.MeshBasicMaterial({color:0x9fefff,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));dc.position.set(0,4,-9.5);c.add(dc);
+  const gs=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('120,230,255'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));gs.scale.set(14,14,1);gs.position.set(0,4,-9);c.add(gs);
+  c.userData.pm=pm;return c;
+}
+function mkCastleOld(){
   const c=new THREE.Group(),lam=(col,e)=>new THREE.MeshStandardMaterial({color:col,roughness:.7,emissive:e,envMapIntensity:.3});
   const stone=lam(0xdfe6ff,0x2a3560),roof=lam(0x2f5be0,0x0c1f6a),win=new THREE.MeshBasicMaterial({color:0xffe8a0}),rock=lam(0x8e97b4,0x1c2236),grass=lam(0x58d862,0x143a18);
   const cone=(r,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,16),roof);m.position.set(x,y,z);c.add(m)};
@@ -1238,7 +1253,7 @@ function buildRun(){
         const a=rnd()*6.28,d=rnd()*r*.85,nm=pick(NS.D),dk=(/^mushroom/.test(nm)?2.8:/^(plant|stump)/.test(nm)?2.6:2.4)*(.8+rnd()*.5);
         put(nm,ix+Math.cos(a)*d,top,iz+Math.sin(a)*d,dk,1,TH.trees[NS.D.indexOf(nm)%3],rnd()*6.28,false);
       }
-      if(NS.S.length&&rnd()<.4){const a=rnd()*6.28,d=rnd()*r*.5;put(pick(NS.S),ix+Math.cos(a)*d,top,iz+Math.sin(a)*d,3.2,1,'#ffffff',rnd()*6.28,true)}
+      if(NS.S.length&&rnd()<.4){const a=rnd()*6.28,d=rnd()*r*.5,nm=pick(NS.S),ck=/^ck_/.test(nm);if(!ck||rnd()<.3)put(nm,ix+Math.cos(a)*d,top,iz+Math.sin(a)*d,ck?2.4:3.2,1,'#ffffff',rnd()*6.28,true)}
     }
     [isl,islU,...nkAll].forEach(fin);
   }else{

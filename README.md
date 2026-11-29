@@ -322,4 +322,4 @@ Oyunu resmî bağlantıdan kişisel ve ticari olmayan amaçla oynayabilirsin. Ka
 
 ## 🌿 Kredi
 
-Uçan adalardaki ağaç, palmiye, kaktüs, taş, çiçek, mantar, kütük ve dikilitaş modelleri **[Kenney Nature Kit](https://kenney.nl/assets/nature-kit)** paketinden alınmıştır (CC0 — kamu malı). Oyunda kullanılan 29 model `docs/models/nature-kit.js` içinde sıkıştırılmış olarak durur.
+Uçan adalardaki ağaç, palmiye, kaktüs, taş, çiçek, mantar, kütük ve dikilitaş modelleri **[Kenney Nature Kit](https://kenney.nl/assets/nature-kit)**, bitiş şatosu (kuleler, surlar, sancaklar) ve adalardaki savaş makineleri ise **[Kenney Castle Kit](https://kenney.nl/assets/castle-kit)** paketinden alınmıştır (CC0 — kamu malı). Modeller `docs/models/nature-kit.js` ve `docs/models/castle-kit.js` içinde sıkıştırılmış olarak durur.
