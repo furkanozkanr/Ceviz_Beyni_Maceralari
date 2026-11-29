@@ -1,5 +1,14 @@
 # Sürüm Notları
 
+## 2.5.0
+
+### Yeni (ana menü tasarımı)
+- **Ana menü yeniden tasarlandı** (referans görsele göre): bulutlar üzerinde şato ve uçan adalar arka planı, ahşap tabelalı çelenkli başlık, altın para + yeşil **+** (Mağaza) düğmeli bakiye, altın çerçeveli bölüm çubuğu ve kupa.
+- **Çelenkli araç simgeleri**, tacın üstünde durduğu kırmızı-altın **OYNA** düğmesi ve lacivert-altın menü düğmeleri (hediye, parşömen, kupa, sepet, taç simgeleriyle).
+- Menüde 3B sahne şeffaf: Ceviz Beyni yeni arka planın önünde durur; koyu platform kaldırıldı. Oyun içi görünüm değişmedi.
+- Dar ekranlarda (≤380 px) başlık ve bakiye otomatik küçülür.
+
+
 ## 2.4.2
 
 ### Düzeltme

@@ -170,9 +170,50 @@ body.playing #inst,body.introOn #inst{display:none!important}
 .panel h3{margin:12px 0 2px;color:#9ec8ff;font-size:14px;letter-spacing:1px;text-align:left}
 .stars{display:flex;justify-content:center;gap:4px;margin:2px 0 6px}.stars .ic{width:46px;height:46px}
 #ov.card .panel{max-height:92vh;overflow:auto}
+
+/* ===== v2.5 Ana menü: referans tasarım (ahşap tabela, çelenkli araçlar, lacivert-altın düğmeler) ===== */
+#menuBg{position:fixed;inset:0;z-index:-1;display:none;background:#8fd0ff url(docs/images/arkaplan-web.jpg) 50% 22%/cover no-repeat}
+body.menuOn #menuBg{display:block}
+body.menuOn #vig{display:none}
+#portrait{width:64px;height:64px}
+.playing #portrait{width:50px;height:50px}
+#logo{margin-top:8px}
+#logo .plank{position:relative;display:inline-block;max-width:100%;padding:3px 14px 5px;border-radius:12px;background:repeating-linear-gradient(95deg,rgba(60,30,5,.2) 0 2px,transparent 2px 9px),linear-gradient(#cf9248,#8f5722 55%,#6e3f14);border:3px solid #5a3410;box-shadow:inset 0 2px 0 rgba(255,225,160,.55),0 4px 0 #3d230a,0 7px 12px rgba(0,0,0,.4)}
+#logo .plank::before,#logo .plank::after{content:"";position:absolute;top:-16px;width:34px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 90'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff6b0'/%3E%3Cstop offset='.5' stop-color='%23ffc61a'/%3E%3Cstop offset='1' stop-color='%23c07a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 86C18 54 34 28 60 6' fill='none' stroke='%238a5600' stroke-width='3' stroke-linecap='round'/%3E%3Cellipse cx='14.0' cy='82.0' rx='3.2' ry='8' transform='rotate%28-48.0 14.0 82.0%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='22.0' cy='71.4' rx='3.2' ry='8' transform='rotate%287.0 22.0 71.4%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='30.0' cy='59.6' rx='3.2' ry='8' transform='rotate%28-48.0 30.0 59.6%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='38.0' cy='45.8' rx='3.2' ry='8' transform='rotate%287.0 38.0 45.8%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='46.0' cy='30.1' rx='3.2' ry='8' transform='rotate%28-48.0 46.0 30.1%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='54.0' cy='12.8' rx='3.2' ry='8' transform='rotate%287.0 54.0 12.8%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+#logo .plank::before{left:-12px;width:28px;height:36px}#logo .plank::after{right:-12px;width:28px;height:36px;transform:scaleX(-1)}
+#logo .l1{font-size:clamp(12px,3.7vw,24px)}
+#logo .l2{display:flex;justify-content:center;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:0;margin-top:0}
+#logo .l2 span{font-size:clamp(12px,3.9vw,21px)}
+#gold{position:relative;height:34px;min-width:0;font-size:15px;padding:3px 5px 3px 28px;justify-content:center;border-width:3px;border-radius:20px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+#gold .ic:first-child{position:absolute;left:-8px;top:50%;transform:translateY(-50%);width:34px;height:34px}
+#gold .plus{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;margin-left:6px;background:radial-gradient(circle at 35% 30%,#8dff98,#1fa83a);border:2px solid #fff;color:#fff;font-weight:900;font-size:20px;line-height:1;text-shadow:0 1px 0 #0a5a1a;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+body:not(.playing) #gold{pointer-events:auto}
+.playing #gold .plus{display:none}
+.playing #gold{padding-left:30px;min-width:0}
+#gear{width:42px;height:42px}
+#prog{margin-top:12px;padding:4px 12px 4px 8px;border-radius:16px;border-color:#ffcf3a;background:linear-gradient(#1b3190,#0b1650);box-shadow:0 4px 0 #7a4a00,0 7px 12px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.28)}
+#prog #lv{font-size:17px;letter-spacing:.5px}
+#tro{font-size:22px}#tro .ic{width:34px;height:34px}
+.lvb{color:#ffcf3a;font-size:26px}
+#veh{margin-top:14px;gap:11px}
+#veh span{position:relative;width:44px;height:44px;border-width:3px;filter:grayscale(.85) brightness(.78)}
+#veh span.on{filter:none}
+#veh span::before{content:"";position:absolute;inset:-7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff6b0'/%3E%3Cstop offset='.5' stop-color='%23ffc61a'/%3E%3Cstop offset='1' stop-color='%23c07a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cellipse cx='8.7' cy='65.0' rx='3.4' ry='8.2' transform='rotate%28308.0 8.7 65.0%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='17.8' cy='80.0' rx='3.4' ry='8.2' transform='rotate%28331.0 17.8 80.0%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='32.1' cy='90.2' rx='3.4' ry='8.2' transform='rotate%28354.0 32.1 90.2%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='49.2' cy='94.0' rx='3.4' ry='8.2' transform='rotate%28377.0 49.2 94.0%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='66.5' cy='90.8' rx='3.4' ry='8.2' transform='rotate%28400.0 66.5 90.8%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='81.1' cy='81.1' rx='3.4' ry='8.2' transform='rotate%28423.0 81.1 81.1%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='90.8' cy='66.5' rx='3.4' ry='8.2' transform='rotate%28446.0 90.8 66.5%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='91.3' cy='65.0' rx='3.4' ry='8.2' transform='rotate%28412.0 91.3 65.0%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='82.2' cy='80.0' rx='3.4' ry='8.2' transform='rotate%28389.0 82.2 80.0%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='67.9' cy='90.2' rx='3.4' ry='8.2' transform='rotate%28366.0 67.9 90.2%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='50.8' cy='94.0' rx='3.4' ry='8.2' transform='rotate%28343.0 50.8 94.0%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='33.5' cy='90.8' rx='3.4' ry='8.2' transform='rotate%28320.0 33.5 90.8%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='18.9' cy='81.1' rx='3.4' ry='8.2' transform='rotate%28297.0 18.9 81.1%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3Cellipse cx='9.2' cy='66.5' rx='3.4' ry='8.2' transform='rotate%28274.0 9.2 66.5%29' fill='url%28%23g%29' stroke='%238a5600' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.playing #veh span::before{display:none}
+.playing #veh{gap:7px;margin-top:8px}
+.mplay{margin:0 auto}
+.mplay .crown{position:absolute;left:50%;top:-30px;width:70px;height:48px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 3px 2px rgba(60,30,0,.65));pointer-events:none}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(92vw,390px)}
+.mb{position:relative;pointer-events:auto;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 12px 0 8px;border-radius:28px;color:#fff;font-weight:900;font-size:clamp(14px,4.3vw,18px);text-shadow:0 2px 0 rgba(0,0,30,.65);white-space:nowrap;background:linear-gradient(#3d5fe0,#1b31a0 48%,#0e1c66);border:3px solid #ffcf3a;box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -3px 6px rgba(0,0,40,.35),0 4px 0 #7a4a00,0 8px 14px rgba(0,0,40,.4);cursor:pointer}
+.mb .ic{width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
+.mb:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 #7a4a00,0 3px 8px rgba(0,0,40,.4)}
+.mb.wide{grid-column:1/3;justify-self:center;width:66%}
+.mb.new::after{content:"!";position:absolute;right:-4px;top:-8px;width:22px;height:22px;border-radius:50%;background:#e8262e;border:2px solid #fff;color:#fff;font-size:14px;line-height:18px;text-align:center;box-shadow:0 2px 3px rgba(0,0,0,.45)}
+@media(max-width:380px){#gold small{display:none}#logo .l1{font-size:11.5px}#logo .l2 span{font-size:11.5px}#logo .plank{padding:3px 11px 5px}#portrait{width:58px;height:58px}}
 </style>
 </head>
 <body class="introOn">
+<div id="menuBg"></div>
 <div id="err"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".35" stop-color="#ffd700"/><stop offset=".72" stop-color="#e3a200"/><stop offset="1" stop-color="#a86a00"/></linearGradient>
@@ -217,7 +258,7 @@ body.playing #inst,body.introOn #inst{display:none!important}
 <path d="M31 46l13 4M69 46l-13 4" stroke="#111" stroke-width="3.6" stroke-linecap="round"/>
 <path d="M33 68q17 20 34 0z" fill="#8a1020" stroke="#2a0610" stroke-width="1.6" stroke-linejoin="round"/><path d="M36 69h28q-4 4-14 4t-14-4z" fill="#fff"/><path d="M42 78q8 4 16 0q-3-4-8-4t-8 4z" fill="#ff7a8a"/>
 <path d="M32 36l2-20q16-7 32 0l2 20z" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 30q18 6 36 0v5q-18 6-36 0z" fill="#d0161e"/><ellipse cx="50" cy="37" rx="27" ry="6" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.8"/><image href="docs/images/karakter-portre.jpg" x="9" y="9" width="82" height="82" preserveAspectRatio="xMidYMid slice"/></g><circle cx="50" cy="50" r="41" fill="none" stroke="#5a3600" stroke-width="1.2" opacity=".6"/></svg></div>
-    <div id="logo"><div class="l1">CEVİZ BEYNİ’NİN</div><div class="l2"><i>★</i><span>MACERALARI</span><i>★</i></div></div>
+    <div id="logo"><div class="plank"><div class="l1">CEVİZ BEYNİ’NİN</div><div class="l2"><i>★</i><span>MACERALARI</span><i>★</i></div></div></div>
     <div id="rt"><div class="pill" id="gold"></div><button id="gear" aria-label="Ayarlar"></button><button id="pauseBtn" aria-label="Duraklat"></button></div></div>
   <div id="prog"><span id="lvw"><button class="lvb" id="lvp" aria-label="Önceki bölüm">‹</button><span id="lv">BÖLÜM 1</span><button class="lvb" id="lvn" aria-label="Sonraki bölüm">›</button></span><div id="bw"><div id="bar"></div><div id="pct">0%</div></div><span id="tro"></span></div>
   <div id="stat"></div>
@@ -436,9 +477,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 /* ---------- Sahne ---------- */
 let renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',stencil:false})}
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',stencil:false})}
 catch(e1){
-  try{renderer=new THREE.WebGLRenderer({antialias:false})}
+  try{renderer=new THREE.WebGLRenderer({antialias:false,alpha:true})}
   catch(e2){
     const b=$('boot');if(b)b.style.display='none';
     window.__showErr('WebGL başlatılamadı: '+(e2&&e2.message?e2.message:e2)+' — tarayıcın WebGL\'i desteklemiyor veya kapalı olabilir.');
@@ -498,7 +539,7 @@ function applySky(t){
   const g=skyC.getContext('2d'),gr=g.createLinearGradient(0,0,0,256),F=THFX[Math.max(0,THEMES.indexOf(t))];
   gr.addColorStop(0,t.sky[0]);gr.addColorStop(.3,t.sky[0]);gr.addColorStop(.44,t.sky[1]);gr.addColorStop(.5,t.sky[2]);gr.addColorStop(1,t.sky[2]);g.fillStyle=gr;g.fillRect(0,0,8,256);
   const hz=g.createLinearGradient(0,96,0,136);hz.addColorStop(0,'rgba(255,255,255,0)');hz.addColorStop(.55,'rgba(255,235,200,.38)');hz.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=hz;g.fillRect(0,96,8,40);   // ufuk parıltısı
-  skyT.needsUpdate=true;scene.background=new THREE.Color(t.sky[2]);scene.fog.color.set(t.sky[2]);scene.fog.near=F.fog[0];scene.fog.far=F.fog[1];
+  skyT.needsUpdate=true;scene.background=document.body.classList.contains('menuOn')?null:new THREE.Color(t.sky[2]);scene.fog.color.set(t.sky[2]);scene.fog.near=F.fog[0];scene.fog.far=F.fog[1];
   sun.color.setHex(F.sunL);sun.intensity=F.sunI;hemi.color.setHex(F.hemi[0]);hemi.groundColor.setHex(F.hemi[1]);rim.color.set(t.accent);
   sunSpr.material.map=sunTex(F.sunC);sunSpr.material.needsUpdate=true;sunSpr.scale.set(F.sunS,F.sunS,1);
   if(window.__envApply)window.__envApply(t,F);
@@ -559,7 +600,7 @@ const ENV=(function(){
     if(starM.opacity>0)starM.size=2.0+.4*Math.sin(time*2);
   }
   window.__envApply=apply;
-  return{step,apply};
+  return{step,apply,grp,pts2};
 })();
 
 
@@ -980,7 +1021,14 @@ const comboMult=()=>1+Math.min(4,Math.floor(streak/10));
 
 function toast(t,ms=1600){const e=$('toast');e.innerHTML=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,ms)}
 const fm=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-const hudGold=()=>{$('gold').innerHTML=IC.coin+'<span>'+fm(save.gold)+' ₺</span>'};
+const COIN2=SV('<circle cx="24" cy="24" r="21" fill="url(#gGoldD)" stroke="#5a3600" stroke-width="2.4"/><circle cx="24" cy="24" r="16" fill="url(#gGold)" stroke="#a86a00" stroke-width="1.6"/><path d="M24 11l3.9 8 8.8 1.2-6.4 6.1 1.6 8.7-7.9-4.2-7.9 4.2 1.6-8.7-6.4-6.1 8.8-1.2z" fill="#fff3a0" stroke="#a86a00" stroke-width="1.4" stroke-linejoin="round"/>');
+const MI={
+ gift:SV('<rect x="7" y="21" width="34" height="21" rx="3" fill="url(#gRed)" stroke="#5a0a10" stroke-width="2"/><rect x="5" y="14" width="38" height="9" rx="3" fill="url(#gRed)" stroke="#5a0a10" stroke-width="2"/><rect x="21" y="14" width="6" height="28" fill="url(#gGold)" stroke="#7a4a00" stroke-width="1.4"/><path d="M24 14c-9-10-16-1-9 1zM24 14c9-10 16-1 9 1z" fill="url(#gGold)" stroke="#7a4a00" stroke-width="1.6" stroke-linejoin="round"/>'),
+ scroll:SV('<rect x="8" y="8" width="27" height="33" rx="3" fill="#f6e3b0" stroke="#7a4a18" stroke-width="2"/><path d="M13 16h17M13 22h17M13 28h11" stroke="#a77a3a" stroke-width="2" stroke-linecap="round"/><path d="M44 5C32 11 28 24 26 38c10-4 17-16 18-33z" fill="#3fb36d" stroke="#0d4529" stroke-width="1.8" stroke-linejoin="round"/><path d="M42 8L27 37" stroke="#bff5cf" stroke-width="1.4"/>'),
+ cart:SV('<path d="M3 8h7l5 22h24l4-16H13" fill="#ffd54a" stroke="#7a4a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 21h24M19 26h20M24 14v16M32 14v16" stroke="#9a6a00" stroke-width="1.4"/><circle cx="19" cy="38" r="3.6" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.6"/><circle cx="35" cy="38" r="3.6" fill="url(#gGold)" stroke="#5a3600" stroke-width="1.6"/>'),
+ crown:SV('<path d="M6 35L4 14l11 9 9-15 9 15 11-9-2 21z" fill="url(#gGold)" stroke="#5a3600" stroke-width="2.2" stroke-linejoin="round"/><rect x="6" y="33" width="36" height="7" rx="2" fill="url(#gGold)" stroke="#5a3600" stroke-width="2"/><circle cx="24" cy="28" r="3" fill="#e0242c" stroke="#5a0a10"/><circle cx="14" cy="29" r="2.2" fill="#e0242c"/><circle cx="34" cy="29" r="2.2" fill="#e0242c"/>')
+};
+const hudGold=()=>{$('gold').innerHTML=COIN2+'<span>'+fm(save.gold)+'<small> ₺</small></span><b class="plus" aria-label="Mağaza">+</b>'};
 let statKey='';
 function hudStat(){
   let k,h;
@@ -1272,18 +1320,34 @@ function clearWorld(){
 function toMenu(){
   clearWorld();closeModal();
   state='menu';paused=false;document.body.classList.remove('playing');$('pw').style.display='none';$('hint').style.display='none';
-  TH=THEMES[(selLevel-1)%THEMES.length];applySky(TH);
+  TH=THEMES[(selLevel-1)%THEMES.length];setMenuLook(true);applySky(TH);
   menuProps.visible=true;hs=HS;hero.visible=true;hero.position.set(0,0,0);hero.rotation.set(0,0,0);hero.scale.setScalar(HS);
   camA.set(0,2.4,7.6);lookA.set(0,1.7,0);
   hud();showMenu();Snd.music('menu',selLevel);
 }
+let PLAY_HTML=null;
+function playHTML(){
+  if(!PLAY_HTML){const g=$('introGo');PLAY_HTML=g?g.innerHTML:'<span class="rim"><span class="face"><span class="tx">OYNA</span></span></span>'}
+  return PLAY_HTML;
+}
+const CROWN_SVG='<svg class="crown" viewBox="0 0 70 48" aria-hidden="true"><path d="M6 40L3 12l16 13 16-22 16 22 16-13-3 28z" fill="url(#gGold)" stroke="#5a3600" stroke-width="2.6" stroke-linejoin="round"/><rect x="6" y="38" width="58" height="8" rx="3" fill="url(#gGold)" stroke="#5a3600" stroke-width="2.4"/><circle cx="35" cy="32" r="4.2" fill="#e0242c" stroke="#5a0a10" stroke-width="1.4"/><circle cx="19" cy="34" r="3" fill="#e0242c" stroke="#5a0a10" stroke-width="1.2"/><circle cx="51" cy="34" r="3" fill="#e0242c" stroke="#5a0a10" stroke-width="1.2"/></svg>';
+function setMenuLook(on){
+  document.body.classList.toggle('menuOn',on);
+  sky.visible=!on;sunSpr.visible=!on;
+  if(ENV.grp)ENV.grp.visible=!on;if(ENV.pts2)ENV.pts2.visible=!on;
+  menuProps.children[0].visible=!on;menuProps.children[1].visible=!on;   // menüde koyu platform yok (referans tasarım)
+  scene.background=on?null:new THREE.Color(TH.sky[2]);
+}
 function showMenu(){
   const daily=save.daily!==todayStr();
-  showOv('<div></div><div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%">'+
-    '<button class="btn" id="mPlay" style="font-size:30px;padding:16px 52px">'+IC.play+' OYNA</button>'+
-    '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:360px">'+
-    '<button class="btn sm" id="mDaily">'+(daily?'★ ':'')+'Günlük Ödül</button><button class="btn sm" id="mQuest">Görevler</button>'+
-    '<button class="btn sm" id="mAch">Başarılar</button><button class="btn sm" id="mStore">Mağaza</button><button class="btn sm" id="mRec">Rekorlar</button></div></div>',false);
+  showOv('<div></div><div style="display:flex;flex-direction:column;align-items:center;gap:24px;width:100%;margin-bottom:4px">'+
+    '<button class="introBtn mplay" id="mPlay" type="button" aria-label="Oyna">'+CROWN_SVG+playHTML()+'</button>'+
+    '<div class="mgrid">'+
+    '<button class="mb'+(daily?' new':'')+'" id="mDaily">'+MI.gift+'<span>Günlük Ödül</span></button>'+
+    '<button class="mb" id="mQuest">'+MI.scroll+'<span>Görevler</span></button>'+
+    '<button class="mb" id="mAch">'+IC.trophy+'<span>Başarılar</span></button>'+
+    '<button class="mb" id="mStore">'+MI.cart+'<span>Mağaza</span></button>'+
+    '<button class="mb wide" id="mRec">'+MI.crown+'<span>Rekorlar</span></button></div></div>',false);
   $('mPlay').onclick=startRun;$('mDaily').onclick=openDaily;$('mQuest').onclick=openQuests;$('mAch').onclick=openAch;$('mStore').onclick=openStore;$('mRec').onclick=openRecords;
 }
 function modal(html,after){
@@ -1364,7 +1428,7 @@ function openSettings(){
 
 /* ---------- Koşu ---------- */
 function startRun(){
-  closeModal();hideOv();clearWorld();
+  closeModal();hideOv();clearWorld();setMenuLook(false);
   level=selLevel;L=Math.min(640,260+level*40);
   menuProps.visible=false;buildRun();
   speed=levelSpeed(level)*.6;lane=1;hx=0;y=0;vy=0;duckT=0;dk=1;slowT=0;boostT=0;hitT=0;shakeT=0;ph=0;
@@ -1733,6 +1797,7 @@ function loop(now){
 /* ---------- Başlatma ---------- */
 function init(){
   $('gear').innerHTML=GEAR;$('pauseBtn').innerHTML=IC.pause;
+  playHTML();$('gold').onclick=e=>{if(state==='menu'&&e.target.closest&&e.target.closest('.plus'))openStore()};
   $('gear').onclick=openSettings;$('pauseBtn').onclick=()=>setPause(true);
   $('pw').onclick=usePower;
   $('lvp').onclick=()=>{if(state!=='menu')return;selLevel=Math.max(1,selLevel-1);TH=THEMES[(selLevel-1)%THEMES.length];applySky(TH);hud()};

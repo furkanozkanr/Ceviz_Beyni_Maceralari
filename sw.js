@@ -4,10 +4,10 @@
  * - Sayfa: önce ağ, olmazsa önbellek. Görsel/ikon: önbellekten hemen, arkada yenile.
  * Sürüm değişince eski önbellekler otomatik silinir.
  */
-const V = 'cbm-v14';   // v14: Baş Muhafız görünür, kovalar, kılıç savurur
+const V = 'cbm-v15';   // v15: yeni ana menü tasarımı (referans), Baş Muhafız düzeltmesi
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './docs/icons/icon-192.png', './docs/icons/icon-512.png', './docs/icons/apple-touch-icon.png', './docs/icons/favicon-32.png',
-  './docs/models/kotu-kral.js', './docs/images/karakter-portre.jpg', './docs/images/acilis-sanati-4k.jpg', './docs/images/og-image.jpg',
+  './docs/models/kotu-kral.js', './docs/images/karakter-portre.jpg', './docs/images/acilis-sanati-4k.jpg', './docs/images/og-image.jpg', './docs/images/arkaplan-web.jpg',
   ...[5, 10, 20, 50, 100, 200].flatMap(d => ['f', 'b'].map(f => './docs/images/tl/' + d + '-' + f + '.webp'))];
 const THREE_URLS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',

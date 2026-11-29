@@ -66,7 +66,7 @@ Oyun tek dosyalık bir web uygulaması (`index.html`) olarak çalışır ve **PW
 
 ## 🎨 Referans Görseller
 
-Oyundaki açılış ekranı ve Baş Muhafız karakteri bu referans çizimlere sadık kalınarak hazırlanmıştır.
+Oyundaki açılış ekranı, ana menü ve Baş Muhafız karakteri bu referans çizimlere sadık kalınarak hazırlanmıştır.
 
 <table>
 <tr>
@@ -77,6 +77,15 @@ Oyundaki açılış ekranı ve Baş Muhafız karakteri bu referans çizimlere sa
 <td align="center" width="40%">
 <img src="docs/images/referans-muhafiz.jpg" alt="Baş Muhafız karakter referansı" width="100%"/>
 <br/><sub><b>Baş Muhafız</b> — taç, kılıç, pelerin ve pençe</sub>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center">
+<img src="docs/images/referans-menu.jpg" alt="Ana menü tasarım referansı" width="260"/>
+<br/><sub><b>Ana menü referansı</b> — ahşap tabela, çelenkli araçlar, OYNA ve menü düğmeleri</sub>
 </td>
 </tr>
 </table>
