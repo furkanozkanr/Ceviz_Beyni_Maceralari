@@ -1,5 +1,15 @@
 # Sürüm Notları
 
+## 2.6.0
+
+### Yeni (ıslak zemin)
+- **Islak taş zemin**: koşu yolunun roughness değeri düşürüldü, taş yüzleri pürüzsüz / derzler pürüzlü olacak şekilde pürüzlülük haritası eklendi. Gökyüzü, güneş, altın parıltısı ve şato silüeti, **tema başına bir kez pişirilen küçük bir ortam haritasıyla** (envMap) zeminde yansır. Gerçek zamanlı ayna kamerası (Reflector) kullanılmadı, bu yüzden FPS maliyeti çok düşüktür.
+- **Su birikintileri**: yol şeritlerine rastgele serpilmiş, zemin üstünde 0.01 yükseklikte, çok parlak (roughness 0.05) ve hafif saydam yamalar. Tek çizim çağrısıyla (InstancedMesh) çizilir; oynanışı etkilemez (çarpışma/kayma yok).
+- **Su sıçrama efekti**: Ceviz Beyni'nin ayağı yere değdiği anda küçük beyaz/açık mavi damlacıklar; birikintinin içinde ve inişte daha güçlü. Araçlarda tekerlekten sıçrar.
+- **Tema uyumu**: ıslaklık temaya göre ayarlanır: Çayır (şato/ana tema) tam ıslak, Gün batımı yağmur sonrası, Kristal ve Kış hafif, Lav çok hafif, Çöl kuru (eski görünüm aynen korunur).
+- **Düşük donanım**: Düşük kalite seçilince veya otomatik kalite FPS düşüşü yakaladığında birikinti sayısı ve sıçrama parçacıkları azalır.
+- Servis çalışanı v19.
+
 ## 2.5.0
 
 ### Yeni (ana menü tasarımı)

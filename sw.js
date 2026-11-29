@@ -4,7 +4,7 @@
  * - Sayfa: önce ağ, olmazsa önbellek. Görsel/ikon: önbellekten hemen, arkada yenile.
  * Sürüm değişince eski önbellekler otomatik silinir.
  */
-const V = 'cbm-v18';   // v17: Kenney Nature Kit ada dekoru; instanceColor yerine renk başına mesh (siyah adalar düzeltmesi)
+const V = 'cbm-v19';   // v19: ıslak taş zemin (envMap yansıması), su birikintileri, su sıçrama parçacıkları; v17: Kenney Nature Kit ada dekoru
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './docs/icons/icon-192.png', './docs/icons/icon-512.png', './docs/icons/apple-touch-icon.png', './docs/icons/favicon-32.png',
   './docs/models/kotu-kral.js', './docs/models/nature-kit.js', './docs/models/castle-kit.js', './docs/images/karakter-portre.jpg', './docs/images/acilis-sanati-4k.jpg', './docs/images/og-image.jpg', './docs/images/arkaplan-web.jpg',

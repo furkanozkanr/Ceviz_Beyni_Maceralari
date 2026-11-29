@@ -643,7 +643,8 @@ function setPR(v){pr=v;renderer.setPixelRatio(v);resize()}
 let shRes=1024;
 /* gölge çözünürlüğü: değişince eski gölge haritasını bırak, sonraki karede yenisi oluşur */
 function setShadowRes(n){if(n===shRes)return;shRes=n;try{sun.shadow.mapSize.set(n,n);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}catch(e){}}
-function applyQuality(){const q=save.set.q,dpr=window.devicePixelRatio||1;
+let fxLow=false;   // ıslak zemin efektlerini hafifletir (düşük kalite veya FPS düşüşü)
+function applyQuality(){const q=save.set.q,dpr=window.devicePixelRatio||1;fxLow=q===2;
   setPR(q===2?1:Math.min(dpr,q===1?2.5:2));sun.castShadow=q!==2;
   setShadowRes(q===1||(q===0&&dpr>=2)?2048:1024);
   document.body.classList.toggle('lowq',q===2)}
@@ -659,6 +660,74 @@ try{
   [[10,18,8,10,5],[-14,10,6,7,4],[0,6,-16,12,4],[0,22,0,14,2]].forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(a[3],a[4],1),sb);m.position.set(a[0],a[1],a[2]);m.lookAt(0,0,0);es.add(m)});
   scene.environment=pm.fromScene(es,.02).texture;pm.dispose();
 }catch(e){goldMat.metalness=.55;goldMat.roughness=.3;goldMat.emissive.set(0x9a6c00)}
+
+/* ---------- ISLAK ZEMİN (performans dostu) ----------
+   Gerçek zamanlı Reflector/ayna kamerası YOK. Tema başına bir kez PMREM ile pişirilmiş küçük bir ortam haritası
+   (gökyüzü + güneş ışığı + altın parıltısı + şato silüeti) zemine envMap olarak verilir; düşük roughness + roughnessMap
+   ile ıslak taş hissi oluşur. Su birikintileri tek InstancedMesh (1 çizim çağrısı). */
+const WET=[1,0,.3,.72,.1,.45];   // tema başına ıslaklık: Çayır (şato/ana tema) tam ıslak, Gün batımı yağmur sonrası, Çöl kuru
+const wetOf=t=>WET[Math.max(0,THEMES.indexOf(t))]||0;
+const _wetEnv={};
+function wetEnvFor(t){
+  const k=Math.max(0,THEMES.indexOf(t));
+  if(k in _wetEnv)return _wetEnv[k];
+  let tex=null;
+  try{
+    const F=THFX[k],pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene(),ec=mkCan(4,256),eg=ec.getContext('2d'),gr=eg.createLinearGradient(0,0,0,256);
+    gr.addColorStop(0,t.sky[0]);gr.addColorStop(.3,t.sky[0]);gr.addColorStop(.44,t.sky[1]);gr.addColorStop(.5,t.sky[2]);gr.addColorStop(.54,t.ground);gr.addColorStop(1,t.g2);
+    eg.fillStyle=gr;eg.fillRect(0,0,4,256);
+    const ct=new THREE.CanvasTexture(ec),sph=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({map:ct,side:THREE.BackSide}));es.add(sph);
+    const box=(w,h,x,y,z,col,mul)=>{const m=new THREE.MeshBasicMaterial({color:0xffffff});m.color.set(col).multiplyScalar(mul);const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,1),m);o.position.set(x,y,z);o.lookAt(0,0,0);es.add(o)};
+    box(13,9,9,26,-30,F.sunL,6);                       // güneş ışığı (ileride, yüksekte)
+    box(4,8,-17,5,-12,0xffc928,3.2);box(4,8,17,5,-16,0xffc928,3.2);   // altın parıltıları (yol kenarı)
+    const wl=new THREE.Color(t.wall).multiplyScalar(.6);
+    box(28,10,0,5,-43,wl,1);box(5,19,-10,9,-42,wl,1);box(5,19,10,9,-42,wl,1);   // şato silüeti (ufukta)
+    tex=pm.fromScene(es,.03).texture;pm.dispose();
+    es.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});
+  }catch(e){tex=null}
+  return _wetEnv[k]=tex;
+}
+/* ıslak taş pürüzlülük haritası: taş yüzü pürüzsüz (parlak), derzler daha pürüzlü; yeşil kanal kullanılır */
+function wetRoughTex(tl){
+  const c=mkCan(256,512),g=c.getContext('2d');
+  g.fillStyle='#ffffff';g.fillRect(0,0,256,512);
+  for(let r=0;r<8;r++)for(let k=-1;k<5;k++){const x=k*64+(r%2?32:0)+2,y=r*64+2,v=100+Math.floor(rnd()*50);
+    g.fillStyle='rgb('+v+','+v+','+v+')';rrect(g,x,y,60,60,8);g.fill()}
+  g.fillStyle='#8c8c8c';g.fillRect(0,0,7,512);g.fillRect(249,0,7,512);
+  const x=new THREE.CanvasTexture(c);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=AN;x.repeat.set(1,tl/12.8);return x;
+}
+/* zemin malzemesini temanın ıslaklığına göre ayarlar (w=0 → eski kuru görünüm aynen kalır) */
+function applyWet(m,t,w,tl){
+  if(w<=.08)return;
+  m.roughness=.88-.58*w;                               // ıslak taş: düşük roughness
+  m.roughnessMap=wetRoughTex(tl);
+  m.envMapIntensity=.18+1.15*w;                        // gökyüzü/şato/altın yansıması belirgin
+  const e=wetEnvFor(t);if(e)m.envMap=e;
+  m.color.multiplyScalar(1-.2*w);                      // ıslak taş biraz koyulaşır
+  m.needsUpdate=true;
+}
+/* su birikintileri: yola rastgele serpilmiş, y+0.01, çok parlak (roughness .05), hafif saydam; çarpışması/kayganlığı yok */
+const puddleTex=(function(){const c=mkCan(128,128),g=c.getContext('2d');
+  [[64,64,56],[44,60,34],[84,66,32],[62,40,26]].forEach(a=>{const r=g.createRadialGradient(a[0],a[1],0,a[0],a[1],a[2]);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.6,'rgba(255,255,255,.95)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)});
+  return new THREE.CanvasTexture(c)})();
+const puddleMat=new THREE.MeshStandardMaterial({map:puddleTex,color:0xcfe6ff,roughness:.05,metalness:0,transparent:true,opacity:.62,depthWrite:false,envMapIntensity:2.2,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+const puddleGeo=new THREE.PlaneGeometry(1,1);puddleGeo.rotateX(-Math.PI/2);
+let puddles=[],puddleIM=null,curWet=0,stepK=0;
+function mkPuddles(t,w,Lr){
+  puddles=[];puddleIM=null;
+  if(w<=.08)return;
+  const n=Math.max(0,Math.round((Lr+80)/8*w*(fxLow?.6:1))),z0=-8,step=(Lr+90)/Math.max(1,n);
+  puddleMat.color.set(t.sky[2]).lerp(new THREE.Color(0xffffff),.55);
+  const e=wetEnvFor(t);puddleMat.envMap=e||null;puddleMat.needsUpdate=true;
+  const im=new THREE.InstancedMesh(puddleGeo,puddleMat,n),d=new THREE.Object3D();
+  for(let i=0;i<n;i++){
+    const x=(rnd()-.5)*5.4,z=z0-(i+rnd())*step,rx=.9+rnd()*1.3,rz=1.4+rnd()*2.4;
+    d.position.set(x,.01,z);d.rotation.set(0,(rnd()-.5)*.5,0);d.scale.set(rx,1,rz);d.updateMatrix();im.setMatrixAt(i,d.matrix);
+    puddles.push({x,z,rx,rz});
+  }
+  im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;im.renderOrder=1;puddleIM=im;
+}
+function inPuddle(x,z){for(let i=0;i<puddles.length;i++){const p=puddles[i],dx=(x-p.x)/(p.rx*.5),dz=(z-p.z)/(p.rz*.5);if(dx*dx+dz*dz<1)return true}return false}
 const hatMat=goldMat.clone();   // şapka rengi mağazadan değişebilsin diye ayrı malzeme
 function applySkin(){const s=SKINS[save.skin]||SKINS[0];hatMat.color.setHex(s.c);hatMat.emissive.setHex(s.e)}
 applySkin();
@@ -1012,6 +1081,25 @@ function stepP(dt){
   pg.attributes.position.needsUpdate=true;
 }
 
+
+/* ---------- Su sıçrama parçacıkları (ıslak zeminde; tek Points, havuzlu, ucuz) ---------- */
+const NSP=120,spg=new THREE.BufferGeometry(),spP=new Float32Array(NSP*3).fill(-999),spC=new Float32Array(NSP*3),spV=new Float32Array(NSP*3),spL=new Float32Array(NSP);let spi=0,spLive=0;
+spg.setAttribute('position',new THREE.BufferAttribute(spP,3));spg.setAttribute('color',new THREE.BufferAttribute(spC,3));
+const splashPts=new THREE.Points(spg,new THREE.PointsMaterial({size:.2,map:glowTex('255,255,255'),vertexColors:true,transparent:true,opacity:.9,depthWrite:false}));splashPts.frustumCulled=false;scene.add(splashPts);
+const SPCOL=[0xffffff,0xeaf7ff,0xbfe6ff,0x9fd6ff];
+function splash(x,y,z,n,sp,up){
+  for(let i=0;i<n;i++){const k=spi++%NSP;spP[k*3]=x+(rnd()-.5)*.25;spP[k*3+1]=y;spP[k*3+2]=z+(rnd()-.5)*.2;
+    spV[k*3]=(rnd()-.5)*sp;spV[k*3+1]=up*(.6+rnd()*.7);spV[k*3+2]=(rnd()-.2)*sp*.5;
+    _c.set(SPCOL[(rnd()*SPCOL.length)|0]);spC[k*3]=_c.r;spC[k*3+1]=_c.g;spC[k*3+2]=_c.b;spL[k]=.32+rnd()*.3}
+  spLive=NSP;spg.attributes.position.needsUpdate=true;spg.attributes.color.needsUpdate=true;
+}
+function stepSplash(dt){
+  if(!spLive)return;let live=0;
+  for(let k=0;k<NSP;k++)if(spL[k]>0){live++;spL[k]-=dt;spV[k*3+1]-=11*dt;spP[k*3]+=spV[k*3]*dt;spP[k*3+1]+=spV[k*3+1]*dt;spP[k*3+2]+=spV[k*3+2]*dt;if(spL[k]<=0||spP[k*3+1]<0){spL[k]=0;spP[k*3+1]=-999}}
+  spLive=live;spg.attributes.position.needsUpdate=true;
+}
+function resetSplash(){spL.fill(0);spP.fill(-999);spLive=0;spg.attributes.position.needsUpdate=true}
+
 /* ---------- Menü sahnesi ---------- */
 const menuProps=new THREE.Group();scene.add(menuProps);
 Cy(menuProps,1.9,2.1,.25,0x2f3d8f,0,-.13,0,0,0,40);Cy(menuProps,1.5,1.5,.05,goldMat,0,.0,0,0,0,40);
@@ -1108,14 +1196,14 @@ function crateTex(){const c=mkCan(128,128),g=c.getContext('2d');g.fillStyle='#c9
 function stripeTex(){const c=mkCan(256,64),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,64);g.fillStyle='#e0262c';for(let i=-2;i<10;i++){g.beginPath();g.moveTo(i*32,64);g.lineTo(i*32+16,64);g.lineTo(i*32+80,0);g.lineTo(i*32+64,0);g.closePath();g.fill()}const x=new THREE.CanvasTexture(c);x.anisotropy=AN;return x}
 const crateMat=new THREE.MeshStandardMaterial({map:crateTex(),roughness:.7,envMapIntensity:.15}),stripeMat=new THREE.MeshStandardMaterial({map:stripeTex(),roughness:.45,envMapIntensity:.3}),woodD=mat(0x5a3010,.8);
 /* Bölüm değişince eski dünyanın GPU kaynaklarını serbest bırak (ortak olanlar hariç) */
-const KEEP_MAT=new Set([goldMat,hatMat,crateMat,stripeMat,woodD,greyM,...NOTE_ALL]),KEEP_GEO=new Set([noteGeo,treeTrunk,treeTop,blobGeo,rockGeo,padGeo]);
+const KEEP_MAT=new Set([goldMat,hatMat,crateMat,stripeMat,woodD,greyM,puddleMat,...NOTE_ALL]),KEEP_GEO=new Set([noteGeo,treeTrunk,treeTop,blobGeo,rockGeo,padGeo,puddleGeo]);
 function disposeTree(root){
   root.traverse(n=>{
     if(n.geometry&&!KEEP_GEO.has(n.geometry)&&n.geometry.dispose)n.geometry.dispose();
     const ms=n.material?(Array.isArray(n.material)?n.material:[n.material]):[];
     ms.forEach(m=>{
       if(KEEP_MAT.has(m)||m===padM)return;
-      ['map','bumpMap','emissiveMap','alphaMap'].forEach(k=>{if(m[k]&&m[k].dispose)m[k].dispose()});
+      ['map','bumpMap','emissiveMap','alphaMap','roughnessMap'].forEach(k=>{if(m[k]&&m[k].dispose)m[k].dispose()});
       if(m.dispose)m.dispose();
     });
     if(n.isInstancedMesh&&typeof n.dispose==='function')n.dispose();
@@ -1223,6 +1311,7 @@ function buildRun(){
   const t=trackTex(TH);t.repeat.set(1,tl/12.8);
   const sideM=new THREE.MeshStandardMaterial({color:0x7d8cb5,roughness:.6,envMapIntensity:.4}),deckM=new THREE.MeshStandardMaterial({map:t,color:0xa4afcc,roughness:.88,metalness:0,envMapIntensity:.18});
   const deck=new THREE.Mesh(new THREE.BoxGeometry(6.4,1,tl),[sideM,sideM,deckM,sideM,sideM,sideM]);deck.position.set(0,-.5,cz);deck.receiveShadow=true;runWorld.add(deck);
+  const WT=wetOf(TH);curWet=WT;applyWet(deckM,TH,WT,tl);mkPuddles(TH,WT,L);if(puddleIM)runWorld.add(puddleIM);   // ıslak zemin + su birikintileri
   const und=new THREE.Mesh(new THREE.BoxGeometry(5.4,2.4,tl),mat(0x2b3566,.85));und.position.set(0,-2.2,cz);runWorld.add(und);
   const fin=im=>{if(im.fin)im.fin();else{im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}return im};
   const zA=25,zB=-(L+120),span=zA-zB;
@@ -1395,6 +1484,7 @@ function clearWorld(){
   if(runWorld){scene.remove(runWorld);disposeTree(runWorld);runWorld=null}
   obs=[];coins=[];pickups=[];pads=[];balloons=[];castle=null;maze=null;rings=[];
   if(guard)guard.visible=false;
+  puddles=[];puddleIM=null;curWet=0;resetSplash();
   shieldMesh.visible=false;$('spd').style.opacity=0;
 }
 
@@ -1555,6 +1645,7 @@ function smashObs(o,count){
 }
 function updateRun(dt){
   const fly=!!(veh&&veh.userData.fly);
+  if(puddleIM)puddleMat.opacity=.6+.05*Math.sin(time*2.2);   // su birikintisi hafif titreşim
   let tgt=levelSpeed(level);
   if(vehT>0)tgt*=1.3;if(boostT>0)tgt*=1.45;if(slowT>0)tgt*=.5;
   speed+=(tgt-speed)*Math.min(1,dt*3);
@@ -1574,13 +1665,16 @@ function updateRun(dt){
     veh.position.set(hx,y+(fly?0:0)+Math.sin(vehA*8)*.03,z);veh.rotation.z=(LANE[lane]-hx)*-.08;
     const u=veh.userData;hero.position.y=y+u.deck*.92+Math.sin(vehA*8)*.03;
     u.sp.forEach(s=>{s.m.rotation[s.ax]-=(s.k===1&&s.ax==='x'?speed*dt*2:s.k*dt*8)});
+    if(!fly&&curWet>.12){dustT-=dt;if(dustT<=0){dustT=.09;splash(hx+(rnd()<.5?-.5:.5),.05,z+1,fxLow?1:3,2.2,2)}}
     poseRun(hero,0,false,0);hero.scale.set(hs,hs,hs);
     if(vehT<=0)endVehicle();
   }else{
     const air=y>.15;
-    if(airPrev&&!air){squash=.16;burst(hx,.1,z,10,[0xffffff,0xd9c9a8],3,1.2)}
+    if(airPrev&&!air){squash=.16;burst(hx,.1,z,10,[0xffffff,0xd9c9a8],3,1.2);if(curWet>.12)splash(hx,.05,z,fxLow?8:16,3,2.4)}
     airPrev=air;if(squash>0)squash-=dt;
     dustT-=dt;if(!air&&dustT<=0){dustT=.11;burst(hx,.08,z+.4,1,[0xffffff,0xd9c9a8],1.6,.8)}
+    /* ayak temasında (vücut en alçakta: sin(ph)=0) su sıçraması; birikintinin içindeyse daha güçlü */
+    if(!air&&curWet>.12){const fk=Math.floor(ph/Math.PI);if(fk!==stepK){stepK=fk;const pd=inPuddle(hx,z);splash(hx+((fk&1)?.17:-.17)*hs,.05,z+.15,Math.round((fxLow?2:4)*(.5+curWet)*(pd?2:1)),pd?2.6:1.7,pd?2.6:1.5)}}
     const sq=squash>0?squash/.16:0,st=air&&vy>0?1.07:1;
     poseRun(hero,ph,air,1);hero.scale.set(hs*(1+.14*sq),hs*dk*st*(1-.16*sq),hs*(1+.14*sq));
   }
@@ -1866,10 +1960,10 @@ function loop(now){
   if(!paused){
     time+=dt;
     if(state==='run')updateRun(dt);else if(state==='maze')updateMaze(dt);else if(state==='win')updateWin(dt);else updateMenu(dt);
-    stepP(dt);ENV.step(dt);envFx();pbtn();hudStat();
+    stepP(dt);stepSplash(dt);ENV.step(dt);envFx();pbtn();hudStat();
     if(save.set.q===0&&state!=='menu'){
       fAcc+=raw;fN++;
-      if(fAcc>2.5){const fps=fN/fAcc;fAcc=0;fN=0;if(fps<38){if(pr>1)setPR(Math.max(1,pr-.5));else if(shRes>1024)setShadowRes(1024);else sun.castShadow=false}}
+      if(fAcc>2.5){const fps=fN/fAcc;fAcc=0;fN=0;if(fps<38){if(pr>1)setPR(Math.max(1,pr-.5));else if(shRes>1024)setShadowRes(1024);else{sun.castShadow=false;fxLow=true}}}
     }
     updateCam(dt,false);
   }
