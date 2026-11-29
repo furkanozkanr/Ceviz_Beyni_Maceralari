@@ -1,0 +1,61 @@
+# Sürüm Notları
+
+## 2.3.0
+
+### Yeni
+- **Kötü Kral kovalıyor**: referanstaki taçlı, kılıçlı, pelerinli Kötü Kral artık Ceviz Beyni'ni arkadan kovalar. Yeni 3B model (715 bin üçgenden ~25 bin üçgene küçültüldü, renkli) oyuna eklendi; koşarken zıplar, pelerini dalgalanır, yaklaşınca kılıç savurup pençesiyle yakalamaya çalışır.
+- **Kovalama kuralı**: engele çarpınca Kötü Kral yaklaşır. İki çarpma arka arkaya olursa seni yakalar: −150 ₺ ve yavaşlama; sonra geri savrulur. Kalkan seni yakalamadan da korur. Şapka aracı ve hız pedleri onu geride bırakır.
+- Kamera Kötü Kral göründüğünde biraz geri çekilir.
+
+### Teknik
+- Model `docs/models/kotu-kral.js` içinde (~390 KB, ayrı ve asenkron yüklenir); servis çalışanı v11 çevrimdışı önbelleğe alır.
+
+## 2.2.0
+
+### Yeni
+- **Türk Lirası banknotları**: altın paraların yerine 5, 10, 20, 50, 100 ve 200 ₺ banknotlar geldi (ön ve arka yüz). Tasarımlar oyuna özeldir; 8K vektör ana dosyalardan 1024×512 oyun dokularına küçültüldü.
+- **Ekonomi TL'ye çevrildi**: tüm fiyat ve ödüller 10 kat ölçeklendi, eski kayıtlar otomatik 10 ile çarpılır.
+- **Tam ekran 4K açılış**: bulanık arka plan kaldırıldı. OYNA'ya basınca motto kısa süre görünür, sonra oyun başlar; oyun hazır değilse "Oyun yükleniyor…" gösterilir.
+- **Yeni logo ve ikonlar**: ana ekran, sekme, iOS, link önizlemesi; ikon zemini buz mavisi.
+- **Grafik**: 2048 gölge haritası, daha yüksek anizotropik filtre, kenar ışığı, hız çizgileri ve vinyet.
+
+## 2.1.0
+
+### Yeni
+- **Yeni açılış ekranı**: referans görsel (Ceviz Beyni, kötü kral, şato) oyunun açılışına eklendi. Telefonda dikey ekranda çerçeveli kart, yatay ekran ve masaüstünde tam ekran gösterilir; çevresi görselin renklerinden oluşan bulanık bir arka planla dolar.
+- **Gerçek OYNA butonu**: görselin içindeki OYNA kaldırıldı; yerine görseldeki stile uygun, dokunmatik, kırmızı-altın, defne yapraklı ve parlama animasyonlu gerçek bir düğme eklendi.
+- **Özel duraklat düğmesi**: sade çubuk simgesi yerine altın çerçeveli, camsı lacivert kubbeli, şapka bantlı özel tasarım duraklat simgesi.
+- **Yeni ikon/logo**: ana ekran ikonu, tarayıcı sekmesi ikonu ve İNDİR çubuğu artık yeni görseldeki Ceviz Beyni karakterini gösterir (normal ve maskable).
+- **Başlık**: oyunun adı her yerde **Ceviz Beyni’nin Maceraları** olarak güncellendi (sekme başlığı, uygulama adı, üst çubuk logosu).
+
+### Teknik
+- Servis çalışanı v4: yeni açılış görselleri önbelleğe alınır, oyun çevrimdışı da aynı açılışla başlar.
+
+## 2.0.0
+
+### Yeni
+- **Yeni logo**: ana ekran/kısayol ikonu, tarayıcı sekmesi ikonu ve "İNDİR" çubuğu artık Ceviz Beyni logosunu gösterir (normal ve maskable ikonlar).
+- **Ses**: WebAudio ile canlı üretilen efektler (altın, zıplama, çarpma, kalkan, güç, zafer…) ve bölüme göre tonu/temposu değişen müzik. Ses dosyası yoktur.
+- **Duraklatma**: ⏸ düğmesi, `Esc`/`P`, uygulama arka plana atılınca otomatik duraklatma.
+- **Skor sistemi**: kombo çarpanı (en çok x5), bölüm sonu 1–3 yıldız, yerel en iyi 5 skor (Rekorlar). Sahte liderlik tablosu kaldırıldı.
+- **Bölüm seçimi**: tamamlanan bölümler ‹ › okları ile tekrar oynanabilir.
+- **Güçlendiriciler**: yolda kalkan (çarpma emer) ve mıknatıs (altın çeker).
+- **Mağaza**: Mıknatıs, Şapka Süresi, Başlangıç Kalkanı yükseltmeleri; Gümüş/Gül/Zümrüt şapka renkleri.
+- **Görevler**: gerçek ilerleme sayaçları ve tek seferlik altın ödülleri (9 görev).
+- **Ayarlar**: ses, müzik, titreşim, grafik kalitesi; iki dokunuşlu güvenli sıfırlama.
+- Çarpmada kırmızı ekran vuruşu ve titreşim; hızlanırken kamera görüş açısı genişler.
+
+### Denge
+- Bölüm hızı en çok 26'da sınırlanır; engel aralığı hıza göre ölçeklenir (yüksek bölümlerde ~0,8 sn tepki süresi).
+- Bölüm uzunluğu en çok 640 birim.
+
+### Teknik
+- Bölüm değişince GPU kaynakları (geometri/doku/malzeme) serbest bırakılır (bellek sızıntısı giderildi).
+- Otomatik kalite: FPS düşünce çözünürlük, sonra gölge kısılır.
+- Grafik bağlamı kaybolursa ilerleme kaydedilir ve yeniden yükleme önerilir.
+- Kayıt şeması sürümlendi; eski kayıtlar ve bozuk kayıtlar güvenle yeni biçime taşınır.
+- Bölüm ilerlemesi artık bitiş anında kaydedilir (kart açıkken uygulama kapansa da kaybolmaz).
+- Servis çalışanı v2: Three.js dahil önbelleğe alınır, oyun ilk açılıştan sonra internetsiz çalışır; yeni sürüm hazır olunca bildirim gösterilir.
+
+## 1.0.0
+- İlk web (PWA) sürümü: 3 şeritli koşu, şapka gücü, labirent, 6 tema, günlük ödül.
