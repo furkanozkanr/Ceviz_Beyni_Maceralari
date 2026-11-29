@@ -1,5 +1,11 @@
 # Sürüm Notları
 
+## 2.4.1
+
+### Düzeltme
+- **Oyun açılmıyordu**: `index.html` dosyası `buildRun` içinde yarım kalmıştı (kapanış etiketleri ve oyun mantığı yoktu), bu yüzden OYNA'dan sonra oyun hiç başlamıyordu. Dosyanın eksik kısmı tamamlandı: dünya kurulumu, koşu döngüsü, kontroller, çarpışma/banknot/güçlendirici, Şapka Gücü, Muhafız kovalaması, labirent, bölüm sonu, menü/mağaza/görev/ayar ekranları.
+- Servis çalışanı v13.
+
 ## 2.4.0
 
 ### Yeni (ortam grafikleri)
