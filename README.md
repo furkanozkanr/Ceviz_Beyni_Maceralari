@@ -42,7 +42,7 @@ Oyun tek dosyalık bir web uygulaması (`index.html`) olarak çalışır ve **PW
 ### ✨ Öne Çıkanlar
 
 - 📱 Telefon için tasarlanmış dokunmatik kontroller ve arayüz
-- 🎬 Tam ekran, **4K** özel çizim açılış görseli (Ceviz Beyni, kötü kral ve şato); **OYNA**'ya basınca motto kısa süre görünür ve oyun başlar
+- 🎬 Tam ekran, **4K** özel çizim açılış görseli (Ceviz Beyni, Baş Muhafız ve şato); **OYNA**'ya basınca motto kısa süre görünür ve oyun başlar
 - 🧠 3D karakter, kristal köprü yol, uçan adalar ve şatolu atmosfer
 - 🎩 **Şapka Gücü** ile araca dönüşüm
 - 💵 **Türk Lirası banknotları** (5, 10, 20, 50, 100, 200 ₺) toplama, **kombo çarpanı**, skor ve bölüm sonunda **3 yıldız** değerlendirmesi
@@ -66,17 +66,17 @@ Oyun tek dosyalık bir web uygulaması (`index.html`) olarak çalışır ve **PW
 
 ## 🎨 Referans Görseller
 
-Oyundaki açılış ekranı ve Muhafız karakteri bu referans çizimlere sadık kalınarak hazırlanmıştır.
+Oyundaki açılış ekranı ve Baş Muhafız karakteri bu referans çizimlere sadık kalınarak hazırlanmıştır.
 
 <table>
 <tr>
 <td align="center" width="60%">
-<img src="docs/images/referans-acilis.jpg" alt="Açılış ekranı referansı: Ceviz Beyni, Muhafız ve şato" width="100%"/>
-<br/><sub><b>Açılış ekranı referansı</b> — Ceviz Beyni, kötü kral ve şato</sub>
+<img src="docs/images/referans-acilis.jpg" alt="Açılış ekranı referansı: Ceviz Beyni, Baş Muhafız ve şato" width="100%"/>
+<br/><sub><b>Açılış ekranı referansı</b> — Ceviz Beyni, Baş Muhafız ve şato</sub>
 </td>
 <td align="center" width="40%">
-<img src="docs/images/referans-muhafiz.jpg" alt="Muhafız (kötü kral) karakter referansı" width="100%"/>
-<br/><sub><b>Muhafız (Kötü Kral)</b> — taç, kılıç, pelerin ve pençe</sub>
+<img src="docs/images/referans-muhafiz.jpg" alt="Baş Muhafız karakter referansı" width="100%"/>
+<br/><sub><b>Baş Muhafız</b> — taç, kılıç, pelerin ve pençe</sub>
 </td>
 </tr>
 </table>
@@ -179,9 +179,9 @@ Altın şapka, ulaşım araçlarına dönüşebilir. Hangi araca dönüşürse d
 - Yoldaki **🛡️ kalkan** bir çarpmayı emer (en fazla 3), **🧲 mıknatıs** 8 saniye banknotları kendine çeker.
 - Engel aralığı hıza göre ayarlanır; yüksek bölümlerde bile tepki süresi adildir.
 
-### 👑 Muhafız (Kötü Kral)
-- Taçlı, kılıçlı, pelerinli **Muhafız** koşu boyunca Ceviz Beyni'nin **hemen arkasında** görünür, onu kovalar ve kılıcını savurur.
-- Bir engele çarpınca Muhafız yaklaşır ve savurması hızlanır; **iki çarpma art arda** olursa seni yakalar (**−150 ₺**, yavaşlama) ve geri savrulur.
+### 👑 Baş Muhafız
+- Taçlı, kılıçlı, pelerinli **Baş Muhafız** koşu boyunca Ceviz Beyni'nin **hemen arkasında** görünür, onu kovalar ve kılıcını savurur.
+- Bir engele çarpınca Baş Muhafız yaklaşır ve savurması hızlanır; **iki çarpma art arda** olursa seni yakalar (**−150 ₺**, yavaşlama) ve geri savrulur.
 - 🛡️ Kalkan seni yakalamadan korur; 🎩 şapka aracı ve hız pedleri onu geride bırakır.
 
 ### 🎩 Şapka Gücü

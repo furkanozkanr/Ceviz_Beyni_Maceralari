@@ -3,17 +3,17 @@
 ## 2.4.2
 
 ### Düzeltme
-- **Muhafız ekranda görünmüyordu**: yalnızca engele çarpınca yaklaşıyordu ve o noktada kameranın gerisinde kalıp görünmez oluyordu. Artık koşu boyunca Ceviz Beyni'nin hemen arkasında, kadrajda görünür ve kovalar.
-- **Kılıç savurma**: model üzerinde kılıç kolu yumuşak ağırlıkla ayrıldı; Muhafız kılıcı kaldırıp aşağı vurur, vuruşta kıvılcım çıkar. Yaklaştıkça savurma sıklaşır.
+- **Baş Muhafız ekranda görünmüyordu**: yalnızca engele çarpınca yaklaşıyordu ve o noktada kameranın gerisinde kalıp görünmez oluyordu. Artık koşu boyunca Ceviz Beyni'nin hemen arkasında, kadrajda görünür ve kovalar.
+- **Kılıç savurma**: model üzerinde kılıç kolu yumuşak ağırlıkla ayrıldı; Baş Muhafız kılıcı kaldırıp aşağı vurur, vuruşta kıvılcım çıkar. Yaklaştıkça savurma sıklaşır.
 - Koşu duruşu (öne eğik, sekme ve sallanma); çarpmada yaklaşma, şapka aracı/hız padinde geride kalma.
-- Kamera biraz geri ve yukarı alındı (Muhafız her zaman görünür).
-- README'ye **Referans Görseller** bölümü ve Muhafız mekaniği eklendi.
+- Kamera biraz geri ve yukarı alındı (Baş Muhafız her zaman görünür).
+- README'ye **Referans Görseller** bölümü ve Baş Muhafız mekaniği eklendi.
 - Servis çalışanı v14.
 
 ## 2.4.1
 
 ### Düzeltme
-- **Oyun açılmıyordu**: `index.html` dosyası `buildRun` içinde yarım kalmıştı (kapanış etiketleri ve oyun mantığı yoktu), bu yüzden OYNA'dan sonra oyun hiç başlamıyordu. Dosyanın eksik kısmı tamamlandı: dünya kurulumu, koşu döngüsü, kontroller, çarpışma/banknot/güçlendirici, Şapka Gücü, Muhafız kovalaması, labirent, bölüm sonu, menü/mağaza/görev/ayar ekranları.
+- **Oyun açılmıyordu**: `index.html` dosyası `buildRun` içinde yarım kalmıştı (kapanış etiketleri ve oyun mantığı yoktu), bu yüzden OYNA'dan sonra oyun hiç başlamıyordu. Dosyanın eksik kısmı tamamlandı: dünya kurulumu, koşu döngüsü, kontroller, çarpışma/banknot/güçlendirici, Şapka Gücü, Baş Muhafız kovalaması, labirent, bölüm sonu, menü/mağaza/görev/ayar ekranları.
 - Servis çalışanı v13.
 
 ### Yeni (oyun hissi)
@@ -33,9 +33,9 @@
 ## 2.3.0
 
 ### Yeni
-- **Muhafız kovalıyor**: referanstaki taçlı, kılıçlı, pelerinli Muhafız artık Ceviz Beyni'ni arkadan kovalar. Yeni 3B model (715 bin üçgenden ~25 bin üçgene küçültüldü, renkli) oyuna eklendi; koşarken zıplar, pelerini dalgalanır, yaklaşınca kılıç savurup pençesiyle yakalamaya çalışır.
-- **Kovalama kuralı**: engele çarpınca Muhafız yaklaşır. İki çarpma arka arkaya olursa seni yakalar: −150 ₺ ve yavaşlama; sonra geri savrulur. Kalkan seni yakalamadan da korur. Şapka aracı ve hız pedleri onu geride bırakır.
-- Kamera Muhafız göründüğünde biraz geri çekilir.
+- **Baş Muhafız kovalıyor**: referanstaki taçlı, kılıçlı, pelerinli Baş Muhafız artık Ceviz Beyni'ni arkadan kovalar. Yeni 3B model (715 bin üçgenden ~25 bin üçgene küçültüldü, renkli) oyuna eklendi; koşarken zıplar, pelerini dalgalanır, yaklaşınca kılıç savurup pençesiyle yakalamaya çalışır.
+- **Kovalama kuralı**: engele çarpınca Baş Muhafız yaklaşır. İki çarpma arka arkaya olursa seni yakalar: −150 ₺ ve yavaşlama; sonra geri savrulur. Kalkan seni yakalamadan da korur. Şapka aracı ve hız pedleri onu geride bırakır.
+- Kamera Baş Muhafız göründüğünde biraz geri çekilir.
 
 ### Teknik
 - Model `docs/models/kotu-kral.js` içinde (~390 KB, ayrı ve asenkron yüklenir); servis çalışanı v11 çevrimdışı önbelleğe alır.
@@ -52,7 +52,7 @@
 ## 2.1.0
 
 ### Yeni
-- **Yeni açılış ekranı**: referans görsel (Ceviz Beyni, kötü kral, şato) oyunun açılışına eklendi. Telefonda dikey ekranda çerçeveli kart, yatay ekran ve masaüstünde tam ekran gösterilir; çevresi görselin renklerinden oluşan bulanık bir arka planla dolar.
+- **Yeni açılış ekranı**: referans görsel (Ceviz Beyni, Baş Muhafız, şato) oyunun açılışına eklendi. Telefonda dikey ekranda çerçeveli kart, yatay ekran ve masaüstünde tam ekran gösterilir; çevresi görselin renklerinden oluşan bulanık bir arka planla dolar.
 - **Gerçek OYNA butonu**: görselin içindeki OYNA kaldırıldı; yerine görseldeki stile uygun, dokunmatik, kırmızı-altın, defne yapraklı ve parlama animasyonlu gerçek bir düğme eklendi.
 - **Özel duraklat düğmesi**: sade çubuk simgesi yerine altın çerçeveli, camsı lacivert kubbeli, şapka bantlı özel tasarım duraklat simgesi.
 - **Yeni ikon/logo**: ana ekran ikonu, tarayıcı sekmesi ikonu ve İNDİR çubuğu artık yeni görseldeki Ceviz Beyni karakterini gösterir (normal ve maskable).
