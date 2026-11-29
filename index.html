@@ -1066,7 +1066,7 @@ function endPower(){
   hs=HS;hero.scale.setScalar(HS);
 }
 
-/* ---------- Kötü Kral: kahramanı arkadan kovalar ---------- */
+/* ---------- Muhafız: kahramanı arkadan kovalar ---------- */
 const KK={g:null,lean:null,glow:null,ready:false,tried:false,on:false,gap:16,x:0,catchCD:0,swing:0,amt:0,seen:false,uT:{value:0},st:0};
 function kkBuild(){
   if(KK.ready||KK.tried)return KK.ready;
@@ -1108,16 +1108,16 @@ function kkReset(){
   KK.gap=16;KK.x=0;KK.catchCD=2.2;KK.swing=0;KK.amt=0;KK.seen=false;KK.on=false;KK.st=0;
   kkBuild();if(KK.g)KK.g.visible=false;
 }
-function kkHit(){   // kahraman engele çarptı: Kötü Kral yaklaşır
+function kkHit(){   // kahraman engele çarptı: Muhafız yaklaşır
   if(!KK.on)return;KK.gap=Math.max(1,KK.gap-2.6);
 }
 function kkCaught(){
   KK.catchCD=3.5;KK.swing=0;
-  if(shield>0){shield--;burst(hero.position.x,1.4,hero.position.z,26,[0x5ac8ff,0xffffff],6,3);Snd.play('shield');vib(30);toast(IC.shield+'Kalkan Kötü Kral\'ı savurdu!',1100);hudStat()}
+  if(shield>0){shield--;burst(hero.position.x,1.4,hero.position.z,26,[0x5ac8ff,0xffffff],6,3);Snd.play('shield');vib(30);toast(IC.shield+'Kalkan Muhafız\'ı savurdu!',1100);hudStat()}
   else{
     save.gold=Math.max(0,save.gold-150);slowT=Math.max(slowT,1.4);shakeT=.6;streak=0;runHits++;save.st.hits++;
     burst(hero.position.x,1.4,hero.position.z,30,[0xff3b3b,0x9b3bff,0xffd84a],7,3);Snd.play('hit');vib([60,40,90]);flash();
-    toast(IC.hit+'Kötü Kral seni yakaladı! -150 ₺',1300);hudGold();hudStat();
+    toast(IC.hit+'Muhafız seni yakaladı! -150 ₺',1300);hudGold();hudStat();
   }
   KK.gap=7.5;   // vuruşla geri savrulur
 }
@@ -1147,7 +1147,7 @@ function updateKK(dt,lifting){
   KK.glow.material.opacity=.4+.2*Math.sin(time*6)+near*.25;
   // ilk görünüş: arkadan yetişir
   const vis=KK.gap<12.5;
-  if(vis&&!KK.on){KK.on=true;if(!KK.seen){KK.seen=true;toast('Kötü Kral peşinde! Koş!',1700);Snd.play('no')}}
+  if(vis&&!KK.on){KK.on=true;if(!KK.seen){KK.seen=true;toast('Muhafız peşinde! Koş!',1700);Snd.play('no')}}
   g.visible=vis;
   KK.amt+=((vis?1:0)-KK.amt)*Math.min(1,dt*2.5);
 }

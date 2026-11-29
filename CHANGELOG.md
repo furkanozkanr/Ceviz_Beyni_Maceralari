@@ -12,9 +12,9 @@
 ## 2.3.0
 
 ### Yeni
-- **Kötü Kral kovalıyor**: referanstaki taçlı, kılıçlı, pelerinli Kötü Kral artık Ceviz Beyni'ni arkadan kovalar. Yeni 3B model (715 bin üçgenden ~25 bin üçgene küçültüldü, renkli) oyuna eklendi; koşarken zıplar, pelerini dalgalanır, yaklaşınca kılıç savurup pençesiyle yakalamaya çalışır.
-- **Kovalama kuralı**: engele çarpınca Kötü Kral yaklaşır. İki çarpma arka arkaya olursa seni yakalar: −150 ₺ ve yavaşlama; sonra geri savrulur. Kalkan seni yakalamadan da korur. Şapka aracı ve hız pedleri onu geride bırakır.
-- Kamera Kötü Kral göründüğünde biraz geri çekilir.
+- **Muhafız kovalıyor**: referanstaki taçlı, kılıçlı, pelerinli Muhafız artık Ceviz Beyni'ni arkadan kovalar. Yeni 3B model (715 bin üçgenden ~25 bin üçgene küçültüldü, renkli) oyuna eklendi; koşarken zıplar, pelerini dalgalanır, yaklaşınca kılıç savurup pençesiyle yakalamaya çalışır.
+- **Kovalama kuralı**: engele çarpınca Muhafız yaklaşır. İki çarpma arka arkaya olursa seni yakalar: −150 ₺ ve yavaşlama; sonra geri savrulur. Kalkan seni yakalamadan da korur. Şapka aracı ve hız pedleri onu geride bırakır.
+- Kamera Muhafız göründüğünde biraz geri çekilir.
 
 ### Teknik
 - Model `docs/models/kotu-kral.js` içinde (~390 KB, ayrı ve asenkron yüklenir); servis çalışanı v11 çevrimdışı önbelleğe alır.
