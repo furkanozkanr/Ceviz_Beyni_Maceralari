@@ -24,6 +24,7 @@ Sihirli altın şapkalı, kaslı bir beyin kahramanıyla oynanan, **telefon içi
 [Oyun Hakkında](#-oyun-hakkında) •
 [Telefona Kurulum](#-telefona-kurulum) •
 [Karakter](#-karakter-ceviz-beyni) •
+[Referans Görseller](#-referans-görseller) •
 [Mekanikler](#-oyun-mekanikleri) •
 [Kontroller](#-kontroller) •
 [Yol Haritası](#-yol-haritası)
@@ -60,6 +61,25 @@ Oyun tek dosyalık bir web uygulaması (`index.html`) olarak çalışır ve **PW
 |:---:|:---:|:---:|
 | <img src="docs/images/screenshot-intro.png" width="220"/> | <img src="docs/images/screenshot-gameplay.png" width="220"/> | <img src="docs/images/screenshot-menu.png" width="220"/> |
 -->
+
+---
+
+## 🎨 Referans Görseller
+
+Oyundaki açılış ekranı ve Muhafız karakteri bu referans çizimlere sadık kalınarak hazırlanmıştır.
+
+<table>
+<tr>
+<td align="center" width="60%">
+<img src="docs/images/referans-acilis.jpg" alt="Açılış ekranı referansı: Ceviz Beyni, Muhafız ve şato" width="100%"/>
+<br/><sub><b>Açılış ekranı referansı</b> — Ceviz Beyni, kötü kral ve şato</sub>
+</td>
+<td align="center" width="40%">
+<img src="docs/images/referans-muhafiz.jpg" alt="Muhafız (kötü kral) karakter referansı" width="100%"/>
+<br/><sub><b>Muhafız (Kötü Kral)</b> — taç, kılıç, pelerin ve pençe</sub>
+</td>
+</tr>
+</table>
 
 ---
 
@@ -158,6 +178,11 @@ Altın şapka, ulaşım araçlarına dönüşebilir. Hangi araca dönüşürse d
 - Art arda toplanan banknotlar **kombo** yapar (10 notta bir çarpan artar, en çok **x5**).
 - Yoldaki **🛡️ kalkan** bir çarpmayı emer (en fazla 3), **🧲 mıknatıs** 8 saniye banknotları kendine çeker.
 - Engel aralığı hıza göre ayarlanır; yüksek bölümlerde bile tepki süresi adildir.
+
+### 👑 Muhafız (Kötü Kral)
+- Taçlı, kılıçlı, pelerinli **Muhafız** koşu boyunca Ceviz Beyni'nin **hemen arkasında** görünür, onu kovalar ve kılıcını savurur.
+- Bir engele çarpınca Muhafız yaklaşır ve savurması hızlanır; **iki çarpma art arda** olursa seni yakalar (**−150 ₺**, yavaşlama) ve geri savrulur.
+- 🛡️ Kalkan seni yakalamadan korur; 🎩 şapka aracı ve hız pedleri onu geride bırakır.
 
 ### 🎩 Şapka Gücü
 Sağ alttaki **ŞAPKA GÜCÜ** düğmesine dokununca altın şapka devreye girer ve Ceviz Beyni o bölümün aracına dönüşür. Araç formunda tehlikelerden korunur ve daha hızlı ilerlersin. Süre dolunca Ceviz Beyni'ne geri dönülür.

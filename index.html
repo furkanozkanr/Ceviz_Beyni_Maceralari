@@ -1190,6 +1190,29 @@ function buildRun(){
 
 /* ---------- Muhafız (kovalayan kötü kral): ikili model → Three.js geometrisi ---------- */
 let guard=null;
+const GUARD_SC=1.25,GUARD_NEAR=3.8,GUARD_FAR=6.2,GP=[-.35,.05,-.3],GAX=[.8,-.6];   // GAX: kılıç dönüş ekseni (x,z) — eksen (0.8,0,-0.6)
+function swingSword(a){
+  const u=guard.userData,pa=u.geo.attributes.position,na=u.geo.attributes.normal,P=pa.array,N=na.array,B=u.base,BN=u.bnor,wi=u.wi,ww=u.ww;
+  const c=Math.cos(a),s=Math.sin(a),k=1-c,ax=GAX[0],az=GAX[1];
+  for(let j=0;j<wi.length;j++){
+    const i=wi[j]*3,w=ww[j];
+    let px=B[i]-GP[0],py=B[i+1]-GP[1],pz=B[i+2]-GP[2],dt=(ax*px+az*pz)*k;
+    P[i]=B[i]+((px*c-az*py*s+ax*dt)+GP[0]-B[i])*w;
+    P[i+1]=B[i+1]+((py*c+(az*px-ax*pz)*s)+GP[1]-B[i+1])*w;
+    P[i+2]=B[i+2]+((pz*c+ax*py*s+az*dt)+GP[2]-B[i+2])*w;
+    px=BN[i];py=BN[i+1];pz=BN[i+2];dt=(ax*px+az*pz)*k;
+    N[i]=BN[i]+((px*c-az*py*s+ax*dt)-BN[i])*w;
+    N[i+1]=BN[i+1]+((py*c+(az*px-ax*pz)*s)-BN[i+1])*w;
+    N[i+2]=BN[i+2]+((pz*c+ax*py*s+az*dt)-BN[i+2])*w;
+  }
+  pa.needsUpdate=true;na.needsUpdate=true;
+}
+/* kılıç savurma döngüsü: kaldır (yavaş) → vur (hızlı) → toparlan; yaklaştıkça sıklaşır */
+function swordAngle(u01){
+  if(u01<.6){const t=u01/.6;return .1-.85*(t*t*(3-2*t))}            // yukarı kaldır
+  if(u01<.8){const t=(u01-.6)/.2;return -.75+1.4*(1-(1-t)*(1-t))}    // aşağı vur
+  const t=(u01-.8)/.2;return .65-.55*(t*t*(3-2*t))                   // toparlan
+}
 function ensureGuard(){
   if(guard||!window.KK_B64||!window.KK_META)return guard;
   try{
@@ -1206,8 +1229,16 @@ function ensureGuard(){
     geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
     geo.setIndex(new THREE.BufferAttribute(idx,1));
     const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75,metalness:.05,side:THREE.DoubleSide,envMapIntensity:.4}));
-    m.scale.setScalar(1.7);m.position.y=1.7;m.castShadow=true;m.frustumCulled=false;   // model +z'ye bakar, ayakları y=-1'de
+    m.scale.setScalar(GUARD_SC);m.position.y=GUARD_SC;m.castShadow=true;m.frustumCulled=false;   // model +z'ye bakar, ayakları y=-1'de
+    /* kılıç kolu: omuz/el eksenine (GP) göre yumuşak ağırlıklı köşeler — kılıç salınırken gövde yırtılmaz */
+    const ss=(a,b,x)=>{const q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q)},wi=[],ww=[];
+    for(let i=0;i<n;i++){
+      const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2],d=Math.hypot(x-GP[0],y-GP[1],z-GP[2]);
+      const w=ss(.2,.65,d)*ss(-.2,-.45,x)*ss(-.85,-.55,y);
+      if(w>.02){wi.push(i);ww.push(w)}
+    }
     guard=new THREE.Group();guard.add(m);guard.visible=false;scene.add(guard);
+    guard.userData={geo,base:pos.slice(),bnor:nor.slice(),wi,ww,vd:GUARD_FAR+1.2,sw:0,spark:0,lastA:0};
   }catch(e){guard=null;window.KK_B64=null}
   return guard;
 }
@@ -1456,12 +1487,20 @@ function updateRun(dt){
   gap=Math.min(GUARD_MAX,gap+dt*((boostT>0||vehT>0)?7:1.1));
   const g=ensureGuard();
   if(g){
-    g.visible=gap<GUARD_MAX-2;
-    if(g.visible){
-      const bob=Math.abs(Math.sin(time*7))*.35;
-      g.position.set(hx*.85,bob,z+gap);g.rotation.set(0,Math.PI,Math.sin(time*9)*.05);
-      g.children[0].rotation.x=gap<9?Math.sin(time*12)*.18:0;
-    }
+    const u=g.userData,close=clamp((GUARD_MAX-gap)/(GUARD_MAX-6),0,1);       // 0: uzak, 1: yakalamak üzere
+    const lagT=(boostT>0||vehT>0)?2.6:0;u.lag=(u.lag||0)+(lagT-(u.lag||0))*Math.min(1,dt*2.5);
+    const vdT=GUARD_FAR-(GUARD_FAR-GUARD_NEAR)*close+u.lag;
+    u.vd+=(vdT-u.vd)*Math.min(1,dt*(vdT<u.vd?7:3));                          // yaklaşırken çabuk, uzaklaşırken yavaş
+    g.visible=true;
+    const run=time*(8+speed*.12),bob=Math.abs(Math.sin(run))*.28;
+    g.position.set(hx*.85,bob,z+u.vd);
+    g.rotation.set(0,Math.PI,Math.sin(run*.5)*.06);
+    g.children[0].rotation.x=-.12-.1*close+Math.sin(run)*.03;                 // öne eğilmiş koşu duruşu
+    /* kılıç savurma */
+    const per=.95-.4*close;u.sw=(u.sw+dt/per)%1;
+    const a=swordAngle(u.sw);swingSword(a);
+    if(u.lastA<.2&&a>=.2&&a>u.lastA)burst(g.position.x+.8,1.1,g.position.z+.6,9,[0xff5a3c,0xffffff,0xffd84a],5,2);  // vuruş kıvılcımı
+    u.lastA=a;
   }
   /* skor, ilerleme, ekran efektleri */
   score+=speed*dt*.6;
@@ -1653,8 +1692,8 @@ function updateCam(dt,snap){
     camB.set(Math.sin(time*.25)*1.2,2.4,7.6);lookB.set(0,1.7,0);
   }else{
     const fly=!!(veh&&veh.userData.fly),zz=hero.position.z;
-    const back=8.4+(gap<26?(26-gap)/26*2.2:0)+(vehT>0?2.2:0);
-    camB.set(hx*.55,4.8+(vehT>0?1.3:0)+(fly?.9:0),zz+back);lookB.set(hx*.4,1.4,zz-9);
+    const back=10.8+(vehT>0?2.2:0);   // Muhafız her zaman kadrajda: kamera onun da gerisinde
+    camB.set(hx*.55,5.8+(vehT>0?1.3:0)+(fly?.9:0),zz+back);lookB.set(hx*.4,1.4,zz-9);
     fov+=clamp((speed-11)*.35,0,6)+(boostT>0?4:0);
   }
   const k=snap?1:Math.min(1,dt*(state==='maze'||state==='win'?3:7));

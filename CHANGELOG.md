@@ -1,5 +1,15 @@
 # Sürüm Notları
 
+## 2.4.2
+
+### Düzeltme
+- **Muhafız ekranda görünmüyordu**: yalnızca engele çarpınca yaklaşıyordu ve o noktada kameranın gerisinde kalıp görünmez oluyordu. Artık koşu boyunca Ceviz Beyni'nin hemen arkasında, kadrajda görünür ve kovalar.
+- **Kılıç savurma**: model üzerinde kılıç kolu yumuşak ağırlıkla ayrıldı; Muhafız kılıcı kaldırıp aşağı vurur, vuruşta kıvılcım çıkar. Yaklaştıkça savurma sıklaşır.
+- Koşu duruşu (öne eğik, sekme ve sallanma); çarpmada yaklaşma, şapka aracı/hız padinde geride kalma.
+- Kamera biraz geri ve yukarı alındı (Muhafız her zaman görünür).
+- README'ye **Referans Görseller** bölümü ve Muhafız mekaniği eklendi.
+- Servis çalışanı v14.
+
 ## 2.4.1
 
 ### Düzeltme
