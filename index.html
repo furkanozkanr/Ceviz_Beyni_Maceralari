@@ -608,9 +608,16 @@ const ENV=(function(){
 applySky(TH);
 const _o=new THREE.Object3D(),_tc=new THREE.Color();
 function IM(geo,m,max,cast){
-  const im=new THREE.InstancedMesh(geo,m,Math.max(1,max));im.count=0;im.castShadow=cast!==false;im.frustumCulled=false;runWorld.add(im);
-  im.put=(x,y,z,sx,sy,sz,col,ry)=>{if(im.count>=max)return;_o.position.set(x,y,z);_o.scale.set(sx,sy,sz);_o.rotation.set(0,ry||0,0);_o.updateMatrix();im.setMatrixAt(im.count,_o.matrix);im.setColorAt(im.count,_tc.set(col));im.count++};
-  return im;
+  /* Renk başına ayrı InstancedMesh: bazı telefonlarda instanceColor siyah çiziliyordu (adalar, direkler, bulutlar siyah görünüyordu).
+     Artık instanceColor hiç kullanılmıyor; her renk kendi malzemesiyle çiziliyor. */
+  const g=new THREE.Group(),subs={};runWorld.add(g);
+  g.put=(x,y,z,sx,sy,sz,col,ry)=>{
+    const key=String(col);let im=subs[key];
+    if(!im){const mm=m.clone();mm.color.set(col);im=subs[key]=new THREE.InstancedMesh(geo,mm,Math.max(1,max));im.count=0;im.castShadow=cast!==false;im.frustumCulled=false;g.add(im)}
+    if(im.count>=max)return;_o.position.set(x,y,z);_o.scale.set(sx,sy,sz);_o.rotation.set(0,ry||0,0);_o.updateMatrix();im.setMatrixAt(im.count,_o.matrix);im.count++;
+  };
+  g.fin=()=>{for(const k in subs)subs[k].instanceMatrix.needsUpdate=true};
+  return g;
 }
 function IMc(geo,m,max){const im=new THREE.InstancedMesh(geo,m,Math.max(1,max));im.count=0;im.frustumCulled=false;runWorld.add(im);
   im.put=(x,y,z,sx,sy,sz,ry)=>{if(im.count>=max)return;_o.position.set(x,y,z);_o.scale.set(sx,sy,sz);_o.rotation.set(0,ry||0,0);_o.updateMatrix();im.setMatrixAt(im.count,_o.matrix);im.count++};return im}
@@ -1202,7 +1209,7 @@ function buildRun(){
   const sideM=new THREE.MeshStandardMaterial({color:0x7d8cb5,roughness:.6,envMapIntensity:.4}),deckM=new THREE.MeshStandardMaterial({map:t,color:0xa4afcc,roughness:.88,metalness:0,envMapIntensity:.18});
   const deck=new THREE.Mesh(new THREE.BoxGeometry(6.4,1,tl),[sideM,sideM,deckM,sideM,sideM,sideM]);deck.position.set(0,-.5,cz);deck.receiveShadow=true;runWorld.add(deck);
   const und=new THREE.Mesh(new THREE.BoxGeometry(5.4,2.4,tl),mat(0x2b3566,.85));und.position.set(0,-2.2,cz);runWorld.add(und);
-  const fin=im=>{im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;return im};
+  const fin=im=>{if(im.fin)im.fin();else{im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}return im};
   const zA=25,zB=-(L+120),span=zA-zB;
   /* uçan adalar: zemin + kaya altlık + ağaç + kaya + çiçek */
   const nIsl=Math.ceil(span/20)*2,coneDown=new THREE.ConeGeometry(1,1,9);coneDown.rotateX(Math.PI);
@@ -1222,14 +1229,14 @@ function buildRun(){
       islU.put(ix,top-.8-r*.45,iz,r*.82,r*.9,r*.82,ROCKS[i%4],rnd()*6);
       const nt=1+Math.floor(rnd()*3);
       for(let k=0;k<nt;k++){
-        const a=rnd()*6.28,d=rnd()*r*.7,tx=ix+Math.cos(a)*d,tz=iz+Math.sin(a)*d,s=.8+rnd()*.9,col=TH.trees[(i+k)%3],nm=pick(NS.T),g=nkGeo(nm);
+        const a=rnd()*6.28,d=rnd()*r*.7,tx=ix+Math.cos(a)*d,tz=iz+Math.sin(a)*d,s=.8+rnd()*.9,nm=pick(NS.T),col=TH.trees[NS.T.indexOf(nm)%3],g=nkGeo(nm);
         if(g)put(nm,tx,top,tz,(/^cactus/.test(nm)?2.4:3.4)*s/g.h,/^tree_pineTall/.test(nm)?1.35:1,col,rnd()*6.28,true);
       }
       if(rnd()<.7){const a=rnd()*6.28,d=rnd()*r*.8,s=.4+rnd()*.7,nm=pick(NS.R),g=nkGeo(nm);
-        if(g)put(nm,ix+Math.cos(a)*d,top-.02,iz+Math.sin(a)*d,2.3*s/g.w,1,ROCKS[(i+1)%4],rnd()*6.28,true)}
+        if(g)put(nm,ix+Math.cos(a)*d,top-.02,iz+Math.sin(a)*d,2.3*s/g.w,1,ROCKS[NS.R.indexOf(nm)%4],rnd()*6.28,true)}
       for(let k=0;k<3;k++){
         const a=rnd()*6.28,d=rnd()*r*.85,nm=pick(NS.D),dk=(/^mushroom/.test(nm)?2.8:/^(plant|stump)/.test(nm)?2.6:2.4)*(.8+rnd()*.5);
-        put(nm,ix+Math.cos(a)*d,top,iz+Math.sin(a)*d,dk,1,TH.trees[(i+k)%3],rnd()*6.28,false);
+        put(nm,ix+Math.cos(a)*d,top,iz+Math.sin(a)*d,dk,1,TH.trees[NS.D.indexOf(nm)%3],rnd()*6.28,false);
       }
       if(NS.S.length&&rnd()<.4){const a=rnd()*6.28,d=rnd()*r*.5;put(pick(NS.S),ix+Math.cos(a)*d,top,iz+Math.sin(a)*d,3.2,1,'#ffffff',rnd()*6.28,true)}
     }
