@@ -326,6 +326,7 @@ if(typeof THREE==='undefined'){document.write('<script src="https://cdn.jsdelivr
 <script>
 if(typeof THREE==='undefined'){document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')}
 </script>
+<script src="docs/models/nature-kit.js"></script>
 <script async src="docs/models/kotu-kral.js"></script>
 <script>
 (function(){
@@ -1112,6 +1113,37 @@ function disposeTree(root){
     if(n.isInstancedMesh&&typeof n.dispose==='function')n.dispose();
   });
 }
+/* ---------- Kenney Nature Kit (CC0) modelleri: ada ağaçları, taşlar, çiçekler ---------- */
+const NKG={},nkMat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.85,envMapIntensity:.25});KEEP_MAT.add(nkMat);
+/* tema başına: T ağaç, R taş, D küçük süs (çiçek/mantar/çalı/kütük), S nadir özel yapı */
+const NK_SETS=[
+ /* Çayır      */{T:['tree_pineTallA','tree_pineTallC','tree_oak'],R:['stone_largeA','stone_tallA'],D:['flower_redA','flower_yellowA','flower_purpleA','plant_bush','mushroom_red','stump_round'],S:[]},
+ /* Çöl        */{T:['tree_palmTall','tree_palm','cactus_tall','cactus_short'],R:['stone_largeC','stone_tallA'],D:['plant_bush','stump_old'],S:['statue_columnDamaged']},
+ /* Kış        */{T:['tree_pineTallB','tree_pineTallD','tree_pineRoundA'],R:['stone_largeA','stone_tallA'],D:['plant_bush','stump_round','mushroom_tan'],S:[]},
+ /* Gün batımı */{T:['tree_oak','tree_fat','tree_default'],R:['stone_largeA'],D:['flower_redA','flower_purpleA','plant_bushLarge','mushroom_red'],S:[]},
+ /* Lav        */{T:['tree_pineDefaultA','tree_pineTallC'],R:['stone_largeC','stone_tallA'],D:['stump_old','mushroom_tan','plant_bush'],S:['log_large']},
+ /* Kristal    */{T:['tree_fat','tree_thin','tree_oak'],R:['stone_largeA','stone_tallA'],D:['mushroom_red','mushroom_tan','flower_purpleA','plant_bushLarge'],S:['statue_obelisk']}
+];
+/* Gömülü modeli (docs/models/nature-kit.js) bir kez çözüp önbelleğe alır; parçalar: 't' = tema rengiyle boyanır, 'f' = kendi renginde */
+function nkGeo(name){
+  if(NKG[name])return NKG[name];
+  const d=window.NK&&window.NK[name];if(!d)return null;
+  const r={h:d.h,w:d.w,parts:[]};
+  for(const p of d.p){
+    const bin=atob(p.b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const n=p.n,buf=u.buffer;let o=0;
+    const pq=new Int16Array(buf,o,n*3);o+=n*6;
+    const nq=new Int8Array(buf,o,n*3);o+=n*3;if(o&1)o++;
+    let cq=null;if(p.k==='f'){cq=new Uint8Array(buf,o,n*3);o+=n*3;if(o&1)o++}
+    const iq=new Uint16Array(buf,o,p.m),pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3),k=d.e/32767;
+    for(let i=0;i<n*3;i++){pos[i]=pq[i]*k;nor[i]=nq[i]/127;col[i]=cq?cq[i]/255:1}
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(iq),1));g.computeBoundingSphere();
+    KEEP_GEO.add(g);r.parts.push({g,tint:p.k==='t'});
+  }
+  return NKG[name]=r;
+}
 function trackTex(t){
   const c=mkCan(256,512),g=c.getContext('2d');
   g.fillStyle='#46547a';g.fillRect(0,0,256,512);
@@ -1176,6 +1208,33 @@ function buildRun(){
   const nIsl=Math.ceil(span/20)*2,coneDown=new THREE.ConeGeometry(1,1,9);coneDown.rotateX(Math.PI);
   const islM=new THREE.MeshStandardMaterial({map:groundTex(TH),roughness:1,color:0xffffff,envMapIntensity:.2});
   const isl=IM(new THREE.CylinderGeometry(1,.82,.8,16),islM,nIsl,false),islU=IM(coneDown,rockM,nIsl,false);
+  let nkAll=[];
+  if(window.NK){
+    /* Kenney Nature Kit: ağaç / taş / çiçek / mantar / çalı modelleri (tek geometri, instancing ile) */
+    const NS=NK_SETS[Math.max(0,THEMES.indexOf(TH))],ims={},mx=nIsl*3+4,pick=arr=>arr[(rnd()*arr.length)|0];
+    const put=(nm,x,y,z,k,kxz,col,ry,cast)=>{
+      const g=nkGeo(nm);if(!g)return;
+      g.parts.forEach((p,pi)=>{const key=nm+pi;let im=ims[key];if(!im){im=ims[key]=IM(p.g,nkMat,mx,cast);nkAll.push(im)}im.put(x,y,z,k*kxz,k,k*kxz,p.tint?col:'#ffffff',ry)});
+    };
+    for(let i=0;i<nIsl;i++){
+      const sd=i%2?1:-1,r=3+rnd()*5,ix=sd*(5+r+rnd()*20),iz=zA-(i>>1)*20-rnd()*14,top=-1.4+rnd()*1.2;
+      isl.put(ix,top-.4,iz,r,1,r,TH.ground,rnd()*6);
+      islU.put(ix,top-.8-r*.45,iz,r*.82,r*.9,r*.82,ROCKS[i%4],rnd()*6);
+      const nt=1+Math.floor(rnd()*3);
+      for(let k=0;k<nt;k++){
+        const a=rnd()*6.28,d=rnd()*r*.7,tx=ix+Math.cos(a)*d,tz=iz+Math.sin(a)*d,s=.8+rnd()*.9,col=TH.trees[(i+k)%3],nm=pick(NS.T),g=nkGeo(nm);
+        if(g)put(nm,tx,top,tz,(/^cactus/.test(nm)?2.4:3.4)*s/g.h,/^tree_pineTall/.test(nm)?1.35:1,col,rnd()*6.28,true);
+      }
+      if(rnd()<.7){const a=rnd()*6.28,d=rnd()*r*.8,s=.4+rnd()*.7,nm=pick(NS.R),g=nkGeo(nm);
+        if(g)put(nm,ix+Math.cos(a)*d,top-.02,iz+Math.sin(a)*d,2.3*s/g.w,1,ROCKS[(i+1)%4],rnd()*6.28,true)}
+      for(let k=0;k<3;k++){
+        const a=rnd()*6.28,d=rnd()*r*.85,nm=pick(NS.D),dk=(/^mushroom/.test(nm)?2.8:/^(plant|stump)/.test(nm)?2.6:2.4)*(.8+rnd()*.5);
+        put(nm,ix+Math.cos(a)*d,top,iz+Math.sin(a)*d,dk,1,TH.trees[(i+k)%3],rnd()*6.28,false);
+      }
+      if(NS.S.length&&rnd()<.4){const a=rnd()*6.28,d=rnd()*r*.5;put(pick(NS.S),ix+Math.cos(a)*d,top,iz+Math.sin(a)*d,3.2,1,'#ffffff',rnd()*6.28,true)}
+    }
+    [isl,islU,...nkAll].forEach(fin);
+  }else{
   const trT=IM(treeTrunk,mat(0xffffff,.9),nIsl*3,true),trC=IM(TH.tree==='pine'?treeTop:blobGeo,mat(0xffffff,.8),nIsl*3,true);
   const rk=IM(rockGeo,rockM,nIsl*2,true),fl=IM(blobGeo,mat(0xffffff,.6),nIsl*4,false);
   const FLC=['#ff6b8b','#ffd84a','#ffffff','#9b6bff'];
@@ -1193,6 +1252,7 @@ function buildRun(){
     for(let k=0;k<3;k++){const a=rnd()*6.28,d=rnd()*r*.85;fl.put(ix+Math.cos(a)*d,top+.12,iz+Math.sin(a)*d,.16,.16,.16,FLC[(i+k)%4],0)}
   }
   [isl,islU,trT,trC,rk,fl].forEach(fin);
+  }
   /* bulutlar */
   const nCl=Math.ceil(span/16),cm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.82,depthWrite:false}),cl=IM(blobGeo,cm,nCl*2,false);
   for(let i=0;i<nCl;i++){const sd=i%2?1:-1,cx=sd*(22+rnd()*50),cy=16+rnd()*22,czz=zA-i*16-rnd()*12,s=4+rnd()*6;cl.put(cx,cy,czz,s*1.7,s*.5,s,'#ffffff',rnd()*3);if(rnd()<.6)cl.put(cx+s,cy+.5,czz+2,s,s*.4,s*.7,'#ffffff',rnd()*3)}

@@ -317,3 +317,9 @@ Oyunu resmî bağlantıdan kişisel ve ticari olmayan amaçla oynayabilirsin. Ka
 <sub>© 2026 Furkan Özkan. Tüm hakları saklıdır.</sub>
 
 </div>
+
+---
+
+## 🌿 Kredi
+
+Uçan adalardaki ağaç, palmiye, kaktüs, taş, çiçek, mantar, kütük ve dikilitaş modelleri **[Kenney Nature Kit](https://kenney.nl/assets/nature-kit)** paketinden alınmıştır (CC0 — kamu malı). Oyunda kullanılan 29 model `docs/models/nature-kit.js` içinde sıkıştırılmış olarak durur.
