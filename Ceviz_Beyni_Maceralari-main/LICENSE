@@ -1,0 +1,103 @@
+Ceviz Beyni Maceraları - Özel Lisans (Proprietary License)
+
+Copyright © 2026 Furkan Özkan. Tüm hakları saklıdır.
+Copyright © 2026 Furkan Özkan. All Rights Reserved.
+
+------------------------------------------------------------------------
+TÜRKÇE
+------------------------------------------------------------------------
+
+1. MÜLKİYET
+   "Ceviz Beyni Maceraları" mobil oyununun kaynak kodu, "Ceviz Beyni"
+   karakteri (görünümü, adı, kişiliği, hikâyesi, mottosu ve sihirli şapka
+   mekaniği), logosu, uygulama ve kısayol ikonları, görselleri, modelleri,
+   animasyonları, sesleri, belgeleri ve bu depodaki tüm diğer içerik
+   ("Eser") Furkan Özkan'a aittir.
+
+2. OYNAMA İZNİ
+   Eser'in herkese açık yayın bağlantısı üzerinden sunulan oyun hâli,
+   herkes tarafından yalnızca kişisel ve ticari olmayan eğlence amacıyla
+   tarayıcıda oynanabilir ve telefona uygulama olarak (PWA) kurulabilir.
+   Depodaki dosyaların görüntülenebilir olması, bu madde dışında hiçbir
+   hak veya lisans devretmez.
+
+3. YASAKLAR
+   Furkan Özkan'ın önceden verdiği yazılı izin olmaksızın aşağıdakiler
+   yasaktır:
+   a) Eserin tamamını veya bir bölümünü kopyalamak, çoğaltmak, yeniden
+      yayınlamak, barındırmak veya dağıtmak (kaynak kodu, görselleri veya
+      oyunun kopyasını başka bir adreste yayınlamak dâhil),
+   b) Eseri değiştirmek, uyarlamak, tersine mühendislik uygulamak veya
+      türev eser oluşturmak,
+   c) Eseri satmak, kiralamak, alt lisanslamak veya ticari amaçla
+      kullanmak, reklam geliri elde etmek,
+   d) Eseri uygulama mağazalarında veya başka bir platformda kendi adına
+      veya başkası adına yayınlamak,
+   e) "Ceviz Beyni" karakterini, adını, mottosunu, logosunu veya ikonunu
+      herhangi bir ürün, proje veya içerikte kullanmak,
+   f) Eseri yapay zekâ modellerini eğitmek, ince ayar yapmak veya bu
+      amaçla veri kümesi oluşturmak için kullanmak (otomatik veri
+      toplama ve kazıma dâhil).
+
+4. GARANTİ REDDİ
+   Eser "OLDUĞU GİBİ" sunulur. Açık veya zımni hiçbir garanti verilmez.
+   Eserin kullanımından doğabilecek zararlardan Furkan Özkan sorumlu
+   tutulamaz.
+
+5. İHLAL
+   Bu lisansın ihlali halinde Oynama İzni (madde 2) derhal sona erer ve
+   Furkan Özkan'ın yasal haklarını kullanma hakkı saklıdır.
+
+6. İZİN TALEPLERİ
+   Lisans ve izin talepleri için depo sahibiyle GitHub profili üzerinden
+   iletişime geçin.
+
+------------------------------------------------------------------------
+ENGLISH
+------------------------------------------------------------------------
+
+1. OWNERSHIP
+   The source code of the mobile game "Ceviz Beyni Maceraları" (Walnut
+   Brain Adventures), the character "Ceviz Beyni" (including its
+   appearance, name, personality, story, motto and magic hat mechanic),
+   the logo, app and shortcut icons, images, models, animations, audio,
+   documentation and all other content in this repository (the "Work")
+   are owned by Furkan Özkan.
+
+2. PERMISSION TO PLAY
+   The playable version of the Work served at its official public link
+   may be played by anyone in a browser, and installed on a phone as an
+   app (PWA), solely for personal, non-commercial entertainment. The fact
+   that files in this repository are publicly viewable grants no rights
+   or license beyond this section.
+
+3. RESTRICTIONS
+   Without prior written permission from Furkan Özkan, you may NOT:
+   a) copy, reproduce, republish, host or distribute all or any part of
+      the Work (including publishing the source code, images or a copy
+      of the game at any other address),
+   b) modify, adapt, reverse engineer or create derivative works of the
+      Work,
+   c) sell, rent, sublicense or use the Work for any commercial purpose,
+      or earn advertising revenue from it,
+   d) publish the Work on any app store or other platform, in your own
+      name or on behalf of anyone else,
+   e) use the character "Ceviz Beyni", its name, motto, logo or icon in
+      any product, project or content,
+   f) use the Work to train or fine-tune artificial intelligence models,
+      or to build datasets for that purpose (including automated
+      scraping or collection).
+
+4. DISCLAIMER OF WARRANTY
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES
+   OR OTHER LIABILITY ARISING FROM THE USE OF THE WORK.
+
+5. BREACH
+   Any breach of this license immediately terminates the Permission to
+   Play (section 2), and the owner reserves the right to pursue all legal
+   remedies.
+
+6. PERMISSION REQUESTS
+   For licensing and permission requests, please contact the repository
+   owner through the GitHub profile.
