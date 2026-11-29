@@ -1,5 +1,14 @@
 # Sürüm Notları
 
+## 2.4.0
+
+### Yeni (ortam grafikleri)
+- **Temaya göre dünya**: adalar, çimen, kayalar, ağaçlar, çiçekler ve bulutlar artık her bölümün temasının renklerini kullanır (çöl, kış, lav, kristal… hepsi çayır gibi yeşil değildi). Çam temalarında yuvarlak yerine koni biçimli çamlar.
+- **Işık ve atmosfer**: her temada farklı güneş rengi/konumu/boyutu, gökyüzü ve zemin ışığı, ufuk parıltısı ve tema sisi (kışta ve lavda yakın, çölde sıcak).
+- **Uzak dağlar**: sisle kaybolan iki katmanlı dağ silüeti.
+- **Yıldızlar**: gün batımı ve kristal temalarında yanıp sönen yıldızlar.
+- **Süzülen parçacıklar**: çayırda polen, çölde toz, kışta kar, lavda kor, kristalde pırıltı.
+
 ## 2.3.0
 
 ### Yeni
