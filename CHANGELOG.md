@@ -1,5 +1,16 @@
 # Sürüm Notları
 
+## 2.8.0
+
+### Yeni (kenar çitleri)
+- **Yüksek metal kenar çitleri**: koşu yolunun sağ ve sol kenarında 1.45 birim yüksekliğinde korkuluk (karakterin yoldan düşmesini önler). Çit, şeritlerin dışında (x=±3.06) durur; kamera, karakter, engeller ve şeritler görünür kalır. Çit start çizgisinin gerisinden labirent girişine (−L) kadar uzanır.
+- **Poly Haven box_profile_metal_sheet dokusu** (CC0): Diffuse (map), Normal GL (normalMap), Rough (roughnessMap). Dosyalar `assets/textures/box_profile_metal/box_profile_metal_sheet_{diff,nor_gl,rough}_{1k,2k,4k}.jpg` (hepsi küçük harf; 4k = orijinaller). Displacement/.exr yok. Aynı boyut seçimi granit dokusuyla: düşük donanım 1k, otomatik 2k, Yüksek kalite 4k; yüklenemezse bir küçük boyut denenir, hiçbiri olmazsa düz bakır renkli metal.
+- **Orantılı doku**: 1 doku karosu 2.4×2.4 birim; kaburgalar dikey, perçin sırası çit yüksekliğinde görünür.
+- **Ton uyumu**: parlak kırmızı, `color` çarpanıyla toz bakır/bronz tona çekildi (açık mavi/beyaz köprü sahnesiyle uyumlu); ıslak zeminde ortam yansıması hafif artar.
+- **Hafif yapı**: 2 panel + 2 küpeşte + 1 InstancedMesh (direkler) = 5 çizim çağrısı, gölge yok. Yol kenarı ışık direkleri çitin üstünden görünsün diye uzatıldı.
+- Oynanış, şeritler, engeller, altınlar, ıslak zemin ve tema geçişleri değişmedi (çit yalnızca görsel).
+- Servis çalışanı v22.
+
 ## 2.7.0
 
 ### Yeni (granit koşu yolu)

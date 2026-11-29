@@ -4,10 +4,11 @@
  * - Sayfa: önce ağ, olmazsa önbellek. Görsel/ikon: önbellekten hemen, arkada yenile.
  * Sürüm değişince eski önbellekler otomatik silinir.
  */
-const V = 'cbm-v21';   // v21: granit karo dokuları (assets/textures/granite_tile/granite_tile_{diff,nor_gl,rough}_{1k,2k,4k}.jpg); v19: ıslak taş zemin (envMap yansıması), su birikintileri, su sıçrama parçacıkları; v17: Kenney Nature Kit ada dekoru
+const V = 'cbm-v22';   // v22: kenar çitleri (assets/textures/box_profile_metal/box_profile_metal_sheet_{diff,nor_gl,rough}_{1k,2k,4k}.jpg); v21: granit karo dokuları (assets/textures/granite_tile/granite_tile_{diff,nor_gl,rough}_{1k,2k,4k}.jpg); v19: ıslak taş zemin (envMap yansıması), su birikintileri, su sıçrama parçacıkları; v17: Kenney Nature Kit ada dekoru
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './docs/icons/icon-192.png', './docs/icons/icon-512.png', './docs/icons/apple-touch-icon.png', './docs/icons/favicon-32.png',
   ...['diff','nor_gl','rough'].flatMap(n => ['1k', '2k', '4k'].map(z => './assets/textures/granite_tile/granite_tile_' + n + '_' + z + '.jpg')),
+  ...['diff','nor_gl','rough'].flatMap(n => ['1k', '2k', '4k'].map(z => './assets/textures/box_profile_metal/box_profile_metal_sheet_' + n + '_' + z + '.jpg')),
   './docs/models/kotu-kral.js', './docs/models/nature-kit.js', './docs/models/castle-kit.js', './docs/images/karakter-portre.jpg', './docs/images/acilis-sanati-4k.jpg', './docs/images/og-image.jpg', './docs/images/arkaplan-web.jpg',
   ...[5, 10, 20, 50, 100, 200].flatMap(d => ['f', 'b'].map(f => './docs/images/tl/' + d + '-' + f + '.webp'))];
 const THREE_URLS = [

@@ -740,6 +740,46 @@ function applyWet(m,t,w,tl){
   if(w>.08){const e=wetEnvFor(t);if(e)m.envMap=e}          // gökyüzü/şato/altın yansıması
   m.needsUpdate=true;
 }
+/* ---------- Kenar çitleri / korkuluklar (Poly Haven "box_profile_metal_sheet", CC0): assets/textures/box_profile_metal/ ----------
+   Diffuse (map) + Normal GL (normalMap) + Rough (roughnessMap); displacement/.exr yok. Hafif yapı: yol başına 2 uzun panel + 2 üst küpeşte
+   + 1 InstancedMesh (direkler) = 5 çizim çağrısı, gölge yok. Doku yüklenemezse düz terracotta metal (yedek) kalır. */
+const BX_DIR='assets/textures/box_profile_metal/',BX_FILES={map:'box_profile_metal_sheet_diff_',nor:'box_profile_metal_sheet_nor_gl_',rough:'box_profile_metal_sheet_rough_'};
+const FENCE_H=1.45,FENCE_TILE=2.4,FENCE_TINT=[1.2,2.2,3.0];   // 1 doku karosu = 2.4×2.4 birim; tint: parlak kırmızıyı toz bakır/bronza çeker
+const BX={st:0,map:null,nor:null,rough:null};                   // st: 0 boşta, 1 yükleniyor, 2 hazır, -1 hata (yedek: düz renk)
+let curFenceM=null,curFenceLen=0;
+function boxPreload(ti){
+  ti=ti||0;if(ti===0&&BX.st!==0)return;
+  const sz=grTiers()[ti];if(!sz){BX.st=-1;return}
+  BX.st=1;let left=3,bad=false;const got={},ldr=new THREE.TextureLoader();
+  const ld=k=>ldr.load(BX_DIR+BX_FILES[k]+sz+'.jpg',tx=>{
+    tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=Math.min(AN,sz==='1k'?2:4);got[k]=tx;
+    if(--left===0&&!bad){Object.keys(got).forEach(q=>{KEEP_TEX.add(got[q]);BX[q]=got[q]});BX.st=2;if(curFenceM)applyFence(curFenceM,curFenceLen)}
+  },undefined,()=>{if(bad)return;bad=true;Object.keys(got).forEach(q=>got[q].dispose());boxPreload(ti+1)});
+  try{ld('map');ld('nor');ld('rough')}catch(e){BX.st=-1}
+}
+function applyFence(m,len){
+  if(BX.st===2){
+    m.map=BX.map;m.normalMap=BX.nor;m.roughnessMap=BX.rough;m.normalScale.set(.8,.8);
+    [BX.map,BX.nor,BX.rough].forEach(x=>{x.repeat.set(len/FENCE_TILE,FENCE_H/FENCE_TILE);x.offset.set(0,.08)});   // oran: karo kare kalır, kaburgalar dikey, perçin sırası çitte görünür
+    m.color.setRGB(FENCE_TINT[0],FENCE_TINT[1],FENCE_TINT[2]);m.roughness=.9;m.metalness=.3;
+  }
+  m.envMapIntensity=.5+.5*curWet;
+  if(curWet>.08){const e=wetEnvFor(TH);if(e)m.envMap=e}
+  m.needsUpdate=true;
+}
+function mkFences(){
+  const z0=28,z1=-(L+1),len=z0-z1,cz2=(z0+z1)/2,X=3.13;      // z1: labirent başlangıcına (−L) kadar
+  const m=new THREE.MeshStandardMaterial({color:0xb9715a,roughness:.6,metalness:.25,envMapIntensity:.5});
+  curFenceM=m;curFenceLen=len;applyFence(m,len);
+  const railM=mat(0x6a4a42,.5,.4);
+  const post=IM(new THREE.BoxGeometry(1,1,1),railM,Math.ceil(len/5)*2+4,false);
+  for(const sx of[-1,1]){
+    const pn=new THREE.Mesh(new THREE.BoxGeometry(.14,FENCE_H,len),m);pn.position.set(sx*X,FENCE_H/2,cz2);runWorld.add(pn);
+    const rl=new THREE.Mesh(new THREE.BoxGeometry(.28,.1,len),railM);rl.position.set(sx*X,FENCE_H+.05,cz2);runWorld.add(rl);
+    for(let z=z0;z>=z1;z-=5)post.put(sx*X,(FENCE_H+.1)/2,z,.26,FENCE_H+.1,.26,'#6a4a42',0);
+  }
+  post.fin();
+}
 /* su birikintileri: yola rastgele serpilmiş, y+0.01, çok parlak (roughness .05), hafif saydam; çarpışması/kayganlığı yok */
 const puddleTex=(function(){const c=mkCan(128,128),g=c.getContext('2d');
   [[64,64,56],[44,60,34],[84,66,32],[62,40,26]].forEach(a=>{const r=g.createRadialGradient(a[0],a[1],0,a[0],a[1],a[2]);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.6,'rgba(255,255,255,.95)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)});
@@ -1349,6 +1389,7 @@ function buildRun(){
   /* yol kenar şeritleri: tema rengi (eski dokudaki kenar çizgisinin yerine) */
   const edgeM=new THREE.MeshStandardMaterial({color:TH.edge,roughness:.4,metalness:.1,emissive:TH.edge,emissiveIntensity:.12,envMapIntensity:.6});
   for(const sx of[-1,1]){const eg=new THREE.Mesh(new THREE.BoxGeometry(.2,.02,tl),edgeM);eg.position.set(sx*3.1,.005,cz);eg.receiveShadow=true;runWorld.add(eg)}
+  mkFences();   // yüksek metal kenar çitleri (karakterin yoldan düşmesini önler)
   const und=new THREE.Mesh(new THREE.BoxGeometry(5.4,2.4,tl),mat(0x2b3566,.85));und.position.set(0,-2.2,cz);runWorld.add(und);
   const fin=im=>{if(im.fin)im.fin();else{im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}return im};
   const zA=25,zB=-(L+120),span=zA-zB;
@@ -1408,7 +1449,7 @@ function buildRun(){
   /* yol kenarı ışık direkleri */
   const nLp=Math.ceil(span/18)*2,lp=IM(new THREE.CylinderGeometry(.07,.09,1.4,6),mat(0xffffff,.5),nLp,false),lg=IM(blobGeo,new THREE.MeshBasicMaterial({color:0xffffff}),nLp,false);
   const ac='#'+('000000'+TH.accent.toString(16)).slice(-6);
-  for(let i=0;i<nLp;i++){const sd=i%2?1:-1,zz=zA-(i>>1)*18;lp.put(sd*3.45,.7,zz,1,1,1,'#aab4d8',0);lg.put(sd*3.45,1.5,zz,.16,.16,.16,ac,0)}
+  for(let i=0;i<nLp;i++){const sd=i%2?1:-1,zz=zA-(i>>1)*18;lp.put(sd*3.45,1.1,zz,1,1.57,1,'#aab4d8',0);lg.put(sd*3.45,2.3,zz,.16,.16,.16,ac,0)   /* çitten uzun direkler */}
   fin(lp);fin(lg);
   /* balonlar */
   const bc=['#ff4a5a','#ffd84a','#4ac8ff','#7dff9a','#ff6bd6'];
@@ -1521,7 +1562,7 @@ function clearWorld(){
   if(runWorld){scene.remove(runWorld);disposeTree(runWorld);runWorld=null}
   obs=[];coins=[];pickups=[];pads=[];balloons=[];castle=null;maze=null;rings=[];
   if(guard)guard.visible=false;
-  puddles=[];puddleIM=null;curWet=0;curDeckM=null;resetSplash();
+  puddles=[];puddleIM=null;curWet=0;curDeckM=null;curFenceM=null;resetSplash();
   shieldMesh.visible=false;$('spd').style.opacity=0;
 }
 
@@ -2009,7 +2050,7 @@ function loop(now){
 
 /* ---------- Başlatma ---------- */
 function init(){
-  granitePreload();
+  granitePreload();boxPreload();
   $('gear').innerHTML=GEAR;$('pauseBtn').innerHTML=IC.pause;
   playHTML();$('gold').onclick=e=>{if(state==='menu'&&e.target.closest&&e.target.closest('.plus'))openStore()};
   $('gear').onclick=openSettings;$('pauseBtn').onclick=()=>setPause(true);
