@@ -1,5 +1,9 @@
 # Sürüm Notları
 
+## 2.6.1
+
+- **Ayarlar imgesi yenilendi**: ince çizgili güneş yerine altın degradeli, 8 dişli, parlaklık vurgulu gerçek çark; düğme biraz büyüdü, altın kenar ve alt gölge eklendi. Servis çalışanı v20.
+
 ## 2.6.0
 
 ### Yeni (ıslak zemin)
