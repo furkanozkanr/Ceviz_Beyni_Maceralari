@@ -516,7 +516,7 @@ function glowTex(rgb){const c=mkCan(64,64),g=c.getContext('2d'),r=g.createRadial
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 const toonGrad=new THREE.DataTexture(new Uint8Array([110,180,235,255]),4,1,THREE.LuminanceFormat);toonGrad.minFilter=toonGrad.magFilter=THREE.NearestFilter;toonGrad.needsUpdate=true;
 /* atmosferik gökyüzü */
-const skyC=mkCan(8,256),skyT=new THREE.CanvasTexture(skyC);
+let skyC=mkCan(8,256),skyT=new THREE.CanvasTexture(skyC);   // HDRI gökyüzü yüklenince büyük canvas'a geçilir (hdSkyInit)
 const sky=new THREE.Mesh(new THREE.SphereGeometry(250,24,16),new THREE.MeshBasicMaterial({map:skyT,side:THREE.BackSide,fog:false,depthWrite:false}));sky.renderOrder=-10;scene.add(sky);
 const sunSpr=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('255,244,200'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));sunSpr.scale.set(80,80,1);scene.add(sunSpr);
 const THEMES=[
@@ -531,20 +531,123 @@ const ROCKS=['#8d8f98','#a3a6b0','#6f727c','#9a8f86'];
 let TH=THEMES[0];
 /* Tema ortam ayarları: güneş/ışık rengi, sis, yıldız, uzak dağlar, havada süzülen parçacıklar */
 const THFX=[
- {sunL:0xfff0d0,sunI:1.25,sunC:'255,244,200',sunY:75,sunS:80,hemi:[0xd6ebff,0x9db8e6],fog:[70,270],stars:0,mt:['#6fa6d6','#4f8fbf'],amb:'pollen',pc:0xfff6b0},
- {sunL:0xffd9a0,sunI:1.35,sunC:'255,226,150',sunY:70,sunS:95,hemi:[0xffeccc,0xe2b878],fog:[55,230],stars:0,mt:['#d8a05a','#b9803f'],amb:'dust',pc:0xffe2a8},
- {sunL:0xe6efff,sunI:1.1,sunC:'235,245,255',sunY:62,sunS:70,hemi:[0xe4efff,0xa9bfe0],fog:[45,210],stars:0,mt:['#9db8dc','#7b9ac6'],amb:'snow',pc:0xffffff},
- {sunL:0xffa878,sunI:1.15,sunC:'255,170,120',sunY:30,sunS:130,hemi:[0xffc0a8,0x7a4a8f],fog:[50,240],stars:.55,mt:['#7a3f8f','#5a2f7a'],amb:'pollen',pc:0xffb0d8},
- {sunL:0xff7a40,sunI:1.2,sunC:'255,110,50',sunY:45,sunS:110,hemi:[0xff9a6a,0x6a2a1e],fog:[40,200],stars:0,mt:['#5a1f14','#3f130c'],amb:'ember',pc:0xff7a2a},
- {sunL:0xcdbdff,sunI:1.2,sunC:'200,180,255',sunY:68,sunS:85,hemi:[0xc4d8ff,0x6a5be0],fog:[60,260],stars:.95,mt:['#5a7fe0','#3f5fc0'],amb:'sparkle',pc:0xd9b8ff}
+ {sunL:0xfff0d0,sunI:1.25,sunC:'255,244,200',sunY:75,sunS:80,hemi:[0xd6ebff,0x9db8e6],fog:[70,270],stars:0,mt:['#6fa6d6','#4f8fbf'],amb:'pollen',pc:0xfff6b0,sk:{c:0},env:[1,1,1,1]},
+ {sunL:0xffd9a0,sunI:1.35,sunC:'255,226,150',sunY:70,sunS:95,hemi:[0xffeccc,0xe2b878],fog:[55,230],stars:0,mt:['#d8a05a','#b9803f'],amb:'dust',pc:0xffe2a8,sk:{c:.85},env:[1.12,.98,.78,1]},
+ {sunL:0xe6efff,sunI:1.1,sunC:'235,245,255',sunY:62,sunS:70,hemi:[0xe4efff,0xa9bfe0],fog:[45,210],stars:0,mt:['#9db8dc','#7b9ac6'],amb:'snow',pc:0xffffff,sk:{c:.6},env:[.94,1,1.1,1.05]},
+ {sunL:0xffa878,sunI:1.15,sunC:'255,170,120',sunY:30,sunS:130,hemi:[0xffc0a8,0x7a4a8f],fog:[50,240],stars:.55,mt:['#7a3f8f','#5a2f7a'],amb:'pollen',pc:0xffb0d8,sk:{c:1,d:'#a08cc8'},env:[1.1,.74,.8,.85]},
+ {sunL:0xff7a40,sunI:1.2,sunC:'255,110,50',sunY:45,sunS:110,hemi:[0xff9a6a,0x6a2a1e],fog:[40,200],stars:0,mt:['#5a1f14','#3f130c'],amb:'ember',pc:0xff7a2a,sk:{c:1,d:'#6a2c22'},env:[1.2,.58,.34,.8]},
+ {sunL:0xcdbdff,sunI:1.2,sunC:'200,180,255',sunY:68,sunS:85,hemi:[0xc4d8ff,0x6a5be0],fog:[60,260],stars:.95,mt:['#5a7fe0','#3f5fc0'],amb:'sparkle',pc:0xd9b8ff,sk:{c:1},env:[.88,.82,1.2,.95]}
 ];
+/* ---------- HDRI gökyüzü + ortam ışığı (Poly Haven "sunflowers_puresky", CC0): assets/hdri/ ----------
+   • sunflowers_puresky_{1k,512}.hdr      → RGBE (Radiance) ortam haritası; oyunun gamma-uzayına pişirilmiş (güneş tepe değeri kısılmış, alt yarı koyu).
+                                           PMREM ile scene.environment olur (kahraman, engeller, altın, şato); tema başına ton/pozlama farklıdır
+                                           (CPU'da ~2 ms, 512x256'ya seyreltilir) ve temada bir kez pişirilip önbelleğe alınır.
+   • sunflowers_puresky_sky_{1k,512}.jpg → aynı gökyüzünün LDR hali (alt yarısı "bulut denizi"): gökyüzü küresine canvas ile tema renklerine boyanır.
+   İkisi de bağımsızdır; yüklenemezse eski prosedürel gökyüzü / ortam haritası (yedek) çalışmaya devam eder. */
+const HD_DIR='assets/hdri/',HD={sz:'',env:0,sky:0,w:0,h:0,rgbe:null,img:null,cv:null,envs:{},pm:null};   // env/sky: 0 boşta, 2 hazır, -1 hata
+/* RGBE (.hdr, RLE) okuyucu: satırlar alttan üste (GL sırası) dizilir; doku flipY gerektirmez */
+function parseRGBE(buf){
+  const u=new Uint8Array(buf);let p=0;
+  const line=()=>{let s='';while(p<u.length&&u[p]!==10)s+=String.fromCharCode(u[p++]);p++;return s};
+  if(line().slice(0,2)!=='#?')throw new Error('hdr');
+  while(p<u.length&&line()!==''){}
+  const m=/^-Y (\d+) \+X (\d+)/.exec(line());if(!m)throw new Error('hdr');
+  const h=+m[1],w=+m[2];if(w<8||w>32767||h<1)throw new Error('hdr');
+  const out=new Uint8Array(w*h*4),sl=new Uint8Array(w*4);
+  for(let y=0;y<h;y++){
+    if(u[p]!==2||u[p+1]!==2||((u[p+2]<<8)|u[p+3])!==w)throw new Error('hdr');
+    p+=4;
+    for(let c=0;c<4;c++){let x=0;while(x<w){let n=u[p++];
+      if(n>128){n-=128;const v=u[p++];while(n--&&x<w)sl[(x++)*4+c]=v}
+      else{while(n--&&x<w)sl[(x++)*4+c]=u[p++]}}}
+    out.set(sl,(h-1-y)*w*4);
+  }
+  return{w,h,data:out};
+}
+/* RGBE → RGBE: renk tonu (r,g,b) × pozlama. Mantis ortak bir 2^d ile ölçeklenir (log/pow yok → ~2 ms);
+   st kat seyrelterek (ortam haritası için 512x256 yeter, CPU maliyeti 4 kat düşer) */
+function rgbeScale(src,w,h,st,t){
+  const ow=(w/st)|0,oh=(h/st)|0,out=new Uint8Array(ow*oh*4),s0=t[0]*t[3],s1=t[1]*t[3],s2=t[2]*t[3];
+  const d=Math.ceil(Math.log2(Math.max(s0,s1,s2))),q=Math.pow(2,-d),a=s0*q,b=s1*q,c=s2*q;let o=0;
+  for(let y=0;y<oh;y++){let i=y*st*w*4;
+    for(let x=0;x<ow;x++,i+=st*4,o+=4){
+      const e=src[i+3];if(!e)continue;
+      out[o]=src[i]*a;out[o+1]=src[i+1]*b;out[o+2]=src[i+2]*c;out[o+3]=e+d<1?1:e+d>255?255:e+d;
+    }}
+  return out;
+}
+
+/* gökyüzü canvas'ını temaya göre boyar: HDRI + 'color' karışımı (ton/doygunluk temadan, parlaklık/bulutlar HDRI'dan) + zenitte koyulaştırma */
+function paintSky(cv,t,F){
+  const w=cv.width,h=cv.height,g=cv.getContext('2d'),S=F.sk;
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(HD.img,0,0,w,h);
+  if(S.c>0){
+    const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,t.sky[0]);gr.addColorStop(.3,t.sky[0]);gr.addColorStop(.44,t.sky[1]);gr.addColorStop(.5,t.sky[2]);gr.addColorStop(1,t.sky[2]);
+    g.globalCompositeOperation='color';g.globalAlpha=S.c;g.fillStyle=gr;g.fillRect(0,0,w,h);
+  }
+  if(S.d){
+    const d=new THREE.Color(S.d),m=d.clone().lerp(new THREE.Color(0xffffff),.55),gr=g.createLinearGradient(0,0,0,h);
+    gr.addColorStop(0,'#'+d.getHexString());gr.addColorStop(.38,'#'+m.getHexString());gr.addColorStop(.5,'#ffffff');gr.addColorStop(1,'#ffffff');
+    g.globalCompositeOperation='multiply';g.globalAlpha=1;g.fillStyle=gr;g.fillRect(0,0,w,h);
+  }
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;
+}
+/* ufuk sisi rengi: boyanmış gökyüzünün ufuk bandı (sis rengi buna eşitlenir → dünya ufukta gökyüzüne yumuşakça erir) */
+function skyHaze(cv,t){
+  try{const w=cv.width,y=Math.round(cv.height*.47),d=cv.getContext('2d').getImageData(0,y,w,3).data;let r=0,g=0,b=0,n=0;
+    for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}
+    return new THREE.Color(r/n/255,g/n/255,b/n/255).lerp(new THREE.Color(t.sky[2]),.3);
+  }catch(e){return new THREE.Color(t.sky[2])}
+}
+function hdSkyInit(){
+  const w=HD.img.naturalWidth||1024,h=HD.img.naturalHeight||512,old=skyT;
+  HD.cv=mkCan(w,h);skyC=HD.cv;skyT=new THREE.CanvasTexture(skyC);skyT.wrapS=THREE.RepeatWrapping;   // panorama dikişi
+  sky.material.map=skyT;sky.material.needsUpdate=true;old.dispose();
+  sky.geometry.dispose();sky.geometry=new THREE.SphereGeometry(250,40,24);
+}
+/* tema başına PMREM ortam haritası (RGBE → CPU tonu → PMREM); hata olursa null: eski ortam haritası kalır */
+function hdEnvFor(k){
+  if(HD.env!==2)return null;
+  if(k in HD.envs)return HD.envs[k];
+  let e=null;
+  try{
+    const T=THFX[k].env;let d=HD.rgbe,w=HD.w,h=HD.h;
+    if(T[0]!==1||T[1]!==1||T[2]!==1||T[3]!==1){const st=w>512?2:1;d=rgbeScale(d,w,h,st,T);w=(w/st)|0;h=(h/st)|0}
+    const tx=new THREE.DataTexture(d,w,h,THREE.RGBAFormat,THREE.UnsignedByteType);
+    tx.encoding=THREE.RGBEEncoding;tx.minFilter=tx.magFilter=THREE.NearestFilter;tx.generateMipmaps=false;tx.flipY=false;tx.needsUpdate=true;
+    const pm=HD.pm||(HD.pm=new THREE.PMREMGenerator(renderer));
+    e=pm.fromEquirectangular(tx).texture;tx.dispose();
+  }catch(err){e=null}
+  return HD.envs[k]=e;
+}
+function hdriPreload(){
+  if(HD.sz)return;
+  HD.sz=texTiers()[0]==='1k'?'512':'1k';   // düşük donanım: yarı çözünürlük (ortam ışığı için fazlasıyla yeterli)
+  const base=HD_DIR+'sunflowers_puresky_';
+  try{fetch(base+HD.sz+'.hdr').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{
+    const o=parseRGBE(b);HD.w=o.w;HD.h=o.h;HD.rgbe=o.data;HD.env=2;
+    const e=hdEnvFor(Math.max(0,THEMES.indexOf(TH)));if(e)scene.environment=e;
+    wetEnvReset();
+  }).catch(()=>{HD.env=-1})}catch(e){HD.env=-1}
+  try{const im=new Image();
+    im.onload=()=>{try{HD.img=im;hdSkyInit();HD.sky=2;applySky(TH);wetEnvReset()}catch(e){HD.sky=-1}};
+    im.onerror=()=>{HD.sky=-1};im.src=base+'sky_'+HD.sz+'.jpg';
+  }catch(e){HD.sky=-1}
+}
 function applySky(t){
-  const g=skyC.getContext('2d'),gr=g.createLinearGradient(0,0,0,256),F=THFX[Math.max(0,THEMES.indexOf(t))];
-  gr.addColorStop(0,t.sky[0]);gr.addColorStop(.3,t.sky[0]);gr.addColorStop(.44,t.sky[1]);gr.addColorStop(.5,t.sky[2]);gr.addColorStop(1,t.sky[2]);g.fillStyle=gr;g.fillRect(0,0,8,256);
-  const hz=g.createLinearGradient(0,96,0,136);hz.addColorStop(0,'rgba(255,255,255,0)');hz.addColorStop(.55,'rgba(255,235,200,.38)');hz.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=hz;g.fillRect(0,96,8,40);   // ufuk parıltısı
-  skyT.needsUpdate=true;scene.background=document.body.classList.contains('menuOn')?null:new THREE.Color(t.sky[2]);scene.fog.color.set(t.sky[2]);scene.fog.near=F.fog[0];scene.fog.far=F.fog[1];
+  const k=Math.max(0,THEMES.indexOf(t)),F=THFX[k];let fc=null;
+  if(HD.sky===2){paintSky(HD.cv,t,F);skyT.needsUpdate=true;fc=skyHaze(HD.cv,t)}
+  else{
+    const g=skyC.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
+    gr.addColorStop(0,t.sky[0]);gr.addColorStop(.3,t.sky[0]);gr.addColorStop(.44,t.sky[1]);gr.addColorStop(.5,t.sky[2]);gr.addColorStop(1,t.sky[2]);g.fillStyle=gr;g.fillRect(0,0,8,256);
+    const hz=g.createLinearGradient(0,96,0,136);hz.addColorStop(0,'rgba(255,255,255,0)');hz.addColorStop(.55,'rgba(255,235,200,.38)');hz.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=hz;g.fillRect(0,96,8,40);   // ufuk parıltısı
+    skyT.needsUpdate=true;
+  }
+  if(!fc)fc=new THREE.Color(t.sky[2]);
+  scene.background=document.body.classList.contains('menuOn')?null:fc.clone();scene.fog.color.copy(fc);scene.fog.near=F.fog[0];scene.fog.far=F.fog[1];
   sun.color.setHex(F.sunL);sun.intensity=F.sunI;hemi.color.setHex(F.hemi[0]);hemi.groundColor.setHex(F.hemi[1]);rim.color.set(t.accent);
   sunSpr.material.map=sunTex(F.sunC);sunSpr.material.needsUpdate=true;sunSpr.scale.set(F.sunS,F.sunS,1);
+  const he=hdEnvFor(k);if(he&&scene.environment!==he)scene.environment=he;   // HDRI ortam ışığı (temaya göre tonlu)
   if(window.__envApply)window.__envApply(t,F);
 }
 const _sunTx={};function sunTex(c){return _sunTx[c]||(_sunTx[c]=glowTex(c))}
@@ -674,10 +777,12 @@ function wetEnvFor(t){
   if(k in _wetEnv)return _wetEnv[k];
   let tex=null;
   try{
-    const F=THFX[k],pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene(),ec=mkCan(4,256),eg=ec.getContext('2d'),gr=eg.createLinearGradient(0,0,0,256);
-    gr.addColorStop(0,t.sky[0]);gr.addColorStop(.3,t.sky[0]);gr.addColorStop(.44,t.sky[1]);gr.addColorStop(.5,t.sky[2]);gr.addColorStop(.54,t.ground);gr.addColorStop(1,t.g2);
-    eg.fillStyle=gr;eg.fillRect(0,0,4,256);
-    const ct=new THREE.CanvasTexture(ec),sph=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({map:ct,side:THREE.BackSide}));es.add(sph);
+    const F=THFX[k],pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene();let ct;
+    if(HD.sky===2){const cv=mkCan(512,256);paintSky(cv,t,F);ct=new THREE.CanvasTexture(cv)}   // görünen HDRI gökyüzünün (tema renkli) küçük kopyası: yansıma gökyüzüyle birebir uyumlu
+    else{const ec=mkCan(4,256),eg=ec.getContext('2d'),gr=eg.createLinearGradient(0,0,0,256);
+      gr.addColorStop(0,t.sky[0]);gr.addColorStop(.3,t.sky[0]);gr.addColorStop(.44,t.sky[1]);gr.addColorStop(.5,t.sky[2]);gr.addColorStop(.54,t.ground);gr.addColorStop(1,t.g2);
+      eg.fillStyle=gr;eg.fillRect(0,0,4,256);ct=new THREE.CanvasTexture(ec)}
+    const sph=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({map:ct,side:THREE.BackSide}));es.add(sph);
     const box=(w,h,x,y,z,col,mul)=>{const m=new THREE.MeshBasicMaterial({color:0xffffff});m.color.set(col).multiplyScalar(mul);const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,1),m);o.position.set(x,y,z);o.lookAt(0,0,0);es.add(o)};
     box(13,9,9,26,-30,F.sunL,6);                       // güneş ışığı (ileride, yüksekte)
     box(4,8,-17,5,-12,0xffc928,3.2);box(4,8,17,5,-16,0xffc928,3.2);   // altın parıltıları (yol kenarı)
@@ -689,6 +794,15 @@ function wetEnvFor(t){
   return _wetEnv[k]=tex;
 }
 /* ıslak taş pürüzlülük haritası: taş yüzü pürüzsüz (parlak), derzler daha pürüzlü; yeşil kanal kullanılır */
+/* HDRI gökyüzü/ortam hazır olunca: eski (gradyanlı) ıslak ortam haritalarını bırak, mevcut malzemelere yenisini uygula */
+function wetEnvReset(){
+  for(const k in _wetEnv){try{if(_wetEnv[k])_wetEnv[k].dispose()}catch(e){}delete _wetEnv[k]}
+  try{
+    if(curDeckM)applyWet(curDeckM,TH,wetOf(TH),curTL);
+    if(curFenceM)applyFence(curFenceM,curFenceLen);
+    if(puddleIM){const e=wetEnvFor(TH);puddleMat.envMap=e||null;puddleMat.needsUpdate=true}
+  }catch(e){}
+}
 function wetRoughTex(tl){
   const c=mkCan(256,512),g=c.getContext('2d');
   g.fillStyle='#ffffff';g.fillRect(0,0,256,512);
@@ -697,40 +811,42 @@ function wetRoughTex(tl){
   g.fillStyle='#8c8c8c';g.fillRect(0,0,7,512);g.fillRect(249,0,7,512);
   const x=new THREE.CanvasTexture(c);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=AN;x.repeat.set(1,tl/12.8);return x;
 }
-/* ---------- Granit karo dokuları (Poly Haven "granite_tile", CC0): assets/textures/granite_tile/ ----------
+/* ---------- Kaldırım taşı zemin (Poly Haven "cobblestone_floor_03", CC0): assets/textures/cobblestone_floor_03/ ----------
    Diffuse (map) + Normal GL (normalMap) + Rough (roughnessMap). Displacement ve .exr kullanılmaz.
-   Cihaza göre 1k (düşük RAM/CPU, düşük kalite) veya 2k seçilir. Yüklenemezse prosedürel zemine (yedek) dönülür. */
-const GR_DIR='assets/textures/granite_tile/',GR_BRIGHT=2.0,GR_TILE=2.0;   // karo kenarı = 2 dünya birimi (şerit aralığıyla aynı)
+   Cihaza göre 1k (düşük RAM/CPU, düşük kalite) veya 2k seçilir. Yüklenemezse prosedürel zemine (yedek) dönülür.
+   Rough haritası kuruda neredeyse tek tonlu (~0.99) olduğundan taş yüzü/derz farkı açılacak şekilde yeniden aralıklandı (0.38–1.0):
+   ıslak temada taş yüzleri parlar, derzler mat kalır. */
+const CB_DIR='assets/textures/cobblestone_floor_03/',CB_BRIGHT=1.25,CB_TILE=4.0;   // 1 doku karosu = 4×4 dünya birimi: taş ≈0.5 birim, 6.4'lük yolda ~13 taş yan yana (karakter/engel/şerit okunur kalır)
 const KEEP_TEX=new Set();                                   // paylaşılan dokular seviye geçişinde silinmez (yeniden yükleme/kasma olmaz)
-const GR={st:0,map:null,nor:null,rough:null};               // st: 0 boşta, 1 yükleniyor, 2 hazır, -1 hata (yedek zemin)
+const COB={st:0,map:null,nor:null,rough:null};               // st: 0 boşta, 1 yükleniyor, 2 hazır, -1 hata (yedek zemin)
 let curDeckM=null,curTL=0;
-const GR_FILES={map:'granite_tile_diff_',nor:'granite_tile_nor_gl_',rough:'granite_tile_rough_'};   // örn. assets/textures/granite_tile/granite_tile_diff_4k.jpg (hepsi küçük harf)
-/* boyut sırası: düşük RAM/CPU/kalite → 1k; otomatik → 2k; yüksek kalite → 4k. Yüklenemeyen boyut için bir küçüğü denenir. */
-function grTiers(){try{
+const CB_FILES={map:'cobblestone_floor_03_diff_',nor:'cobblestone_floor_03_nor_gl_',rough:'cobblestone_floor_03_rough_'};   // örn. assets/textures/cobblestone_floor_03/cobblestone_floor_03_diff_2k.jpg (hepsi küçük harf)
+/* boyut sırası: düşük RAM/CPU/kalite → yalnız 1k; diğerleri → 2k. Yüklenemeyen boyut için bir küçüğü denenir. */
+function texTiers(){try{
   const low=fxLow||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
-  return low?['1k']:save.set.q===1?['4k','2k','1k']:['2k','1k'];
+  return low?['1k']:['2k','1k'];
 }catch(e){return['1k']}}
-function granitePreload(ti){
-  ti=ti||0;if(ti===0&&GR.st!==0)return;
-  const sz=grTiers()[ti];if(!sz){GR.st=-1;return}
-  GR.st=1;let left=3,bad=false;const got={},ldr=new THREE.TextureLoader();
-  const ld=k=>ldr.load(GR_DIR+GR_FILES[k]+sz+'.jpg',tx=>{
+function cobblePreload(ti){
+  ti=ti||0;if(ti===0&&COB.st!==0)return;
+  const sz=texTiers()[ti];if(!sz){COB.st=-1;return}
+  COB.st=1;let left=3,bad=false;const got={},ldr=new THREE.TextureLoader();
+  const ld=k=>ldr.load(CB_DIR+CB_FILES[k]+sz+'.jpg',tx=>{
     tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=Math.min(AN,sz==='1k'?2:4);got[k]=tx;
-    if(--left===0&&!bad){Object.keys(got).forEach(q=>{KEEP_TEX.add(got[q]);GR[q]=got[q]});GR.st=2;if(curDeckM)applyWet(curDeckM,TH,wetOf(TH),curTL)}   // oyun doku gelmeden başladıysa zemini yerinde yükselt
-  },undefined,()=>{if(bad)return;bad=true;Object.keys(got).forEach(q=>got[q].dispose());granitePreload(ti+1)});
-  try{ld('map');ld('nor');ld('rough')}catch(e){GR.st=-1}
+    if(--left===0&&!bad){Object.keys(got).forEach(q=>{KEEP_TEX.add(got[q]);COB[q]=got[q]});COB.st=2;if(curDeckM)applyWet(curDeckM,TH,wetOf(TH),curTL)}   // oyun doku gelmeden başladıysa zemini yerinde yükselt
+  },undefined,()=>{if(bad)return;bad=true;Object.keys(got).forEach(q=>got[q].dispose());cobblePreload(ti+1)});
+  try{ld('map');ld('nor');ld('rough')}catch(e){COB.st=-1}
 }
-/* zemin malzemesini temanın ıslaklığına göre ayarlar (granit hazırsa granit, değilse prosedürel yedek) */
+/* zemin malzemesini temanın ıslaklığına göre ayarlar (kaldırım taşı hazırsa o, değilse prosedürel yedek) */
 function applyWet(m,t,w,tl){
-  const gr=GR.st===2;
+  const gr=COB.st===2;
   if(!gr&&w<=.08)return;
   if(gr){
     ['map','roughnessMap'].forEach(k=>{if(m[k]&&!KEEP_TEX.has(m[k]))m[k].dispose()});   // eski prosedürel doku
-    m.map=GR.map;m.normalMap=GR.nor;m.roughnessMap=GR.rough;m.normalScale.set(.9,.9);
-    [GR.map,GR.nor,GR.rough].forEach(x=>{x.repeat.set(.64,tl/(GR_TILE*5));x.offset.set(.18,0)});   // doku 5 karo: 6.4 genişlik, orantılı uzunluk (karolar esnemez), ortadaki karo orta şeritte
-    m.color.set(t.road[0]).lerp(new THREE.Color(0xffffff),.5).multiplyScalar(GR_BRIGHT*(1-.12*w));   // tema tonu
-    m.roughness=.95-.6*w;m.metalness=0;                    // roughnessMap (~.54) ile çarpılır: ıslakta ≈.19, kuruda ≈.51
-    m.envMapIntensity=.25+1.0*w;
+    m.map=COB.map;m.normalMap=COB.nor;m.roughnessMap=COB.rough;m.normalScale.set(.85,.85);
+    [COB.map,COB.nor,COB.rough].forEach(x=>{x.repeat.set(6.4/CB_TILE,tl/CB_TILE);x.offset.set(0,0)});   // oran: yol genişliği 6.4 → 1.6 karo, uzunluk orantılı (taşlar esnemez, kare kalır)
+    m.color.set(t.road[0]).lerp(new THREE.Color(0xffffff),.55).multiplyScalar(CB_BRIGHT*(1-.1*w));   // tema tonu; ≈0.36 parlaklık: altın/engel/karakter öne çıkar
+    m.roughness=1-.5*w;m.metalness=0;                      // roughnessMap (taş yüzü ≈.55-.8, derz ≈1) ile çarpılır: ıslakta taş yüzü ≈.3, kuruda ≈.7-1
+    m.envMapIntensity=.3+.7*w;
   }else{
     m.roughness=.88-.58*w;
     m.roughnessMap=wetRoughTex(tl);
@@ -740,43 +856,43 @@ function applyWet(m,t,w,tl){
   if(w>.08){const e=wetEnvFor(t);if(e)m.envMap=e}          // gökyüzü/şato/altın yansıması
   m.needsUpdate=true;
 }
-/* ---------- Kenar çitleri / korkuluklar (Poly Haven "box_profile_metal_sheet", CC0): assets/textures/box_profile_metal/ ----------
-   Diffuse (map) + Normal GL (normalMap) + Rough (roughnessMap); displacement/.exr yok. Hafif yapı: yol başına 2 uzun panel + 2 üst küpeşte
-   + 1 InstancedMesh (direkler) = 5 çizim çağrısı, gölge yok. Doku yüklenemezse düz terracotta metal (yedek) kalır. */
-const BX_DIR='assets/textures/box_profile_metal/',BX_FILES={map:'box_profile_metal_sheet_diff_',nor:'box_profile_metal_sheet_nor_gl_',rough:'box_profile_metal_sheet_rough_'};
-const FENCE_H=1.45,FENCE_TILE=2.4,FENCE_TINT=[1.2,2.2,3.0];   // 1 doku karosu = 2.4×2.4 birim; tint: parlak kırmızıyı toz bakır/bronza çeker
-const BX={st:0,map:null,nor:null,rough:null};                   // st: 0 boşta, 1 yükleniyor, 2 hazır, -1 hata (yedek: düz renk)
+/* ---------- Kenar duvarları / korkuluklar (Poly Haven "castle_wall_varriation", CC0): assets/textures/castle_wall_varriation/ ----------
+   Diffuse (map) + Normal GL (normalMap) + Rough (roughnessMap); displacement/.exr yok. Dar bir şerit olduğundan yalnız 1k (2k gereksiz bellek/indirme).
+   Hafif yapı: yol başına 1 duvar gövdesi + 1 üst taş (küpeşte) + 1 InstancedMesh (payandalar) = 5 çizim çağrısı, gölge yok.
+   Doku yüklenemezse düz taş rengi (yedek) kalır. */
+const CW_DIR='assets/textures/castle_wall_varriation/',CW_FILES={map:'castle_wall_varriation_diff_',nor:'castle_wall_varriation_nor_gl_',rough:'castle_wall_varriation_rough_'};
+const FENCE_H=1.45,FENCE_TILE=3.6,FENCE_T=.46;   // 1 doku karosu = 3.6×3.6 birim → 1.45'lik duvarda ~4-5 taş sırası görünür; kalınlık .46 (iç yüz eski çitle aynı x≈3.06)
+const CW={st:0,map:null,nor:null,rough:null};                   // st: 0 boşta, 1 yükleniyor, 2 hazır, -1 hata (yedek: düz taş rengi)
 let curFenceM=null,curFenceLen=0;
-function boxPreload(ti){
-  ti=ti||0;if(ti===0&&BX.st!==0)return;
-  const sz=grTiers()[ti];if(!sz){BX.st=-1;return}
-  BX.st=1;let left=3,bad=false;const got={},ldr=new THREE.TextureLoader();
-  const ld=k=>ldr.load(BX_DIR+BX_FILES[k]+sz+'.jpg',tx=>{
-    tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=Math.min(AN,sz==='1k'?2:4);got[k]=tx;
-    if(--left===0&&!bad){Object.keys(got).forEach(q=>{KEEP_TEX.add(got[q]);BX[q]=got[q]});BX.st=2;if(curFenceM)applyFence(curFenceM,curFenceLen)}
-  },undefined,()=>{if(bad)return;bad=true;Object.keys(got).forEach(q=>got[q].dispose());boxPreload(ti+1)});
-  try{ld('map');ld('nor');ld('rough')}catch(e){BX.st=-1}
+function wallPreload(){
+  if(CW.st!==0)return;
+  CW.st=1;let left=3,bad=false;const got={},ldr=new THREE.TextureLoader();
+  const ld=k=>ldr.load(CW_DIR+CW_FILES[k]+'1k.jpg',tx=>{
+    tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=Math.min(AN,4);got[k]=tx;
+    if(--left===0&&!bad){Object.keys(got).forEach(q=>{KEEP_TEX.add(got[q]);CW[q]=got[q]});CW.st=2;if(curFenceM)applyFence(curFenceM,curFenceLen)}
+  },undefined,()=>{if(bad)return;bad=true;Object.keys(got).forEach(q=>got[q].dispose());CW.st=-1});
+  try{ld('map');ld('nor');ld('rough')}catch(e){CW.st=-1}
 }
 function applyFence(m,len){
-  if(BX.st===2){
-    m.map=BX.map;m.normalMap=BX.nor;m.roughnessMap=BX.rough;m.normalScale.set(.8,.8);
-    [BX.map,BX.nor,BX.rough].forEach(x=>{x.repeat.set(len/FENCE_TILE,FENCE_H/FENCE_TILE);x.offset.set(0,.08)});   // oran: karo kare kalır, kaburgalar dikey, perçin sırası çitte görünür
-    m.color.setRGB(FENCE_TINT[0],FENCE_TINT[1],FENCE_TINT[2]);m.roughness=.9;m.metalness=.3;
-  }
-  m.envMapIntensity=.5+.5*curWet;
+  if(CW.st===2){
+    m.map=CW.map;m.normalMap=CW.nor;m.roughnessMap=CW.rough;m.normalScale.set(1,1);
+    [CW.map,CW.nor,CW.rough].forEach(x=>{x.repeat.set(len/FENCE_TILE,FENCE_H/FENCE_TILE);x.offset.set(0,0)});   // oran: taşlar kare/esnemez, sıralar yatay
+    m.color.set(TH.wall).multiplyScalar(1.05);m.roughness=1;m.metalness=0;   // tema duvar rengiyle tonlanır
+  }else{m.color.set(TH.wall).multiplyScalar(.8);m.roughness=.9}
+  m.envMapIntensity=.3+.35*curWet;
   if(curWet>.08){const e=wetEnvFor(TH);if(e)m.envMap=e}
   m.needsUpdate=true;
 }
 function mkFences(){
-  const z0=28,z1=-(L+1),len=z0-z1,cz2=(z0+z1)/2,X=3.13;      // z1: labirent başlangıcına (−L) kadar
-  const m=new THREE.MeshStandardMaterial({color:0xb9715a,roughness:.6,metalness:.25,envMapIntensity:.5});
+  const z0=28,z1=-(L+1),len=z0-z1,cz2=(z0+z1)/2,X=3.13+(FENCE_T-.14)/2;      // z1: labirent başlangıcına (−L) kadar; gövde dışa kalınlaşır, iç yüz (x≈3.06) eskisiyle aynı
+  const m=new THREE.MeshStandardMaterial({color:0xb9a98c,roughness:1,metalness:0,envMapIntensity:.3});
   curFenceM=m;curFenceLen=len;applyFence(m,len);
-  const railM=mat(0x6a4a42,.5,.4);
-  const post=IM(new THREE.BoxGeometry(1,1,1),railM,Math.ceil(len/5)*2+4,false);
+  const capM=mat(0x8d867a,.85,0),pierM=mat(0x7d776c,.9,0);
+  const post=IM(new THREE.BoxGeometry(1,1,1),pierM,Math.ceil(len/5)*2+4,false);
   for(const sx of[-1,1]){
-    const pn=new THREE.Mesh(new THREE.BoxGeometry(.14,FENCE_H,len),m);pn.position.set(sx*X,FENCE_H/2,cz2);runWorld.add(pn);
-    const rl=new THREE.Mesh(new THREE.BoxGeometry(.28,.1,len),railM);rl.position.set(sx*X,FENCE_H+.05,cz2);runWorld.add(rl);
-    for(let z=z0;z>=z1;z-=5)post.put(sx*X,(FENCE_H+.1)/2,z,.26,FENCE_H+.1,.26,'#6a4a42',0);
+    const pn=new THREE.Mesh(new THREE.BoxGeometry(FENCE_T,FENCE_H,len),m);pn.position.set(sx*X,FENCE_H/2,cz2);runWorld.add(pn);
+    const rl=new THREE.Mesh(new THREE.BoxGeometry(FENCE_T+.16,.12,len),capM);rl.position.set(sx*X,FENCE_H+.06,cz2);runWorld.add(rl);
+    for(let z=z0;z>=z1;z-=5)post.put(sx*X,(FENCE_H+.26)/2,z,FENCE_T+.16,FENCE_H+.26,.5,'#7d776c',0);
   }
   post.fin();
 }
@@ -1382,14 +1498,14 @@ function buildRun(){
   TH=THEMES[(level-1)%THEMES.length];applySky(TH);
   runWorld=new THREE.Group();scene.add(runWorld);obs=[];coins=[];pickups=[];runCoinsTot=0;rings=[];pads=[];balloons=[];castle=null;
   const tl=L+220,cz=-(L+100)/2+25;
-  const t=GR.st===2?null:trackTex(TH);if(t)t.repeat.set(1,tl/12.8);   // granit hazırsa prosedürel doku üretilmez
+  const t=COB.st===2?null:trackTex(TH);if(t)t.repeat.set(1,tl/12.8);   // kaldırım taşı hazırsa prosedürel doku üretilmez
   const sideM=new THREE.MeshStandardMaterial({color:0x7d8cb5,roughness:.6,envMapIntensity:.4}),deckM=new THREE.MeshStandardMaterial({map:t,color:0xa4afcc,roughness:.88,metalness:0,envMapIntensity:.18});
   const deck=new THREE.Mesh(new THREE.BoxGeometry(6.4,1,tl),[sideM,sideM,deckM,sideM,sideM,sideM]);deck.position.set(0,-.5,cz);deck.receiveShadow=true;runWorld.add(deck);
-  const WT=wetOf(TH);curWet=WT;curDeckM=deckM;curTL=tl;applyWet(deckM,TH,WT,tl);mkPuddles(TH,WT,L);if(puddleIM)runWorld.add(puddleIM);   // granit + ıslak zemin + su birikintileri
+  const WT=wetOf(TH);curWet=WT;curDeckM=deckM;curTL=tl;applyWet(deckM,TH,WT,tl);mkPuddles(TH,WT,L);if(puddleIM)runWorld.add(puddleIM);   // kaldırım taşı + ıslak zemin + su birikintileri
   /* yol kenar şeritleri: tema rengi (eski dokudaki kenar çizgisinin yerine) */
   const edgeM=new THREE.MeshStandardMaterial({color:TH.edge,roughness:.4,metalness:.1,emissive:TH.edge,emissiveIntensity:.12,envMapIntensity:.6});
   for(const sx of[-1,1]){const eg=new THREE.Mesh(new THREE.BoxGeometry(.2,.02,tl),edgeM);eg.position.set(sx*3.1,.005,cz);eg.receiveShadow=true;runWorld.add(eg)}
-  mkFences();   // yüksek metal kenar çitleri (karakterin yoldan düşmesini önler)
+  mkFences();   // yüksek taş kenar duvarları (karakterin yoldan düşmesini önler)
   const und=new THREE.Mesh(new THREE.BoxGeometry(5.4,2.4,tl),mat(0x2b3566,.85));und.position.set(0,-2.2,cz);runWorld.add(und);
   const fin=im=>{if(im.fin)im.fin();else{im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}return im};
   const zA=25,zB=-(L+120),span=zA-zB;
@@ -2114,7 +2230,7 @@ function loop(now){
 
 /* ---------- Başlatma ---------- */
 function init(){
-  granitePreload();boxPreload();
+  cobblePreload();wallPreload();hdriPreload();
   $('gear').innerHTML=GEAR;$('pauseBtn').innerHTML=IC.pause;
   playHTML();$('gold').onclick=e=>{if(state==='menu'&&e.target.closest&&e.target.closest('.plus'))openStore()};
   $('gear').onclick=openSettings;$('pauseBtn').onclick=()=>setPause(true);

@@ -1,5 +1,16 @@
 # Sürüm Notları
 
+## 2.10.0
+
+### Yeni (HDRI gökyüzü, kaldırım taşı yol, taş duvar korkuluk)
+- **HDRI gökyüzü ve ortam ışığı** (Poly Haven `sunflowers_puresky`, CC0): `assets/hdri/`. RGBE `.hdr` ortam haritası PMREM ile `scene.environment` olur (kahraman, engeller, altınlar, şato); aynı gökyüzünün LDR hali gökyüzü küresine bindirilir. EXR, oyunun gamma-uzayına pişirildi: güneş tepe değeri kısıldı (patlama/çift ışık yok), alt yarı "bulut denizi", doygunluk artırıldı. Düşük donanımda 512×256, diğerlerinde 1k.
+- **Tema uyumu**: her tema HDRI'yi kendi renk tonuyla boyar (çayır doğal, çöl sıcak, kış serin, gün batımı mor/pembe, lav koyu kızıl, kristal mor/mavi); ortam ışığı ve sis rengi ufuk bandından türetilir. Islak zemin yansıması da aynı (temalı) gökyüzünü yansıtır.
+- **Kaldırım taşı yol** (`cobblestone_floor_03`): Diffuse + Normal GL + Rough; 1 karo = 4×4 birim (taş ≈0.5 birim). Rough haritası taş yüzü/derz farkını açacak şekilde yeniden aralıklandı; ıslak temada taşlar parlar. 1k (düşük donanım) / 2k.
+- **Taş duvar korkuluk** (`castle_wall_varriation`, 1k): kenar çitleri taş duvara dönüştü; iç yüz eskisiyle aynı (x≈3.06), yalnızca dışa kalınlaştı → şerit/engel okunabilirliği aynı. Taş küpeşte ve payandalar eklendi; hâlâ 5 çizim çağrısı, gölge yok.
+- Eski granit ve metal doku dosyaları (4k dahil) kaldırıldı; paket çok küçüldü. Hepsi yüklenemezse eski prosedürel gökyüzü/zemin yedeği çalışır.
+- Şerit mantığı, zıplama/kayma, engeller, altınlar, ıslak zemin efektleri ve tema geçişleri değişmedi.
+- Servis çalışanı v24. `tools/`: EXR→RGBE pişirme ve doku hazırlama betikleri.
+
 ## 2.9.0
 
 ### Yeni (yakalama animasyonu)
