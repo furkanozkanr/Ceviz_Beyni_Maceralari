@@ -4,7 +4,7 @@
  * - Sayfa: önce ağ, olmazsa önbellek. Görsel/ikon: önbellekten hemen, arkada yenile.
  * Sürüm değişince eski önbellekler otomatik silinir.
  */
-const V = 'cbm-v24';   // v24: HDRI gökyüzü + PMREM ortam ışığı (assets/hdri/sunflowers_puresky_*), kaldırım taşı zemin (cobblestone_floor_03) ve taş duvar korkuluk (castle_wall_varriation); v23: Baş Muhafız yakalama sahnesi; v22: kenar çitleri (assets/textures/box_profile_metal/box_profile_metal_sheet_{diff,nor_gl,rough}_{1k,2k,4k}.jpg); v21: granit karo dokuları (assets/textures/granite_tile/granite_tile_{diff,nor_gl,rough}_{1k,2k,4k}.jpg); v19: ıslak taş zemin (envMap yansıması), su birikintileri, su sıçrama parçacıkları; v17: Kenney Nature Kit ada dekoru
+const V = 'cbm-v25';   // v25: yol koyulaştırıldı, kış gökyüzü mavileştirildi;   // v24: HDRI gökyüzü + PMREM ortam ışığı (assets/hdri/sunflowers_puresky_*), kaldırım taşı zemin (cobblestone_floor_03) ve taş duvar korkuluk (castle_wall_varriation); v23: Baş Muhafız yakalama sahnesi; v22: kenar çitleri (assets/textures/box_profile_metal/box_profile_metal_sheet_{diff,nor_gl,rough}_{1k,2k,4k}.jpg); v21: granit karo dokuları (assets/textures/granite_tile/granite_tile_{diff,nor_gl,rough}_{1k,2k,4k}.jpg); v19: ıslak taş zemin (envMap yansıması), su birikintileri, su sıçrama parçacıkları; v17: Kenney Nature Kit ada dekoru
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './docs/icons/icon-192.png', './docs/icons/icon-512.png', './docs/icons/apple-touch-icon.png', './docs/icons/favicon-32.png',
   // HDRI gökyüzü (RGBE ortam haritası + LDR arka plan) — düşük donanım 512, diğerleri 1k

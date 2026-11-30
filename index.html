@@ -522,7 +522,7 @@ const sunSpr=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('255,244,200
 const THEMES=[
  {name:'Çayır',sky:['#2e7fe0','#7cc4ff','#e6f6ff'],ground:'#5bbd5a',g2:'#4aa84c',road:['#454b5e','#3d4356'],edge:'#ffc61a',trees:['#2e9b4a','#3fb35a','#238a45'],tree:'pine',hill:'#4fae63',accent:0x44ddff,wall:0xd9cdb0},
  {name:'Çöl',sky:['#d9822b','#ffbf6b','#fff0cf'],ground:'#e2c27a',g2:'#d3ad5f',road:['#5a4a3a','#4e3f31'],edge:'#fff1a0',trees:['#6fa843','#8cbf4d','#5f9a3a'],tree:'round',hill:'#d9a85a',accent:0xffd24a,wall:0xe6c88e},
- {name:'Kış',sky:['#5c86c8','#a9c9f0','#f1f7ff'],ground:'#eef4fb',g2:'#d8e4f2',road:['#5b6683','#505b78'],edge:'#7fe0ff',trees:['#2f7f64','#3d9a7a','#2a6f58'],tree:'pine',hill:'#c9d9ee',accent:0x7fe6ff,wall:0xc8d6e8},
+ {name:'Kış',sky:['#4a7ccf','#86b8f0','#e0eeff'],ground:'#eef4fb',g2:'#d8e4f2',road:['#5b6683','#505b78'],edge:'#7fe0ff',trees:['#2f7f64','#3d9a7a','#2a6f58'],tree:'pine',hill:'#c9d9ee',accent:0x7fe6ff,wall:0xc8d6e8},
  {name:'Gün batımı',sky:['#4a2c8a','#e0577f','#ffc58a'],ground:'#4a8f5a',g2:'#3f7d50',road:['#3f3a55','#37334d'],edge:'#ff9ad0',trees:['#2d7a4d','#3b8f5a','#a24b8c'],tree:'round',hill:'#6a4a8f',accent:0xff6bd6,wall:0xcfa9b8},
  {name:'Lav',sky:['#3a0d0d','#b3321a','#ff9a4a'],ground:'#5a3a32',g2:'#4a2f2a',road:['#2f2a2e','#28242a'],edge:'#ff7a1a',trees:['#7a2a1a','#a33a1a','#5a1f14'],tree:'pine',hill:'#6a2a1e',accent:0xff6a1a,wall:0x9a7a6a},
  {name:'Kristal',sky:['#2a1c6b','#4f86e0','#bff0ff'],ground:'#3fb8a8',g2:'#34a496',road:['#3b4468','#333b5e'],edge:'#c8a0ff',trees:['#7a5be0','#4fd0d0','#c070ff'],tree:'round',hill:'#5a9fd0',accent:0xb98cff,wall:0xb9c7f0}
@@ -533,7 +533,7 @@ let TH=THEMES[0];
 const THFX=[
  {sunL:0xfff0d0,sunI:1.25,sunC:'255,244,200',sunY:75,sunS:80,hemi:[0xd6ebff,0x9db8e6],fog:[70,270],stars:0,mt:['#6fa6d6','#4f8fbf'],amb:'pollen',pc:0xfff6b0,sk:{c:0},env:[1,1,1,1]},
  {sunL:0xffd9a0,sunI:1.35,sunC:'255,226,150',sunY:70,sunS:95,hemi:[0xffeccc,0xe2b878],fog:[55,230],stars:0,mt:['#d8a05a','#b9803f'],amb:'dust',pc:0xffe2a8,sk:{c:.85},env:[1.12,.98,.78,1]},
- {sunL:0xe6efff,sunI:1.1,sunC:'235,245,255',sunY:62,sunS:70,hemi:[0xe4efff,0xa9bfe0],fog:[45,210],stars:0,mt:['#9db8dc','#7b9ac6'],amb:'snow',pc:0xffffff,sk:{c:.6},env:[.94,1,1.1,1.05]},
+ {sunL:0xe6efff,sunI:1.1,sunC:'235,245,255',sunY:62,sunS:70,hemi:[0xe4efff,0xa9bfe0],fog:[45,210],stars:0,mt:['#9db8dc','#7b9ac6'],amb:'snow',pc:0xffffff,sk:{c:.9},env:[.94,1,1.1,1.05]},
  {sunL:0xffa878,sunI:1.15,sunC:'255,170,120',sunY:30,sunS:130,hemi:[0xffc0a8,0x7a4a8f],fog:[50,240],stars:.55,mt:['#7a3f8f','#5a2f7a'],amb:'pollen',pc:0xffb0d8,sk:{c:1,d:'#a08cc8'},env:[1.1,.74,.8,.85]},
  {sunL:0xff7a40,sunI:1.2,sunC:'255,110,50',sunY:45,sunS:110,hemi:[0xff9a6a,0x6a2a1e],fog:[40,200],stars:0,mt:['#5a1f14','#3f130c'],amb:'ember',pc:0xff7a2a,sk:{c:1,d:'#6a2c22'},env:[1.2,.58,.34,.8]},
  {sunL:0xcdbdff,sunI:1.2,sunC:'200,180,255',sunY:68,sunS:85,hemi:[0xc4d8ff,0x6a5be0],fog:[60,260],stars:.95,mt:['#5a7fe0','#3f5fc0'],amb:'sparkle',pc:0xd9b8ff,sk:{c:1},env:[.88,.82,1.2,.95]}
@@ -596,7 +596,7 @@ function paintSky(cv,t,F){
 function skyHaze(cv,t){
   try{const w=cv.width,y=Math.round(cv.height*.47),d=cv.getContext('2d').getImageData(0,y,w,3).data;let r=0,g=0,b=0,n=0;
     for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}
-    return new THREE.Color(r/n/255,g/n/255,b/n/255).lerp(new THREE.Color(t.sky[2]),.3);
+    return new THREE.Color(r/n/255,g/n/255,b/n/255).lerp(new THREE.Color(t.sky[2]),.2);
   }catch(e){return new THREE.Color(t.sky[2])}
 }
 function hdSkyInit(){
@@ -816,7 +816,7 @@ function wetRoughTex(tl){
    Cihaza göre 1k (düşük RAM/CPU, düşük kalite) veya 2k seçilir. Yüklenemezse prosedürel zemine (yedek) dönülür.
    Rough haritası kuruda neredeyse tek tonlu (~0.99) olduğundan taş yüzü/derz farkı açılacak şekilde yeniden aralıklandı (0.38–1.0):
    ıslak temada taş yüzleri parlar, derzler mat kalır. */
-const CB_DIR='assets/textures/cobblestone_floor_03/',CB_BRIGHT=1.25,CB_TILE=4.0;   // 1 doku karosu = 4×4 dünya birimi: taş ≈0.5 birim, 6.4'lük yolda ~13 taş yan yana (karakter/engel/şerit okunur kalır)
+const CB_DIR='assets/textures/cobblestone_floor_03/',CB_BRIGHT=.95,CB_TILE=4.0;   // 1 doku karosu = 4×4 dünya birimi: taş ≈0.5 birim, 6.4'lük yolda ~13 taş yan yana (karakter/engel/şerit okunur kalır)
 const KEEP_TEX=new Set();                                   // paylaşılan dokular seviye geçişinde silinmez (yeniden yükleme/kasma olmaz)
 const COB={st:0,map:null,nor:null,rough:null};               // st: 0 boşta, 1 yükleniyor, 2 hazır, -1 hata (yedek zemin)
 let curDeckM=null,curTL=0;

@@ -9,7 +9,8 @@
 - **Taş duvar korkuluk** (`castle_wall_varriation`, 1k): kenar çitleri taş duvara dönüştü; iç yüz eskisiyle aynı (x≈3.06), yalnızca dışa kalınlaştı → şerit/engel okunabilirliği aynı. Taş küpeşte ve payandalar eklendi; hâlâ 5 çizim çağrısı, gölge yok.
 - Eski granit ve metal doku dosyaları (4k dahil) kaldırıldı; paket çok küçüldü. Hepsi yüklenemezse eski prosedürel gökyüzü/zemin yedeği çalışır.
 - Şerit mantığı, zıplama/kayma, engeller, altınlar, ıslak zemin efektleri ve tema geçişleri değişmedi.
-- Servis çalışanı v24. `tools/`: EXR→RGBE pişirme ve doku hazırlama betikleri.
+- Ayar: kaldırım yolu koyulaştırıldı (karakter/altın öne çıkar), kış gökyüzü mavileştirildi, ufuk sisi hafifletildi.
+- Servis çalışanı v25. `tools/`: EXR→RGBE pişirme ve doku hazırlama betikleri.
 
 ## 2.9.0
 
