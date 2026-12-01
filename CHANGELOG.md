@@ -1,5 +1,10 @@
 # Sürüm Notları
 
+## 2.11.0
+- **Yeni kahraman**: renklendirilmiş 3B Ceviz Beyni modeli (`assets/models/hero.bin`): açık mavi beyin gövde, altın silindir şapka + kırmızı dalgalı bant, siyah eldiven, kahverengi bot, yüz (kaşlar, gözler, kırmızı dudak, diş). Bacaklar koşuda sallanır; yüklenemezse eski prosedürel kahraman çalışır. Şapka rengi mağazadaki kostümlerle değişmeye devam eder.
+- Patlama parçacıkları kare yerine yumuşak yuvarlak oldu.
+- Önbellek sürümü `cbm-v26`.
+
 ## 2.10.0
 
 ### Yeni (HDRI gökyüzü, kaldırım taşı yol, taş duvar korkuluk)
