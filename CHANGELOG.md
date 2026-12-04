@@ -1,5 +1,14 @@
 # Sürüm Notları
 
+## 2.12.0 — Gökyüzü Köprüsü (ana mekan)
+- **Yeni ana mekan arka planı** (Çayır teması / 1. seviye ve her 6. seviye): şato, mavi portal, taş yüzlü şelale kayası, balonlar ve bulutlar (`docs/images/bg/`).
+- **Katman mimarisi**: arka plan + ortam animasyonları (DOM, WebGL tuvalinin arkasında) → zemin, engeller, altınlar (WebGL) → karakter (WebGL) → arayüz (HTML). Arka plan görseli her karede 3B kameranın ufuk noktasına hizalanır; şatoya yaklaştıkça hafifçe büyür.
+- **Ortam animasyonları** (yalnız CSS `transform`/`opacity`, GPU'da çalışır): portal nabzı ve halka dalgaları, balonlara/bulutlara yumuşak süzülme, fener parıltısı, şelale ışıltısı, ufuk altında kayan bulut denizi.
+- **Zemin**: parlak mavi cam karo (kareler esnemez), şerit sınırlarında beyaz kesikli çizgiler, karakter hızıyla akan yansıma/parıltı katmanı.
+- **Korkuluk**: altın renkli korkuluk + direk üstü fener küreleri (tek `InstancedMesh`) ve 3 grup hâlinde nabız atan ışıltı; 3B balonlar kırmızı-beyaz çizgili.
+- Düşük kalite modunda ağır süslemeler (şelale, bulut, ufuk şeritleri) kapanır. Arka plan yüklenemezse eski gökyüzü otomatik devrede kalır.
+- Önbellek sürümü `cbm-v27`.
+
 ## 2.11.0
 - **Yeni kahraman**: renklendirilmiş 3B Ceviz Beyni modeli (`assets/models/hero.bin`): açık mavi beyin gövde, altın silindir şapka + kırmızı dalgalı bant, siyah eldiven, kahverengi bot, yüz (kaşlar, gözler, kırmızı dudak, diş). Bacaklar koşuda sallanır; yüklenemezse eski prosedürel kahraman çalışır. Şapka rengi mağazadaki kostümlerle değişmeye devam eder.
 - Patlama parçacıkları kare yerine yumuşak yuvarlak oldu.
